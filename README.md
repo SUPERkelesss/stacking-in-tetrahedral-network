@@ -15,7 +15,7 @@ vertex models.
 
 | Model | Manuscript | Sources | Lean 4 |
 | --- | --- | --- | --- |
-| [Ice I](ice/README.md) | [Strict separation of proton configurational entropies in cubic and hexagonal ice](ice/output/pdf/ice-entropy-lean.pdf) · **v1** | [LaTeX](ice/paper/arxiv/main.tex) · [arXiv source archive](ice/output/arxiv/ice-entropy-lean.zip) | [Strict inequality](ice/lean/IceEntropy/StrictEntropy.lean) · [Verification](ice/lean/README.md) |
+| [Ice I](ice/README.md) | Hanshen Chen. [Strict separation of proton configurational entropies in cubic and hexagonal ice](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014220/v1). *ChemRxiv* preprint, **v1**, 17 December 2026. [10.26434/chemrxiv.15014220/v1](https://doi.org/10.26434/chemrxiv.15014220/v1) | [PDF](ice/output/pdf/ice-entropy-lean.pdf) · [LaTeX](ice/paper/arxiv/main.tex) · [Source ZIP](ice/output/arxiv/ice-entropy-lean.zip) | [Strict inequality](ice/lean/IceEntropy/StrictEntropy.lean) · [Verification](ice/lean/README.md) |
 | [Diamond dimers](diamond/README.md) | [Perfect-matching entropy on hexagonal and cubic diamond](diamond/output/pdf/diamond.pdf) | [LaTeX](diamond/paper/short/main.tex) · [Proof guide](diamond/RESEARCH.md) | [Strict inequality](diamond/lean/DiamondDimerizationEntropy/Main.lean) · [Verification](diamond/lean/README.md) |
 
 ## One network, two rules
