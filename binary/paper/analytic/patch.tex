@@ -1,0 +1,125 @@
+\section{Replacing the interior of a periodic flow}\label{app:patch}
+
+Here is the deterministic joining argument used above.
+Orient edges from $V$ to $U$ and use an entire word period as one
+vertical cell. We need only a connected, finite-range periodic
+graph over $\Z^d$, $d\ge2$, with finitely many vertex and edge types. Write
+$z_a$ for the cell displacement of edge type $a$.
+A flow has the prescribed divergence at every vertex, with values
+between zero and its capacity.
+
+\begin{lemma}[Interior replacement]\label{lem:patch}
+Let $f$ be an integral flow of capacity two and divergence $2b$,
+where $b$ is periodic and integral. Suppose the rescaled edge
+fields $f_a(\lfloor N\cdot\rfloor)$ tend weakly on bounded sets
+to constants $h_a\in(0,2)$. For any two nested rectangular boxes
+with positive separation, at all sufficiently large scales $N$
+one can change $f$ inside the larger scaled box so that all edges
+touching the smaller one are even. Divergences and capacities
+are preserved. More generally two sequences of flows of the same
+capacity one or two and the same prescribed divergences, with a
+common constant strictly interior weak limit in the intervening
+shell, can be joined there, keeping the outer one outside and
+the inner one inside. In the latter assertion fractional flows
+and fractional fillings are allowed.
+\end{lemma}
+
+\begin{proof}
+First choose periodic binary flows $U_N$ of divergence $b$, of
+period $o(N)$ and with type means tending to $h/2$. Indeed $h/2$
+is a flow in the one-cell polytope by averaging the divergence
+equations. This polytope is integral by the incidence matrix
+criterion. To approximate a convex combination of two periodic
+flows, decompose the directed difference on a common torus into
+circuits. On the $m$-fold enlargement in all $d$ directions each
+circuit has at least $m^{d-1}$ equally long lifts, since a displacement
+in $(\Z/m)^d$ has order at most $m$. Switch a rounded fraction of
+these lifts, separately for every circuit. Iterate for a finite
+convex combination and let the approximation improve sufficiently
+slowly. Thus $f^I=2U_N$ and $f^O=f$ have the same weak limit $h$.
+
+It remains to establish the general joining assertion, written
+for capacity two by scaling. For fractional data use the ordinary
+flow theorem and for integral data use integrality at the original
+capacity. Prescribe the two fields on edges touching the inner region and
+the exterior respectively. Free the edges entirely in the shell
+$A$. The total divergence required in $A$ agrees with the fixed
+flux, by summation on the two boxes. By the cut criterion
+it suffices, for each $S\subset A$, to prove
+\begin{equation}\label{eq:cut}
+ E(S)=\sum_{\rm free}(2\eta_e^+-h_e\eta_e)
+      +\sum_{\rm fixed}(f^{\rm prescribed}_e-h_e)\eta_e\ \ge 0,
+ \qquad \eta_e=\ind_S({\rm tail})-\ind_S({\rm head}).
+\end{equation}
+This is the outgoing cut bound after subtracting the divergence
+of $h$. Put $\delta=\min_a\{h_a,2-h_a\}>0$.
+
+Suppose a minimizing cut has negative cost along a subsequence.
+Only $O(N^{d-1})$ fixed edges meet the shell. Every free cut edge
+costs at least $\delta$, so the total variation is $O(N^{d-1})$.
+The rescaled indicators have a common subsequential strong
+$L^1_{\rm loc}$ limit in the open shell for all vertex types.
+To see this, translate fixed paths between types and between
+unit translates. Their bounded congestion gives $O(N^{d-1})$
+nearest-neighbour variation and $O(N^{d-1})$ mismatches between
+types on compact subregions. Replacing by averages on cubes of
+side $\epsilon N$ has normalized error $O(\epsilon)$ by summing
+coordinate differences. A diagonal subsequence gives compactness.
+The limit is zero or one almost everywhere.
+
+Use disjoint smooth cutoffs $\chi_I,\chi_O$ equal to one on
+neighbourhoods of their respective fixed regions, between zero
+and one, with gradients supported in the open shell. Leave a
+connected separating band on which both vanish. At a tail in
+cell $x$ set
+\[
+ g_e=h_e+\sum_{i=I,O}\chi_i(x/N)(f^i_e-h_e).
+\]
+This comparison field has the prescribed boundary values. Its
+divergence error summed over the minimizing $S$ is $o(N^{d-1})$.
+Indeed for each $i$ subtract the zero divergence of $f^i-h$
+multiplied by the cutoff at the vertex. Each incoming edge
+contributes the indicator at its head times $f^i_e-h_e$ times
+the cutoff difference between head and tail. Replacing the
+indicator by that of a reference type at the tail cell, and
+the difference by $N^{-1}z_a\cdot\nabla\chi_i(x/N)$, costs
+$O(N^{d-2})$ in total. After division by $N^{d-1}$ the remaining pairing
+tends to zero by strong convergence of the indicators and weak
+convergence of the bounded edge fields.
+
+Thus $E(S)=\sum_{\rm free}(2\eta_e^+-g_e\eta_e)+o(N^{d-1})$.
+Every summand is nonnegative, and each cut edge in the middle
+band costs at least $\delta$. There are $o(N^{d-1})$ of these edges,
+so the common limit is constant on that band, by the same
+coordinate path bounds or the vanishing distributional gradient.
+
+In a slightly smaller closed band there can be no cut edge for
+large $N$. Otherwise centre cubes $Q_l$ of cell radius $l$ at
+one endpoint. For either indicator value let $B_l$ be the sites
+with that value in $Q_l$. Up to $l\le cN$ all incident edges
+are free. Flipping $B_l$ in \eqref{eq:cut} removes the cuts
+incident to it and creates cuts only to sites of the same value
+outside the cube. By minimality the number removed is at most
+$2/\delta$ times the number created. The edge isoperimetric
+inequality on this graph therefore gives, for a fixed range $R$,
+\[
+ |B_l|^{(d-1)/d}\le C\big(|B_{l+R}|-|B_l|\big).
+\]
+Indeed apply the grid isoperimetric inequality on each type and
+use the translated coordinate paths. The grid inequality follows
+by counting nonempty coordinate lines and applying the
+Loomis--Whitney inequality. Both values occur by radius $R$.
+Induction at multiples of $R$ gives $|B_l|\ge c' l^d$ for each
+value with $c'>0$ sufficiently small, contradicting constancy
+in the limit.
+
+There is now a separating band with one common indicator value
+$d$ by connectedness and bounded translated paths. Extend the
+inner part of the cut by $d$ over the rest of $A$ and do the
+same for the outer part, keeping both zero off $A$. Test the
+first with $f^I$ on both boundaries and the second with $f^O$
+on both. Each cost is nonnegative by global feasibility.
+The free costs sum to the original one, and the extra fixed
+terms vanish by zero net flux of $f^i-h$ through a whole box
+boundary. This contradicts negativity and proves the lemma.
+\end{proof}

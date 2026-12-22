@@ -1,0 +1,133 @@
+\section{Transport of optimal face laws}\label{sec:trails}
+
+In this and the next section take an exact degree $k=1,2,3$.
+Give each occupied vertical edge weight $t=e^\lambda>0$,
+split equally on its incident vertices. Thus
+\[
+ K_u[t](x,y)=t^{(|x|+|y|)/2}K_u(x,y),\qquad
+ p_\sigma[t]=\max_r\{p_\sigma(r)+\tfrac12\lambda r\}.
+\]
+Throughout these sections unmarked transfers, $p_\sigma$,
+$s=2p_\alt$ and $B$ include this field. The variational and
+reflection arguments are unchanged: the added term in $B$
+is $\lambda r$ per layer. Lemma~\ref{lemma:saturation}
+and Theorem~\ref{thm:root} hold verbatim with the split weights.
+We first show that on overlaying two independent optimizers
+one can exchange almost all of a square in their entrance
+planes. The cost of this exchange will follow from the
+exponent $1/2$ in the common surface law.
+
+\begin{lemma}[Interior means]\label{lem:interior}
+If $p_\alt>p_\cub$, every edge type in every layer of value
+$B=s$ has mean strictly between zero and one, uniformly over
+these layers.
+\end{lemma}
+
+\begin{proof}
+Take the layer positive. An extreme vertical mean makes the
+two masks the same constant. This gives $p_\cub=p_\alt$
+by \eqref{eq:single}. If a horizontal matching is fixed,
+remove it, leaving two displacements $a,b$. Read the layer
+backwards, then translate the new $U$ sublattice by $a+b$.
+The displacements $-a,-b$ become $b,a$. Restore the omitted
+matching at its prescribed position with its fixed value.
+This is a positive layer of the same value with the two
+mask laws interchanged, since each is translation invariant.
+Mix the two layers equally. The result again has $B=s$ by
+affinity and now has equal mask laws, the same contradiction.
+Compactness gives uniformity.
+\end{proof}
+
+Overlay two fillings, colour their differences red and blue,
+and pair opposite colours uniformly at each vertex, independently.
+Thus differences split into circuits and trails. When working on a
+finite prism, end the trails at the stubs. We may also cut a
+horizontal torus into a prism.
+
+We include the paired-flow argument of \cite{Flow,Ice}
+in the required generality.
+\input{velocity}
+
+\subsection{Exchanging two entrances}\label{sec:swap}
+
+For each sign $u$ let $\mathcal E_u$ be the set of entrance
+laws of stationary layers of sign $u$ with $B=s$. Each is
+compact and convex. Read a positive layer backwards to see
+that its possible optimal exit laws are exactly $\mathcal E_-$.
+
+For a stationary plane law $\rho$ let $\mathcal R(\rho)$
+consist of the following laws $\eta$. Take squares $W_n$
+of side $n$, $q=n^2$, and plane laws $\rho_n$ such that
+\begin{equation}\label{eq:rho}
+ \mathsf D(\rho_n\Vert\rho)=o(q),\qquad
+ \law_{\rho_n}\bigg(\sum_{W_n} X_i\bigg)
+ =\law_{\rho}\bigg(\sum_{W_n} X_i\bigg).
+\end{equation}
+The averages of $\rho_n$ rooted uniformly in $W_n$ must
+converge locally to $\eta$. Thus $\mathcal R$ is defined
+entirely on one plane, without the layer sign.
+
+\begin{lemma}[Exchange at vanishing entropy cost]\label{lem:swap}
+If $p_\alt>p_\cub$ and $\rho,\eta\in\mathcal E_u$, then
+$\eta\in\mathcal R(\rho)$.
+\end{lemma}
+
+\begin{proof}
+Extend each layer to an alternating stack by joining it
+to successive reversals with conditional independence at
+each mask. Both are maximizing by \eqref{eq:two}. Take
+their independent product and pair the disagreements.
+Almost every ergodic component of either stack is maximizing.
+By saturation and Lemma~\ref{lem:interior} the empirical
+sums are interior on every type. Thus Lemma~\ref{lem:speed}
+applies.
+
+Every disagreement leaving the entrance plane returns to
+it almost surely. Indeed in either traversal direction
+mark an upward crossing never returning to its plane.
+In $l$ steps the number of marks is bounded by one plus
+the vertical range since the marked heights are distinct.
+This is $o(l)$ almost surely. Stationarity of the step law
+and bounded convergence give zero intensity.
+
+In the prism $W_n\times[1,n]$ switch the two colours on
+every trail joining two entrance stubs. Call the original
+entrances $x,y$ and the new ones $\tilde x,\tilde y$.
+Each switch preserves the two counts separately since
+the endpoints are on the same sublattice. Moreover
+\[
+         \E[d_H(\tilde x,y)+d_H(\tilde y,x)]=o(q).
+\]
+To see this, first retain returns within any fixed number
+of steps. They fit in the prism except for a boundary
+strip. Then increase the step bound.
+
+Fix the exterior entrance configurations $z,z'$. Let $P$
+be the conditional law of the two prisms including walls
+and pairings, and $Q$ its image under switching. The switch
+is involutive. The walls, product of weights and pairing
+probabilities are unchanged. By \eqref{eq:root} the only
+factor in $P$ that can change is $\sqrt{p(x,y)}$, where
+$p$ is the original law of the two entrances given $z,z'$.
+The zero convention ensures positive mass after switching.
+
+Write $\tilde p$ for their new law. Thus
+$2\mathsf D(Q\Vert P)=\E_p\log p-\E_{\tilde p}\log p$.
+Data processing gives
+\[
+  \mathsf D(Q\Vert P)\ge \mathsf D(\tilde p\Vert p)
+  = 2\mathsf D(Q\Vert P)+H(p)-H(\tilde p).
+\]
+In particular $\mathsf D(Q\Vert P)\le H(\tilde p)-H(p)$.
+Averaged over the unchanged exteriors, the right hand side
+is $o(q)$ since the new strings differ from the swapped
+strings by an error mask of expected size $o(q)$ and hence
+entropy $o(q)$ by concavity of binary entropy.
+By the chain rule the averaged cost bounds the cost of
+either entire plane.
+The first new plane gives $\rho_n$ in \eqref{eq:rho}.
+Its rooted averages converge to $\eta$ by the same Hamming
+estimate. This proves the lemma.
+\end{proof}
+
+\input{bases}

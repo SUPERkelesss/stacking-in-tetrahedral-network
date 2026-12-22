@@ -1,0 +1,236 @@
+\subsection{Slabs of arbitrary signs}\label{sec:slabs}
+
+We now prove the upper bound in \eqref{both} and the extension
+to stacking disorder. The useful estimate is a bounded cost
+per unit area of each seam, with one common scalar constraint
+in the exact-degree case. Write $I=[0,1]$ for support $\{k\}$,
+$1\le k\le3$, and let $I$ be a singleton otherwise.
+
+\begin{lemma}\label{lem:seam}
+There are continuous functions $f(C,\cdot)$ on $I$, for all
+finite sign words $C$, invariant under changing all signs.
+For some constant $J=J(w)\ge0$,
+\begin{align}
+ 0&\le f(A,r)+f(B,r)-f(AB,r)\le J,\label{eq:seam}\\
+ P_C&=\max_{r\in I}\frac{f(C,r)}{2|C|}
+     +O_w(L_1^{-1}+L_2^{-1}+|C|^{-1}).\label{eq:torusslab}
+\end{align}
+The error is uniform in $C$. For exact degrees $f$ is concave
+in the common vertical occupation $r$ and $J=\log2$ suffices.
+\end{lemma}
+
+\begin{proof}
+For support contained in $\word{04}$ take
+$f(C)=2|C|\log\max_i w_i$. In other cases let $S(C)$ on
+an $L_1\times L_2$ free slab be its log sum, with the following
+modification at an exact degree. There take $S(C,r)$ to be
+the maximum entropy plus log weight subject to the following
+conditions on the means. Each of the three horizontal edge
+types has a constant mean within each layer, including its
+cut slots. Every vertical bit has mean $r$, including on
+the two faces. Any $r$ is possible by mixing labelled matching
+fillings. In a horizontal translation invariant law the
+horizontal conditions hold and the vertical means are
+necessarily constant, by summing the degrees in each layer.
+
+In both cases define
+\[
+ f(C,r)=\lim_{L_1,L_2\to\infty} S(C,r)/q
+       =\inf_{L_1,L_2} S(C,r)/q .
+\]
+Restriction to smaller rectangles gives this equality by
+subadditivity. There is a uniform linear bound in $|C|$
+in absolute value, also before taking the infimum. In the
+constrained case the infimum is upper semicontinuous and
+concave, hence continuous also at the two endpoints by
+concavity. Planar inversion proves sign symmetry.
+Cutting between $A,B$ gives the first inequality of
+\eqref{eq:seam}.
+
+For exact degrees, independent maximizing laws on $A,B$
+can be joined at cost at most $q\log2$ by Lemma~\ref{glue},
+retaining all prescribed means. This gives the other
+inequality. Likewise tiling a larger rectangle by independent
+copies of a smaller slab and joining every interior seam gives
+\[
+ 0\le S(C,r)/q-f(C,r)
+       \le |C|(L_1^{-1}+L_2^{-1})\log2 .
+\]
+To get the upper bound for the torus cut its maximizing law,
+which is horizontally invariant. For the reverse bound close
+all three axes of a maximizing slab law by the same lemma,
+at cost at most $(q+|C|(L_1+L_2))\log2$.
+
+In the remaining cases every pair of faces of a free strip
+of thickness at least $B$ can be joined, for $B$ in
+Lemma~\ref{cap} or $B=1$ in \eqref{consecutive}. In the
+first case we use the temporary transverse extension from
+Section~\ref{residue} along a still free axis to balance
+the charge. In the second use the same-cell matching if
+needed and no other tangential edges after complementation.
+All applications can take the horizontal dimensions large.
+For $AB$ reserve the last $B_0$ layers of $A$ and the first
+$B_0$ of $B$ for a joining strip, where $B_0$ is the required
+thickness. If one word is shorter, use the entire short word
+and take the missing thickness from the other, using arbitrary
+external bits at the free end. If the total length is at
+most $2B_0$, use the linear bound. Otherwise keep the free
+fillings in the two retained portions. Their weights are
+preserved, apart from an additional weight at least
+$\exp(-O_w(q))$ in the strip. Cutting bounds the log sum
+lost by discarding the layers by $O_w(q)$. This proves
+\eqref{eq:seam}.
+
+Similarly repeat a free slab horizontally in both directions,
+separating copies by strips of width $B_0$. Join first along
+one axis and then the other, with free vertical boundaries
+throughout. Dividing by the enlarged area and using the
+linear bound gives
+\[
+ 0\le S(C)/q-f(C)\le O_w(|C|)(L_1^{-1}+L_2^{-1}).
+\]
+Finally embed the free slab shortened by $B_0$ in each of
+the three directions in the desired torus, as in
+Section~\ref{residue}. The shortened slab retains all its
+bits and the omitted parts of the original free slab cost
+at most a constant times the surface area by cutting.
+The signs of every reserved layer are the prescribed ones.
+This proves \eqref{eq:torusslab}.
+\end{proof}
+
+\subsection{Block frequencies and the cost of a junction}
+
+Let $\nu$ be any shift invariant probability on sign sequences,
+and $\nu[C]$ its probability of a word $C$ at the origin. Put
+\[
+ a_l(\nu,r)=\frac1{2l}\sum_{|C|=l}\nu[C] f(C,r),\qquad
+ a(\nu,r)=\lim_{l\to\infty}a_l(\nu,r).
+\]
+By stationarity and \eqref{eq:seam} the limit exists and
+\begin{equation}\label{eq:freq}
+ 0\le a_l(\nu,r)-a(\nu,r)\le\frac{J}{2l}.
+\end{equation}
+Indeed $2la_l$ is subadditive in $l$ and becomes superadditive
+after subtraction of $J$. Consequently $a$ is jointly
+continuous in the block frequencies and $r$, and affine
+in $\nu$ for each $r$. Write
+\[
+                         p(\nu)=\max_{r\in I}a(\nu,r).
+\]
+For the periodic orbit law $\nu_C$ one has
+\[
+ 0\le f(C,r)-2|C|a(\nu_C,r)\le J .
+\]
+Apply \eqref{eq:seam} to repetitions, observing that changing
+the initial phase changes the value on any whole number of
+periods by at most $J$, by exchanging two pieces. Thus
+\eqref{eq:torusslab} proves the claimed uniform approximation,
+and $p(\nu_C)=p_C$ by repeating $C$. At an exact degree
+$a(\nu_C,r)$ is precisely the maximum stationary entropy plus
+log weight per vertex with vertical mean $r$. Restrict a
+stationary law to free slabs to obtain the upper bound.
+For the lower bound use maximizing free slab laws defining
+$S(C^n,r)$ on growing boxes in the averaging argument of
+Section~\ref{exact}. Every vertical bit has the prescribed
+mean even before averaging. Their normalized values are at
+least $f(C^n,r)/(2n|C|)$, which tends to $a(\nu_C,r)$.
+For ice the function
+is affine in $\nu$ since complement symmetry and concavity
+give a common maximizer $r=1/2$. For dimers and their complements
+the maximization takes place \emph{after} averaging the blocks.
+
+For an alternating segment $A$ we have
+$f(A,r)\ge 2|A|a(\nu_{\alt},r)$, since the two phases give
+the same value by sign symmetry. Split a cyclic word at all
+equal junctions and use \eqref{eq:seam} at a maximizing $r$
+for $\nu_{\alt}$. Repeating before taking the limit proves
+\[
+               p_\alt-p_\sigma\le(J/2)d_\sigma .
+\]
+If there are no equal junctions this is an identity.
+Conversely, cut at the changes of sign. A run of length
+$l$ has $f\le 2l p_\cub(r)+J$ by the periodic estimate.
+Consequently
+\[
+               p_\sigma-p_\cub\le(J/2)(1-d_\sigma),
+\]
+also at prescribed $r$.
+All periodic inequalities extend to invariant laws by continuity.
+For clarity, periodic orbit laws are dense: approximate the
+distribution of long words by rational frequencies, concatenate
+the corresponding numbers of copies and repeat. A fixed shorter
+test word sees just a vanishing fraction of the joins.
+
+\subsection{Exact sectors for a changing word}\label{sec:sectors}
+
+At degree $k=1,2,3$ let $P_{C,m}$ denote the normalized log
+sum with exactly $m$ occupied bits on a vertical mask and
+hence on every mask. For $r=m/q\in[\eta,1-\eta]$ one has
+\begin{equation}\label{eq:sector}
+ P_{C,m}=a(\nu_C,r)
+         +O_\eta(L_1^{-1}+L_2^{-1}+|C|^{-1})
+\end{equation}
+uniformly in the word. For unrestricted $m$ the error is
+uniformly $o(1)$ as all three dimensions grow. In particular,
+limiting block frequencies and limiting occupation suffice
+for an exact-sector limit, including the endpoints.
+
+For the upper estimate cut the horizontally invariant sector
+law and use the bounds on $S(C,r)$ in Lemma~\ref{lem:seam}.
+For the lower estimate use the collar construction of
+\cite[Section 1]{Fixed}. We recall the short argument.
+Order the $q$ sites on a nearest-neighbour serpentine path.
+The bits
+\[
+ x_i(b)=\lfloor (i+1)r+b\rfloor-\lfloor ir+b\rfloor,\qquad
+ 0\le i<q,\quad b\ \text{uniform on }[0,1)
+\]
+have constant sum $m$ and individual mean $r$. Matching
+the ones in order and the zeros in order takes $x(0)$ to
+$x(b)$ by a permutation of displacement $O_\eta(1)$ along
+the path. Such permutations are products of boundedly many
+rounds of disjoint neighbour swaps. Divide the path into
+blocks longer than twice the displacement bound and of bounded
+size. Exchange the equally many elements crossing each division
+in the two directions within disjoint strips, then permute
+within the blocks.
+
+Separate swaps by axis and use two like signs out of three
+layers per axis, copying on the spare layer. For $k=1,2$ keep
+$k-1$ full matchings off the working axis and the same-cell
+edges. Every zero bit may now stay or advance a directed unit
+step, with distinct destinations. First perform the forward
+swaps, then advance all particles except those making a
+backward swap. This implements the intended swaps up to
+a common translation, since the neighbour just behind a
+backward particle is vacant. Pad with empty rounds and
+translate subsequent instructions. Complement for $k=3$.
+The final translation is independent of $b$.
+This gives a bounded collar in either reading direction
+from the fixed $x(0)$ to a random mask of uniform mean $r$.
+
+Discard a collar at each end of the word, losing only $O_\eta(q)$
+in $S$ by cutting. Join the corresponding random collars
+to a maximizing law on the remaining slab, closing its
+horizontal sides, by Lemma~\ref{glue}. The remaining two
+faces are deterministic and equal. This gives the lower
+bound in \eqref{eq:sector}. Bounded heights are covered
+by the linear bound and the possibility of copying any mask.
+
+If $r$ tends to an endpoint, the upper estimate follows
+from joint continuity on the compact space of laws and
+means. For the lower estimate, the diagonal transfer entries
+agree for either sign, and a mask differing in $o(q)$ bits
+from the constant endpoint can be chosen with diagonal
+log count $q$ times the endpoint entropy per cell up to
+$o(q)$. Indeed this is the planar toggle argument of
+\cite[Section 1]{Fixed}: for a nondeterministic endpoint use
+a near-optimal planar torus law with symmetric edge means
+by Lemma~\ref{glue}. With probability bounded below a fixed
+positive fraction of same-cell edges can be toggled in the
+required direction. Conditioning on this event retains the
+entropy rate by the planar upper bound on both parts.
+Among $\exp(o(q))$ choices of toggle locations some one
+choice therefore retains the same rate. Toggle there and
+repeat with that mask in every layer. Deterministic endpoints
+only require copying. This completes the proof.

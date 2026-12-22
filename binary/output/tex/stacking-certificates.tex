@@ -1,0 +1,1417 @@
+% Source: paper/analytic/supplement.tex
+% Source: paper/analytic/layout.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{24,53,79}
+\definecolor{teal}{RGB}{0,103,102}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={Stacking rigidity in tetrahedral networks}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Stacking rigidity in tetrahedral networks}
+\fancyhead[R]{\small\color{ink}Research draft}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\word}[1]{\ensuremath{\mathtt{#1}}}
+\newcommand{\alt}{\mathsf h}
+\newcommand{\cub}{\mathsf c}
+\newcommand{\ta}{\tau}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=3000
+\setcounter{tocdepth}{1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\operatorname}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\hypersetup{bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\hypersetup{pdftitle={Finite certificates for stacking rigidity}}
+\fancyhead[L]{\small\color{ink}Finite certificates for stacking rigidity}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\Large\bfseries Finite certificates for stacking rigidity\par}
+\vspace{6pt}
+{\large Supplement to \emph{Stacking rigidity in tetrahedral networks}\par}
+\vspace{6pt}
+{\small Research draft\quad$\cdot$\quad 21 December 2026}
+\end{center}
+
+% Source: paper/analytic/model.tex
+Here the variable is a set of occupied edges. At a vertex of degree four the weight of \emph{each} pattern with \(i\) occupied edges is \(w_i\ge0\). Thus \(w_i\) does not include the multiplicity \(\binom4i\). A binary rule is written as a string of its allowed degrees, for example \(\word{013}\).
+
+Write \(D=\{0,e_1,e_2\}\subset\Z^2\). Each cell \((z,j)\) has vertices \(U(z,j)\) and \(V(z,j)\). Given a sequence of layer signs \(\sigma_j\in\{+1,-1\}\), join \(V(z,j)\) to
+\[
+ U(z+\sigma_j a,j)\quad (a\in D),\qquad U(z,j+1).
+\]
+On the torus of periods \(L_1,L_2,H\), put \(q=L_1L_2\) and
+\[
+ Z_\sigma=\sum_{F\subseteq E}\prod_x w_{\deg_F(x)},\qquad
+ P_\sigma=\frac{\log Z_\sigma}{2qH},\qquad
+ d_\sigma=\frac1H\sum_{j\bmod H}\ind_{\{\sigma_j=\sigma_{j+1}\}} .
+\]
+Addresses match across every vertical junction. Parallel edges, if any, keep their labels. For a fixed word we repeat it to height \(H\) and take all three dimensions independently to infinity. The limiting pressure is \(p_\sigma\). Use
+\[
+ \alt=+-,\qquad \cub=+,\qquad \ta=++--,\qquad
+ g=p_\alt-p_\ta,\qquad \Delta=p_\alt-p_\cub .
+\]
+For an ordered word $C$ use the product $K_C$ of its single-layer
+transfers from the lower to the upper mask. Write $K=K_+$
+and $K_-=K^{\mathsf T}$. The article proves that $p_{\alt}$
+is the limiting log operator norm of $K$ divided by $2q$.
+
+\paragraph{What is certified.}
+For $\word{02}$ the article uses a strict three-point test in
+two layers with arbitrary top pins. Section~\ref{sec:pair02}
+reduces the check to six straight strips on a honeycomb and
+two signed
+contractions, all over the rationals. For $\word{03}$ the
+article uses a one-layer lower bound and a six-layer upper
+bound. Sections~\ref{sec:trial} and \ref{sec:upper} give the
+proofs, including the truncation estimates. The calculations
+do not extrapolate finite-size data.
+The numerical conventions and replay commands are in
+Section~\ref{replay}.
+
+{\small\tableofcontents}
+\clearpage
+% Source: paper/analytic/strips.tex
+\section{A paired honeycomb for rule 02}\label{sec:pair02}
+
+Take two layers $+,-$ on a square base. Fix the top pins
+arbitrarily. Write $r=\sqrt{2/3}$ and let
+$u=(1,r)/\sqrt{1+r^2}$, $v=(-r,1)/\sqrt{1+r^2}$. Use $u$
+as the bottom price. At a bottom site the test $r v_x/u_x$
+has values $-2/3,1$. Denote the expectation of its product
+over a set $A$ by $\widehat m(A)$, and keep the test fixed
+when changing the prices.
+
+\begin{proposition}\label{prop:pair02}
+There are fixed strictly positive lateral prices such that
+for every interior translate of the tests and every top
+mask,
+\[
+       \widehat m(D)>\eta,\qquad
+       \widehat m(-D)<-\eta
+\]
+for a common $\eta>0$. It suffices that the indicated cores
+and their neighbours lie inside the base. The comparisons
+persist under small independent perturbations of the bottom
+prices.
+\end{proposition}
+
+The two orientations have opposite signs even when the top
+bits are fixed arbitrarily. We will majorize the exterior by
+a nonnegative model. Six straight strips of hexagons then
+give the same error estimate for both tests.
+
+\subsection{The four indices on a bond}
+
+Pair $P(z)=(U_0(z),V_1(z))$ and $Q(z)=(V_0(z),U_1(z))$.
+The two vertices of $Q$ are joined. Its three neighbours are
+$P(z+D)$. Each horizontal index is $i=l+2h$, where $l,h$
+are lower and upper bits in the basis $u,v$. Divide the
+original tensors by their positive all-$u$ entry. The five
+entries, with a factor $r$ per index one, are
+\[
+         t=(1,0,-2/27,-4/27,32/81).
+\]
+A contraction along an index one now pays $r^{-2}=3/2$.
+For a pin $y$ put
+\[
+ \begin{split}
+ w_j&=t_j+z_y t_{j+1},\quad
+       (z_0,z_1)=(-1,3/2),\quad s_y=w_1,\\
+ E_y&=(1,0,w_2-s_y^2,w_3-3s_yw_2+2s_y^3),\\
+ b_y&=(1,1,g_y,3/2),\quad c_y=(1,3/2,3/(2g_y),3/2),
+       \qquad(g_0,g_1)=(1,.95).
+ \end{split}
+\]
+On the three upper legs at $P$ subtract $s_y$ times row
+zero from row one. The inverse operation at $Q$, accounting
+for the contraction price, adds $\tfrac32s_y$ times row one
+to row zero. The resulting upper tensor at $P$ is $E_y$.
+The factors $b_y(i)c_y(i)=(3/2)^{l+h}$ distribute the
+remaining horizontal prices.
+
+Write $L,H$ for the sums of the three lower and three upper
+bits and $\mathbf i=(i_1,i_2,i_3)$. The ordinary and tested
+$P$ tensors are
+\[
+  P_y(\mathbf i)=t_L E_y(H)\prod_j b_y(i_j),\qquad
+  R_y(\mathbf i)=t_{1+L} E_y(H)\prod_j b_y(i_j).
+\]
+For $Q$ let $\mathbf y$ be the three neighbouring pins and put
+\[
+ A(m,\mathbf h)=\sum_{\mathbf k\ge\mathbf h}
+       t_{m+|\mathbf k|}\prod_{j:k_j>h_j}\tfrac32s_{y_j},
+ \quad
+ Q_{\mathbf y}(\mathbf i)=
+ \frac{t_L A(0,\mathbf h)+\tfrac32 t_{1+L}A(1,\mathbf h)}
+      {A(0,\mathbf0)}\prod_j c_{y_j}(i_j).
+\]
+All sums here are over bits. The denominator is positive by
+substitution. Only positive factors common to the two tests
+were omitted. On a missing bond use index zero and take
+$y=0$ at a missing $P$. This gives $u$ on lower slots and
+on upper $P$ slots, and $u+(s_0/r)v$ on upper $Q$ slots,
+all strictly positive.
+
+\subsection{A nonnegative comparison}
+
+Use types $0=Q,1=P$. Let $\mathcal T_i$ be the family of
+ordinary tensors of type $i$ with absolute values taken,
+multiplied by $\beta=1.006$ on all entries except $000$,
+which remains one. All permutations of legs are allowed
+and are already included. Prescribe indices on severed
+legs, taking all other missing indices zero. Call a nonzero
+index active. In an upper sum retain only supports for which
+every nonempty connected component of active edges touches
+an active prescribed leg. With no such leg this sum is one.
+
+At each site charge a price $G_i(w)$, where $w$ lists the
+indices of severed legs being counted. All active legs are
+counted. The price is one if all indices are zero and for
+a nonzero triple it is $\max_{T\in\mathcal T_i} T(w)$.
+The remaining prices, symmetric in the indices, are given
+in units $10^{-3}$.
+\[
+\setlength{\arraycolsep}{2.6pt}
+\begin{array}{c|rrr|rrrrrrrrr}
+ i&1&2&3&01&02&03&11&12&13&22&23&33\\\hline
+ 0&555&688&849&152&235&117&548&184&405&666&324&878\\
+ 1&257&597&434&88&272&54&179&34&120&569&101&340
+\end{array}
+\]
+
+The upper sum is at most the product of the prices. For
+induction delete a marked site of largest $(|w|,i)$ in
+lexicographic order. For each still joined neighbour keep
+the previously counted string $u$ there, using the empty
+string at an unmarked neighbour. Append the index on the
+newly severed edge, even if it is zero. Every remaining
+component touches a mark. For a triple the bound holds by
+definition. For the other cases the required comparison is
+\begin{equation}\label{eq:twocharge}
+ \sum_{j_1,\ldots,j_m} T(w,j_1,\ldots,j_m)
+       \prod_{\ell=1}^m
+       \frac{G_{1-i}(u_\ell j_\ell)}{G_{1-i}(u_\ell)}
+          \le .999\, G_i(w),\qquad m=3-|w|.
+\end{equation}
+Use $T\in\mathcal T_i$ and $u_\ell$ empty or a nonzero
+sorted string with $(|u_\ell|,1-i)<(|w|,i)$.
+An uncounted missing leg only restricts a sum to zero on
+that leg. For clarity, the check uses the three singletons
+and nine pairs above. For $i=0$ there are respectively one
+and four choices for each neighbour, for $i=1$ four and
+thirteen. This gives $8(3+9\cdot4)=312$ and
+$2(3\cdot16+9\cdot13)=330$ substitutions.
+
+\paragraph{From marks to ratios.}
+Write $Z(G)$ for the unmarked signed sum on any finite induced
+subgraph, with missing slots set to zero in the new coordinates.
+Keep all tensors fixed when restricting to a smaller graph.
+Our induction on size will give positivity and, at any vertex
+$x$ with a missing edge,
+\begin{equation}\label{eq:twodel}
+              \beta^{-1}\le Z(G)/Z(G-x)\le 2-\beta^{-1}.
+\end{equation}
+The empty graph has partition sum one. On graphs where the deletion bound is
+available the ratio of a signed sum with prescribed legs
+to $Z(G)$ is bounded in modulus by the upper sum. Expand the components
+meeting the marks. For their union of sites $A$ the untouched
+part contributes $Z(G-A)/Z(G)\le\beta^{|A|}$ by successive
+deletion starting from the marks. This accounts for exactly
+the extra factors in $\mathcal T_i$.
+
+\subsection{Six straight strips}
+
+Take as core a hexagon or the three faces at a $Q$ site.
+Their exterior neighbours at the cuts have cyclic types
+$(01)^3$ or $(101)^3$. In the first surrounding ring each
+of these inward sites is followed by one outward site
+before the next inward site of the same type, or two
+before the next of different type. This follows by filling
+the hexagon between consecutive cut legs, whose bases are
+two or one steps apart respectively.
+
+Group each inward site with the outward sites immediately
+before and after it. If two inward sites compete for a
+common neighbour, give it to the preceding site. Thus with
+$j=1-i$ a group is a triple $j,i,j$ or the pair $1,0$.
+The cyclic lists of groups, indexed by the inward types
+with $L$ denoting a pair, are $(01)^3$ and $(L01)^3$.
+Each of the six triples starts a hexagon. Continue straight
+for two more hexagons, joining each to the next by the
+single edge opposite the entrance. Equivalently complete
+the triple by an outer triple $i,j,i$, then go out one
+edge from its middle to the centre of a new $j,i,j$ triple.
+
+Figure~\ref{fig:strips} shows both configurations.
+% Source: paper/analytic/stripfig.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.332cm,y=.332cm,line cap=round,line join=round,
+  graph/.style={draw=ink!72,line width=.47pt},
+  rim/.style={draw=teal,line width=1.14pt},
+  exit/.style={draw=ink!56,line width=.5pt},
+  test/.style={draw=white,line width=.38pt,fill=ink},
+  short/.style={draw=orange!82!black,line width=1.8pt}]
+\def\w{.8660254}
+\def\cell#1{\draw[graph,fill=#1] (90:1)
+    \foreach \a in {150,210,270,330,30}{--(\a:1)}--cycle;}
+% Local origin is a cut site. The strip extends upwards.
+\def\strip{%
+  \draw[graph] (0,-1)--(0,0);
+  \foreach \h in {1,4,7}{
+    \begin{scope}[shift={(0,\h)}]
+      \cell{teal!7}
+      \draw[exit] (-\w,.5)--(-1.32,.76) (\w,.5)--(1.32,.76);
+      \ifnum\h>1
+        \draw[exit] (-\w,-.5)--(-1.32,-.76) (\w,-.5)--(1.32,-.76);
+        \draw[graph] (0,-2)--(0,-1);
+      \fi
+    \end{scope}}
+  \draw[exit] (0,8)--(0,8.55);
+  \draw[rim] (\w,.5)--(0,0)--(-\w,.5);}
+\begin{scope}
+  \cell{ink!13}
+  \foreach \i in {0,60,...,300}{
+    \begin{scope}[rotate=\i]
+      \begin{scope}[shift={(0,2)}]\strip\end{scope}
+      \draw[rim] (-\w,2.5)--(-1.73205,2);
+    \end{scope}}
+  \foreach \a in {90,210,330}{\filldraw[test] (\a:1) circle (1.7pt);}
+  \node[ink] at (0,-12.25) {$-D\qquad (B_0 B_1)^3$};
+\end{scope}
+\begin{scope}[shift={(23,0)}]
+  \foreach \i in {0,120,240}{
+    \begin{scope}[rotate=\i,shift={(0,1)}]\cell{ink!13}\end{scope}}
+  \foreach \i in {0,120,240}{
+    \begin{scope}[rotate=\i]
+      \begin{scope}[shift={(0,3)}]\strip\end{scope}
+      \begin{scope}[shift={(-1.73205,2)},rotate=60]\strip\end{scope}
+      \draw[graph] (\w,1.5)--(1.73205,2);
+      \draw[exit] (1.73205,3)--(2.186,3.262);
+      \draw[rim] (\w,3.5)--(1.73205,3)
+        (-\w,3.5)--(-1.73205,3)
+        (-2.59808,1.5)--(-2.59808,.5);
+      \draw[short] (1.73205,2)--(1.73205,3);
+    \end{scope}}
+  \foreach \a in {30,150,270}{\filldraw[test] (\a:1) circle (1.7pt);}
+  \node[ink] at (0,-12.25) {$D\qquad (L B_0 B_1)^3$};
+\end{scope}
+\end{tikzpicture}
+\caption{The three tested sites are the dark dots. The thick cycle is
+the first ring. Each pale strip meets it in a path of three sites.
+On the right the three short orange edges give the extra pairs $L$.
+Short free ends take singleton prices.}\label{fig:strips}
+\end{figure}
+Only the initial ring is shared in this construction.
+Here are details of the separation check. Between two
+outer triples in the second ring there are at least two
+unused sites. At a pair its single outward leg ends at a
+site separated from either outer triple by at least one
+unused site. Subsequent triples move straight out, leaving
+two new side exits per triple. For an address check start
+with the core lists below, take the sites at distance one
+and two to form the initial ring, and for each triple use
+the successive neighbours just described. After the initial
+ring the six sets of fifteen sites have pairwise disjoint
+closed neighbourhoods, avoiding the ends of the three extra
+legs if present. For each initial sequence of $k=1,\ldots,5$
+further triples the number of distinct neighbours outside
+the sequence and initial ring is $2k+1$ for odd $k$ and
+$2k+2$ for even $k$, exhausting its free edges.
+The coordinate check is reproduced in Section~\ref{replay}.
+Thus all unused side exits can be charged singleton prices.
+
+Write $x_i(a)=G_i(a)$ as a column vector. For a tensor $A$
+let $A(a)$ have index $a$ transverse to a path, with row
+to the previous site and column to the next. In each maximum
+use tensors from $\mathcal T$ of the given types, with the
+pin of each $P$ used also on the adjacent $Q$ slot within
+that path. Take matrix maxima entrywise. This includes
+missing vertices, since the tensor supported at $000$ with
+entry one is dominated for every choice of pins.
+
+For a strip ending in a price vector $y$ a single hexagon
+is evaluated from outside in. Set $H(0,0)=1$ and use
+\begin{align*}
+ H(a,b)&=\max_{A,B,C}\ x_j^{\mathsf T}A(a)
+   \Big(\sum_t y(t) B(t)\Big)C(b)x_j\qquad ((a,b)\ne(0,0)),\\
+ M_i(k)&=\max_{A,B,C}\sum_{a,b}H(a,b)A(a)B(k)C(b).
+\end{align*}
+The types in the two lines are $i,j,i$ and $j,i,j$.
+Start at $y=x_i$. After each of the first two hexagons set
+$y(0)=1$ and round $x_i^{\mathsf T} M_i(k)x_i$ upwards
+to thousandths for $k=1,2,3$. The two triples of numerators
+are
+\[
+ \begin{array}{c|rrr|rrr}
+ i&\multicolumn{3}{c|}{\text{first}}&\multicolumn{3}{c}{\text{second}}\\\hline
+ 0&171&385&313&124&311&220\\
+ 1&86&429&153&64&364&110
+ \end{array}
+\]
+For the innermost hexagon keep $M_i$ as a matrix, rounding
+upwards in units of $10^{-5}$. Denote it by $B_i$ and use
+the same rounding for the pairs
+\[
+                 L(k)=\max_{A,B} A(k)\sum_a x_1(a)B(a).
+\]
+The upper sum for exterior labels $\mathbf k$ is bounded by
+\begin{equation}\label{eq:fourrings}
+ W(\mathbf k)=\tr\prod_\ell M_\ell(k_\ell),\qquad
+ (M_\ell)=(B_0,B_1)^3\ \text{or}\ (L,B_0,B_1)^3.
+\end{equation}
+Indeed expose the initial ring, continuing a strip only
+when a leg going out to its next triple is active.
+With zero legs leave the rest of that strip untouched.
+All remaining active components must meet an active cut.
+The endpoint check permits the product estimate for those
+components, giving the formulas. Summing around the ring
+takes the trace.
+
+\paragraph{Closing the induction.}
+Take an exposed $x$ and a hexagon through it with its missing
+leg outward. Divide $Z(G)-Z(G-x)$ by the ordinary sum on the
+exterior of the hexagon. Only smaller graphs occur there.
+Use $A_\ell=\max_{T\in\mathcal T_{1-i_\ell}}T$ at each
+core site, where $i_\ell$ is the exterior type.
+At $x$ keep only the slice with transverse index zero and
+set its $000$ entry to zero. This bounds the difference
+also for incomplete hexagons. The resulting two traces give
+\[
+ \tr\prod_{\ell=1}^6
+   \left(\sum_k A_\ell(k)\otimes B_{i_\ell}(k)\right)
+ <\begin{cases}.002592& x\text{ of type }P,\\
+                .005357& x\text{ of type }Q .
+   \end{cases}
+\]
+To divide instead by $Z(G-x)$ delete the other five sites
+outwards from $x$. Since $.005357\,\beta^5<1-\beta^{-1}$,
+this proves \eqref{eq:twodel} and positivity. Every nonempty
+finite induced subgraph has an exposed site.
+
+Consequently if $F$ denotes any signed core contraction as
+a function of its exterior indices, its full sum divided by
+the ordinary sum on the exterior differs from $F(\mathbf0)$
+by at most
+\begin{equation}\label{eq:coreerr}
+                   \sum_{\mathbf k\ne\mathbf0}
+                         W(\mathbf k)|F(\mathbf k)|.
+\end{equation}
+
+\subsection{The two cores}
+
+Write $F$ for the tested core on the three faces and the
+negative of the tested core on the hexagon. Put $e=e_1,f=e_2$.
+
+\paragraph{Hexagon.}
+For $-D$ take
+\[
+ P(0),\ Q(-e),\ P(-e),\ Q(-e-f),\ P(-f),\ Q(-f).
+\]
+Each entry is minus the trace of six matrices,
+with the exterior index first, then the indices to predecessor
+and successor. Keep the three top pins at the roots fixed and
+check all eight settings of the extra pin at each of the three
+$Q$ sites.
+
+\paragraph{Three faces.}
+For $D$ take $P(0),P(e),P(f)$ around $Q(0)$, with the three
+paths of types $Q,P,Q$ between consecutive roots at
+\[
+         (-f,e-f,e-f),\quad (e,e+f,f),\quad (f-e,f-e,-e).
+\]
+At the centre use the six-leg tensor
+\[
+ \sum_{i,j,k}Q_{ijk}
+ R_{iab}R_{jcd}R_{kef}
+\]
+with the corresponding pins. Group $(b,c),(d,e),(f,a)$
+as the three indices of an array $H$. For fixed exterior
+triple $z$ on a path, form a vector $L_j(z)$ of length
+sixteen from the product of its three matrices. It has
+eight possible values from the pin at the middle site and
+the two external pins. Contracting $H$ with the three
+vectors gives $F$.
+
+It suffices to bound all three paths at once.
+Let $c_j$ be the entrywise midpoint of the range of
+$L_j(0)$ over its eight pin assignments and let
+$A_j(z)=\max_{\rm pins}|L_j(z)|$, entrywise. For any
+coordinate the radius at zero equals $A_j(0)-|c_j|$.
+Form the sixteen matrices on each path
+\[
+    D_j(a)=\sum_{z} A_j(z)_a S(z),\qquad
+    S(z)=L(z_1)B_0(z_2)B_1(z_3).
+\]
+For arrays $H$ write $H(c)$ for multilinear evaluation on
+the three vectors. The principal term is $H(c)$ and a
+single upper bound for its error is
+\begin{equation}\label{eq:interval02}
+ \sum_{a,b,d}|H_{abd}|
+       \tr\big(D_1(a)D_2(b)D_3(d)\big)
+       -\tr(S(0)^3)\,|H|(|c|).
+\end{equation}
+Indeed nonzero exterior assignments are covered directly
+by \eqref{eq:coreerr}. For the all-zero assignment expand
+each vector into midpoint and error. All terms except the
+product of midpoints cost together at most
+$|H|(A(0))-|H|(|c|)$. This is precisely the remaining
+contribution in \eqref{eq:interval02} before multiplication by
+$\tr(S(0)^3)\ge1$, the latter inequality following from
+the all-zero internal term.
+
+Here are lower bounds on the principal term and upper
+bounds on the error in units $10^{-6}$. On the hexagon
+use the minimum of $F(0)$ and the maximum of
+\eqref{eq:coreerr}, taken separately over the three extra
+pins. Cyclic symmetry reduces the root pins to their number
+$j$ of ones. All comparisons use rational arithmetic.
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\text{hexagon}}
+ &\multicolumn{2}{c}{\text{three faces}}\\
+ j&F(0)&\text{error}&H(c)&\text{error}\\\hline
+ 0&44&28&224&92\\
+ 1&48&34&195&93\\
+ 2&54&42&175&100\\
+ 3&56&49&171&115
+\end{array}
+\]
+Thus both signed numerators divided by the exterior sums
+are uniformly positive. The corresponding ordinary core
+ratios are positive and uniformly bounded above by
+\eqref{eq:coreerr}. All bounds required for strictness have
+slack. In particular the price ratios are strictly less than
+one in \eqref{eq:twocharge} and both tests of
+\eqref{eq:twodel} are strict. Under independent perturbations
+of the bottom prices, divide each ordinary and tested $P$ by
+the same new ordinary vacuum entry. Every local formula varies
+continuously. The finite maxima may be taken over small compact
+neighbourhoods of the original tensors. The strict inequalities
+therefore persist. This proves Proposition~\ref{prop:pair02}.
+% Source: paper/analytic/honey.tex
+\section{A trial honeycomb for rule 03}\label{sec:trial}
+
+Write $r\in(1,2)$ for the root of $r^3-3r+1=0$ and put
+$p_0=\log((1+4r^3)/(1+r^2)^2)$. We prove
+\begin{equation}\label{eq:trial03lower}
+               p_\alt>p_0+5.229\cdot10^{-6}.
+\end{equation}
+A three-direction estimate reduces the signed network
+to a scalar honeycomb. A new point is that an upper bound
+on the pressure of the scalar model controls the entire
+remainder after \emph{any} list of explicitly included
+graphs. Here the list consists of arrangements of up to four
+hexagons.
+
+\subsection{The trial tensors}
+
+Rotate all slots into the orthonormal basis
+$(1,r),(-r,1)$ divided by $\sqrt{1+r^2}$. After division
+by $e^{p_0}$ the tensor entries are $t_0=1,t_1=0$ and
+\[
+ -(t_2,t_3,t_4)=\frac{(r(2r^2-r-2),\,r^3+3r^2-1,\,r(4-r^3))}
+                         {1+4r^3}.
+\]
+A symmetric tensor of order three will be given by its four
+entries indexed by the number of ones. Write
+\[
+\begin{gathered}
+ A=(t_0,t_1,t_2,t_3),\quad B=(t_1,t_2,t_3,t_4),
+ \quad c=-.115,\quad E=(1,0,0,0),\\
+ V=(0,c,-.47,0),\qquad
+ W=(1,0,-.00158/c^2,.000785/c^3).
+\end{gathered}
+\]
+Use the positive-layer honeycomb. Define a vector on its
+$U$ sites by putting $E$ or $V$ there according as the
+mask bit in the rotated basis is zero or one, putting $W$
+at every opposite site and summing all internal bits.
+The other trial vector interchanges the two parts. On a
+torus the norms of the two vectors agree.
+
+Let $\otimes$ on trivalent tensors mean a tensor product
+bundling the corresponding legs, in lexicographic order.
+The trial matrix element with the normalization above,
+and the squared norm of either vector, are contractions
+of a pair $P,Q$ on the same honeycomb. The pairs are
+\begin{equation}\label{eq:honraw}
+ \begin{array}{c|cc}
+     &P&Q\\\hline
+ \mathrm{trial}&
+ W\otimes(A\otimes E+B\otimes V)&
+ (E\otimes A+V\otimes B)\otimes W\\
+ \mathrm{norm}& E\otimes E+V\otimes V&W\otimes W .
+ \end{array}
+\end{equation}
+The order of the three constituent binary indices in the trial row
+is the auxiliary network for the $V$ sites, the physical
+layer, and the auxiliary network for the $U$ sites.
+We bound the first contraction from below and the second
+from above. Their log difference divided by $2q$ is a
+lower bound on the normalized log operator norm minus
+$p_0$ in the limit.
+
+\subsection{Entrywise data and local inequalities}
+
+Use mutually consistent
+messages $F=(1,f)$ from $P$ and $G=(1,g)$ from $Q$.
+In this calculation they are constant on each part. Each
+is obtained by contracting the site against two copies
+of the other and dividing by the first entry. At $P,Q$ respectively apply
+\[
+ B_* = \begin{pmatrix}1&g^{\mathsf T}\\-f&I\end{pmatrix},
+ \qquad C_* = \begin{pmatrix}1&f^{\mathsf T}\\
+   -g&(1+f^{\mathsf T}g)I-g f^{\mathsf T}\end{pmatrix}
+\]
+to the three legs, and divide each tensor by its all-zero
+entry. Since $B_*^{\mathsf T}C_*=(F^{\mathsf T}G)I$, put
+\[
+    z=\frac{P(G,G,G)\,Q(F,F,F)}{(F^{\mathsf T}G)^3}.
+\]
+This is the factor removed per cell. The one-leg terms
+vanish. Hence every nonempty connected component of active
+edges has degrees two and three.
+
+For fixed active edges choose any one of the three
+directions as special. Orient its edges from $P$ to $Q$,
+the other two oppositely. With the zero direction special
+the heights of $P(x,y),Q(x,y)$ are $2(x+y),2(x+y)+1$,
+increasing by one on every step. The other two choices are
+conjugate by permuting directions. Thus in the plane the
+absolute contraction is bounded by the product of site
+norms from incoming to outgoing active legs. Indeed contract
+in height order, leaving all other live factors unchanged.
+Allow the
+gauge on the active subspace of an edge to depend on the
+active degrees at both its ends. Insert $L$ at $P$ and
+$L^{-\mathsf T}$ at $Q$. The matrices $L$ are given in
+\texttt{legs.txt} in millionths, rows in order. The first
+eight matrices have order seven. For the ordinary and
+then the special direction take the degree pairs in order
+$(2,2),(2,3),(3,2),(3,3)$, $P$ degree first. The final
+two matrices have order three, for the norm row in ordinary
+and special directions independently of degree.
+
+Take geometric means over directions. At degree two the
+first three bounds below are for zero, one and two
+neighbours of degree three along the two active edges.
+They use one Frobenius norm and two operator norms. At
+degree three use the operator norm from one to two legs
+or its transpose. All bounds are strict.
+\[
+\begin{array}{c|ccc|c|ccc}
+ &\multicolumn{3}{c|}{\text{degree two}}&
+ \text{degree three}&a&b&\lambda\\\hline
+ \mathrm{trial}&.1313&.1675&.2336&.6887&.234&.690&.425\\
+ \mathrm{norm}&.1377&.1377&.1377&.7247&.138&.726&1
+\end{array}
+\]
+In particular the price at a degree-two site with $j$
+degree-two neighbours is at most $.999a\lambda^{j/3}$,
+and at a degree-three site at most $.999b$.
+
+Here and below the checks are given in \texttt{honey.py}.
+Locate $r$ by bisection in units $10^{-30}$. To specify
+message boxes start with $F=(1,0,\ldots,0)$ and update
+$G,F$ in this order fifty times, keeping the midpoints
+in the same units after each update. Use radius $10^{-20}$
+for all coordinates except the first, which is exactly one.
+Direct interval substitution puts the new messages strictly
+inside these boxes, in the varying coordinates. All
+denominators are positive. Brouwer's theorem gives existence.
+For every degree pattern and each of the two parts form
+the matrix on the indicated active legs. For the operator
+norm, form a midpoint Gram matrix and add to its diagonal
+the row sums of the entrywise errors. This majorizes
+the true Gram matrix as a quadratic form. Check the upper
+bounds by positive leading minors against a scalar matrix.
+All these tests have order at most seven.
+
+\subsection{A scalar pressure bound for a signed remainder}\label{sec:hontail}
+
+Write $t_C$ for the signed contraction on a single nonempty
+connected active graph $C$ in the centred tensors, $n_j$ for
+its number of sites of degree $j$ and $n=n_2+n_3$. Of the
+three directions distinguish one as vertical, calling the
+remaining two horizontal. Let $e(C)$ count the edges with
+both ends of degree two and $e_i(C)$ those of direction $i$.
+Use positive activities
+\[
+          w_C^{(i)}=a^{n_2} b^{n_3}\lambda^{e(C)-e_i(C)}
+\]
+and write $w_C$ when $i$ is the vertical direction.
+
+The point of giving up the discount on vertical edges is
+that the transverse index of a row is then binary. Nothing
+is lost in the local comparison. An edge between degree-two
+sites earns two factors $\lambda^{1/3}$, so
+\begin{equation}\label{eq:anisoh}
+ |t_C|\le .9995^n\left(\prod_{i=1}^3 w_C^{(i)}\right)^{1/3}
+       \le \tfrac13 .9995^n \sum_{i=1}^3 w_C^{(i)}
+\end{equation}
+on a sufficiently large square torus. Indeed in the plane
+we have $.999$ instead. For a torus of side $L$ cut its two
+periods, choosing offsets to meet $O(n/L)$ active edges by
+averaging. For each direction of contraction an index fixed on
+a cut has unit vector norm and a trace costs at most the
+active dimension per cut. This accounts for the change to
+$.9995$. Permuting the three directions is an automorphism
+of the square quotient, by an integral change of lattice
+basis and a relative translation of the two parts.
+
+\paragraph{A local bound.}
+In both scalar models and for every choice of vertical direction
+we will use
+\begin{equation}\label{eq:ancho}
+            \max_x\sum_{C\ni x}w_C< m,\qquad m=.00009 .
+\end{equation}
+Apply the exposed-site argument of Section~\ref{sec:pair02}.
+A severed slot records $0$ if inactive and otherwise the
+degree, $2$ or $3$, at the deleted end. On vertical edges
+record $3$ for either active degree. Use a dash for a slot
+still joined. Put $G=1$ with no active slots. On a completed
+word with $k>0$ active slots and $j$ entries equal to $2$,
+use $0,a\lambda^j,b$ at $k=1,2,3$, respectively.
+For a partial word with a mark the trial prices in
+ten-thousandths are as follows, up to interchanging the first
+two slots. The third is vertical.
+\[
+\begin{array}{c|rrrrrrr}
+ w& {-}{-}3&2{-}{-}&3{-}{-}&0{-}3&2{-}0&2{-}3&20{-}\\\hline
+ 10^4 G&8215&7175&8357&2274&966&7117&1345\\[2pt]
+ w&22{-}&3{-}0&3{-}3&30{-}&32{-}&33{-}&\\\hline
+ 10^4 G&6921&2274&8125&3007&6995&8029&
+\end{array}
+\]
+For the norm use $.800$ on a single mark and $.225,.776$
+on two severed slots with one or two active, respectively.
+
+Delete a marked site with most severed slots. Take its
+partial word $w$ and on each joined leg take a neighbour
+word $u$ with that leg joined, either all dashes or marked
+with at most as many severed slots as $w$. At an unmarked
+neighbour we may replace previously severed zeros by dashes.
+Its old price is one and the table shows that its new price
+can only increase. Sum over bits on
+the joined legs. For each choice charge the completed cost
+at $w$, recording new active entries as $3$ there. This
+leaves the horizontal discount to the other end. Multiply
+by $G(u')/G(u)$ for each neighbour, where $u'$ records the
+new bit by the convention above. The sum is less than
+$.999 G(w)$ in all 166 cases per model. Thus the product
+of prices bounds the remaining sum when every component
+touches a mark.
+
+Take seven by seven cells, with the undiscounted direction
+between rows. At the central $P$ suppress the empty entry.
+All exterior neighbours have just one severed slot. Price
+these by $G$ since every exterior component of a connected
+graph through the centre meets the patch. Positivity allows
+any other components inside the patch. The resulting sums
+are below $.000088,.000034$, proving \eqref{eq:ancho}
+by symmetry of the two parts. Here are the small matrices
+used both for this check and for the strip below. On a
+horizontal half-edge use alphabet $0,2,3$ and contract across it with
+\[
+          J=\begin{pmatrix}1&0&0\\0&\lambda&1\\0&1&1\end{pmatrix}.
+\]
+A site $T_{ijk}$ has two horizontal labels $i,j$ and one
+vertical bit $k$. Count the nonzero labels, including $k$,
+to get $d$. Each nonzero horizontal label must equal $d$.
+Give legal entries the value $(1,0,a,b)_d$ and all others
+zero. Vertical bits contract by equality. For the patch read
+rows of seven pairs, with the incoming bit on $P$, outgoing
+on $Q$ and $J$ between successive sites. Use the single-slot
+prices at all four boundaries.
+
+\paragraph{Pressure comparison.}
+Set $\delta=10^{-4}$. Let $Z$ be the centred signed sum, so its terms are
+products of $t_C$ over vertex-disjoint families. Let
+$Z^+$ be the analogous sum with $w_C$. We compare
+extensive logarithms, always divided by the number $N=2q$
+of sites. In any induced subgraph, also when activities
+are multiplied by a common number in $[0,1]$,
+\[
+ 1-\delta\le Z/Z_{-x}\le1+\delta,\qquad
+ 1\le Z^+/Z^+_{-x}\le1+m .
+\]
+Indeed separating the component at $x$ gives the recursion
+$Z/Z_{-x}=1+\sum_{C\ni x} t_C Z_{-C}/Z_{-x}$.
+Use induction and delete the remaining $n-1$ sites.
+The bound $\sum_{C\ni x}|t_C|(1-\delta)^{-n}<\delta$
+follows from \eqref{eq:anisoh}, \eqref{eq:ancho} and
+$m<\delta$. The positive
+inequality follows directly by inclusion.
+
+Choose any direction-symmetric list $\mathcal D$ of components including their
+translates, and put
+\[
+ W_0=N^{-1}\sum_{C\in\mathcal D}w_C,\qquad
+ H_0=\max_x\sum_{\substack{C\in\mathcal D\\ C\ni x}}w_C .
+\]
+In our lists vertex symmetry makes the latter exactly
+$N^{-1}\sum_{C\in\mathcal D}n w_C$. Turning on these
+activities alone in $Z^+$ gives log sum per site at least
+$W_0-H_0^2/2$. Indeed at multiplier $s$ on the list,
+the derivative contribution of $C$ is $w_C Z^+_{-C}/Z^+$.
+The ratio is the probability of no intersecting component,
+at least $1-snH_0$ by a union bound. Integrate from zero
+to one. Now turn on all remaining components. Their
+contributions are at least $w_C(1+m)^{-n}$ by the
+positive deletion bound.
+
+In the signed gas turn on all components together.
+For each listed term the contribution is between the two
+numbers $t_C(1\pm\delta)^{-n}$. The sum of the remaining
+contributions in absolute value, divided by $N$, is at most
+\begin{equation}\label{eq:tail03}
+                 N^{-1}\log Z^+-W_0+H_0^2/2 .
+\end{equation}
+Indeed $.9995(1+m)<1-\delta$. Sum \eqref{eq:anisoh}
+times $(1-\delta)^{-n}$ over unlisted components. The
+three sums agree by symmetry, and each is bounded by
+the last positive increment.
+In particular the list requires no exhaustive enumeration.
+
+\subsection{Two narrow strips and a list of shapes}
+
+For clarity we detail an upper bound on the scalar pressure.
+Read the honeycomb in parallel zigzag rows of $2l$ vertices.
+A row has $l$ input and $l$ output legs in alternation.
+If the row transfer is $M_l$, its operator norm controls the
+pressure from above, and for any even $h$
+\[
+ \|M_l\|^h\le\tr (M_l M_l^{\mathsf T})^{h/2}.
+\]
+In this last contraction pair successive rows at the same
+positions, alternating between the two parities of column.
+This follows directly by reversing input and output of a
+row while keeping its positions fixed. Read instead along
+the $2l$ columns. Each column uses the gate
+\[
+     R_{ij,km}=\sum_{s=0}^1 H_{iks}H_{jms},\qquad
+                    H_{iks}=\sum_u J_{iu}T_{uks},
+\]
+on disjoint pairs of the $h$ horizontal labels. Thus the two successive
+columns act by $A=R^{\otimes h/2}$ and its conjugate by a
+cyclic shift $S$ through one position. A positive vector
+$u$ fixed by $S^2$ with $ASu\le\beta u$ implies that their
+product on $u$ is at most $\beta^2u$. Indeed on the
+$S^2$-invariant subspace this product is $(AS)^2$ with
+the appropriate starting column. The trace is at most
+$3^h\beta^{2l}$. Letting $l$ grow gives
+\[
+              \limsup N^{-1}\log Z^+\le h^{-1}\log\beta.
+\]
+Take $h=8$. Start with the constant vector $10^{30}$ and
+replace $u$ by $\mathbf1+\lfloor ASu\rfloor$ 32 times.
+The shift through two places is preserved. Since $10^6 H$
+is integral this uses only integer operations. Check the
+largest component ratio $\beta$ of $ASu$ to $u$. The bounds
+$10^6(\beta-1)/8$ are below $2.93813,3.57442$ respectively.
+
+Use the following list for both rows of \eqref{eq:honraw}.
+Include all translates and orientations, omitting duplicate
+edge sets.
+\begin{itemize}
+\item All unions of one to four faces connected by shared
+edges. With two or three faces also allow removal of
+any one shared edge.
+\item A path of one or two edges, with a hexagon attached
+at each end, using both other incident edges at that end.
+\end{itemize}
+There are 95 shapes up to translation.
+The table gives multiplicities per cell and bounds on the
+signed contribution per site, in millionths. The latter
+already include the factors $(1\pm\delta)^{-n}$.
+\[
+\begin{array}{rrr|rr}
+ n&n_3&\text{copies}&\text{trial, lower}&\text{norm, upper}\\\hline
+ 6&0&1&.950251&-.013345\\
+10&0&3&.000385&.000001\\
+10&2&3&.018007&.000064\\
+12&2&3&.000194&.000000\\
+13&2&12&-.000112&.000000\\
+13&4&2&-.000447&.000001\\
+14&2&18&.000014&.000000\\
+14&4&9&.000254&.000000\\
+16&6&3&.000034&.000001\\
+17&6&12&-.000015&.000000\\
+18&6&29&.000004&.000001\\
+\end{array}
+\]
+These contractions can be made by taking the centred
+site tensors restricted to the active legs and contracting
+two neighbours along all their common indices until a
+scalar remains. The gauges are needed only for the tail.
+The list is invariant under translations and interchange
+of the two parts followed by inversion.
+
+For the trial and norm rows respectively, $10^6W_0$ is
+greater than $2.93264,3.57355$ and $10^6 H_0$ is less
+than $18.77,21.97$. Hence \eqref{eq:tail03} costs
+at most $.00567,.00112$ in the same units.
+The two removed constants $10^6(\log z)/2$ are bounded
+below by $8.368060$ in the numerator and above by
+$4.113994$ in the denominator. These comparisons use
+$x-x^2/2\le\log(1+x)\le x$ for $x\ge0$.
+Combining the displayed bounds gives \eqref{eq:trial03lower}.
+% Source: paper/analytic/upper.tex
+\section{A six-layer upper bound for the double period}\label{sec:upper}
+
+For the word $C=++-$, reversal and change of signs give
+$C^*=+--$. In this section we prove
+\begin{equation}\label{eq:upper}
+ \limsup_{n\to\infty}\frac{\log Z_{CC^*}}{12n^2}
+                <p_0+5.222\cdot10^{-6}
+\end{equation}
+on square bases of side $n$. The contour argument adapts
+the method of \cite{Seven} for $+++---$. Two changes matter.
+The left and right boundary vectors are now independent
+input data, and we only use the reflection preserving the
+individual layer signs when pricing pairs.
+
+\subsection{A square network with three colours}
+Use drawing coordinates $(x,y)$ with $x$ increasing rightward
+and $y$ downwards. Thus $e_2$ points upwards. One column of twelve vertices gives
+a square tensor $L(l,o,r,i)$ with four six-bit strings in
+order left, top, right, bottom. In this section the slot $r$
+is unrelated to the root of the cubic. Write
+$\sigma=(1,1,-1,1,-1,-1)$, and put
+$C(t)=\sum_{j=0}^5\sigma_j t_j\bmod 3$ for a string $t$.
+Start the bottom bit $s$ at either possible value. In layer
+$j$ use the four bits at $j$, interchanging left and right
+and top and bottom if $\sigma_j=-1$. The same-cell bit and
+the next vertical bit are forced modulo three,
+\[
+                   a=-s-l-i,\qquad s'=-a-r-o.
+\]
+Discard residues two and require vertical closure after six
+steps. This gives $0\le L\le2$ and implies
+\[
+ L\ne0\quad\Longrightarrow\quad C(l)-C(o)-C(r)+C(i)=0 .
+\]
+The reflection $(x,y)\mapsto(-y,-x)$ in the anti-diagonal
+reverses the four slots and preserves $L$, since the two
+input slots and the two output slots can separately be
+interchanged in the modular update. Throughout, contraction is bilinear, while
+the Euclidean norms use complex conjugation.
+
+The first two rows $w,\widetilde w$ of \texttt{gauge.txt}
+are positive integer vectors. Let $d=w^{\mathsf T}\widetilde w$,
+$b=w/\sqrt d$, $c=\widetilde w/\sqrt d$ and put
+\[
+ \zeta=\sum L(l,o,r,i)b_l c_o c_r b_i,\qquad T=L/\zeta .
+\]
+Cut the two horizontal periods, giving these four prices
+to the corresponding external slots. This changes the desired
+upper bound on the log sum by at most $O(n)$, since every
+periodic term survives with positive boundary prices.
+With $\omega=e^{2\pi\mathrm i/3}$, expand
+\[
+ T=R+\sum_{j=0}^2 P_j,\qquad
+ P_j(l,o,r,i)=c_l b_o b_r c_i\,
+      \omega^{-j(C(l)-C(o)-C(r)+C(i))}.
+\]
+The three rank-one terms will be called colours. Outside the
+square use colour zero. A bond between colours costs one for
+equal colours and $\gamma$ otherwise, since
+\[
+ \sum_{C(t)=1}w_t\widetilde w_t
+ =\sum_{C(t)=2}w_t\widetilde w_t,\qquad
+ 0<\gamma=\frac{3\sum_{C(t)=0}w_t\widetilde w_t-d}{2d}
+              \le .05683 .
+\]
+These are integer checks. The remainder vanishes off the
+conserved block. Adding the same colour to all neighbours
+of a connected group of $R$ sites preserves its contraction
+by conservation. Negating colours takes the conjugate.
+
+\subsection{Single contours}
+Call a square bond active if it meets $R$ or joins different
+colours. Take connected components of the corresponding dual
+edges, with support the set of their incident dual vertices.
+All four edges around an $R$ belong to one component.
+The normalized open sum $\mathcal Z$ is exactly the sum over
+collections of disjoint supports of the product of their
+single-contour sums $a_F$. In particular
+\begin{equation}\label{eq:abs}
+               \log\mathcal Z\le\sum_F |a_F|.
+\end{equation}
+
+Here is a verification allowing nested contours. Temporarily
+give every $R$ colour zero. Restrict the colour gradient to
+one contour, setting all other gradients to zero. Its sum
+around each square is still zero, since all active bonds on
+that square belong to the same contour. Integrate on the
+plane with colour zero at infinity, using that finite closed
+walks are generated by square boundaries. Restore precisely
+the $R$ sites of the chosen contour. Conversely add these
+colour functions and restore every $R$. Other contours
+shift a connected group of $R$ and all its adjacent colour
+sites by the same constant, so weights multiply. The outside
+remains zero by connectivity. This proves the decomposition.
+For \eqref{eq:abs} take absolute values after summing on
+each support and drop disjointness.
+
+A site carrying $R$ or a nonzero colour is called a
+deviation. Translate each single contour to put its first
+deviation at the origin, ordering by $(x+y,y)$ lexicographically. There are at most
+$n^2$ choices of translate. We will sum over the three
+possible values of a boundary deviation before taking
+absolute values. The geometry permitting this operation
+will be specified below.
+
+\subsection{Operator norm prices}
+Orient horizontal bonds to the right and vertical bonds
+downwards on the square diagram. For each $R$-to-$R$ edge
+insert a real symmetric charge-preserving matrix $X$ and its
+inverse $Y$. At left and bottom slots use $X$, at right and
+top slots use $Y$. The two matrices cancel. At colour neighbours
+insert $b_t\omega^{jC(t)}$ on the former slots and
+$c_t\omega^{-jC(t)}$ on the latter.
+
+For a site with neighbour labels $s$ (use $-1$ for $R$,
+$0,1,2$ for colours), let $h(s)$ be the integer in
+\texttt{sites.txt} divided by $10^8$, at zero-based index
+$\sum_i(s_i+1)4^i$. This bounds the operator norm of the
+remaining tensor as a matrix from left and top to right and
+bottom. The scalar contraction is bounded by the product of
+these prices by composing along increasing $x+y$ in the
+drawing, tensoring by identities on unaffected bonds.
+In addition pay $\gamma$ on unlike colour bonds.
+
+For disjoint pairs of adjacent $R$ sites one can first
+contract the shared bond. The pair has norm at most the
+product of its two prices times the factor in
+\texttt{pair.txt}. Its first two entries index the neighbourhoods
+of the left and right sites in base four, and the third
+is the numerator over 1000. Missing factors are one. Relabel
+colours in order of first occurrence in the two lists.
+Every permutation is a common shift, possibly followed by
+negation. The phases on the exposed bonds are unitary and
+commute with the charge blocks, and the scalar prices are
+unchanged. For a vertical pair use the lower site first,
+the upper site second, reversing each list. Anti-diagonal
+reflection transposes the operator and preserves the gauges.
+These pair contractions preserve acyclicity. A cycle would
+need to descend one time step inside each pair to offset
+every unit increase between pairs. It would thus be an
+undirected cycle within two consecutive time levels, whose
+union is a subgraph of a line.
+
+One other block is useful. Take an $R$ with colour zero
+above and to the left and $R$ to the right and below.
+Extend arms to the right and down by at most four sites
+each. A horizontal arm has colour zero above and $R$
+below. The vertical arm has colour zero on the left and
+$R$ on the right. Each site on an arm is an $R$ followed
+by another $R$ in the same direction, except that the last
+may be followed by zero. Encode an arm of length $j$ by
+$2j$, subtracting one in this last case.
+
+Divide the site tensors by their prices. Write $K$ for
+the corner matrix with its two outgoing indices. On each
+arm let $D$ be the matrix for the terminal site followed by
+zero and $M$ the tensor for a site followed by $R$, with
+continuing output first. The Gram matrices of the arms are
+\[
+ H_0=I,\qquad H_1=DD^{\mathsf T},\qquad
+ H_i=M(H_{i-2}\otimes I)M^{\mathsf T}\quad(i\ge2).
+\]
+The squared norm of this block equals
+$\langle K,H_i^{\rm right} K H_j^{\rm down}\rangle_F$.
+These $81$ checks give the upper factors in
+\texttt{CORNER} in \texttt{mk.py}, in thousandths for
+the norm. The same bounds apply under anti-diagonal
+reflection. A disjoint collection of these blocks leaves
+the order acyclic, even with pairs, since each block has
+no incoming or no outgoing bonds.
+
+\subsection{Bounding all completions of a partially read contour}
+Regard the sites preceding the origin as known zeros.
+At a partial reading mark an unknown site if it shares
+a square with a known $R$, shares a square with a known bond
+of unlike colours, or has two different known colours among
+its axial neighbours. Choose only a marked site with a
+known colour neighbour, two $R$ neighbours at left and top,
+or two $R$ neighbours at right and bottom. Thus the known
+region stays connected.
+
+If any site is marked one is eligible. Indeed suppose no
+marked site has a known colour neighbour. There is then a
+bond between $R$ and an unknown site, by considering the
+square witnessing a mark. Every square meeting such a bond
+has no known-colour to unknown bond, so the set of
+$R$-to-unknown bonds has even parity on each square.
+Integrate its binary indicator, choosing zero at infinity.
+The integrated value vanishes throughout the connected
+known region. In the finite nonempty set with value one
+choose a site minimizing $x+y$. Both its left and top
+neighbours are $R$, proving eligibility.
+
+Here the known region includes all sites before the origin.
+There are only finitely many $R$ sites at any partial reading,
+so the integrated indicator is well defined on the infinite
+grid.
+
+If no mark remains, at most one single-contour completion
+is possible. At least one active bond is known at the origin.
+Every face touching a known active bond is now fully read.
+Connectivity of the contour forces every active bond to be
+known, and every remaining unknown component must be constant
+and match its boundary. Incompatible terminations may be
+retained as upper bounds.
+
+Let $M=65536$, representing a log price $u$ by $2^{u/M}$.
+Round the single-site, bond and pair bounds upwards to this
+grid. Encode unknown, $R$ and the three colours by $0,1,2,3,4$.
+For a partial reading with a deviation at the origin,
+the product $B$ uses the following terms.
+\begin{itemize}
+\item Pay the rounded $\gamma$ for each known unlike bond.
+At fully surrounded $R$ sites pay the rounded $h$ and include
+any chosen disjoint pair and corner discounts. For a pair
+with sites still incompletely surrounded one may already
+use the largest factor over independent completions of
+the two neighbour lists.
+\item At all remaining sites use the row of \texttt{pcheck.txt}
+indexed by the site code, in column $\sum_i t_i5^i$ for
+neighbour codes $t_i$ in slot order. On each face use row
+five with the same indexing, beginning at top left and
+continuing clockwise. All indexing starts at zero.
+\end{itemize}
+The auxiliary prices are one at termination. This follows
+from the zero checks in \texttt{mk.py}. An unknown site and
+an incomplete face have only one visible colour and no $R$,
+and complete faces have price one. At a known colour there
+is no adjacent pair of directions containing an unknown
+neighbour next to an $R$ or an unlike neighbour. These
+conditions also give finite support for all changes relative to
+the product one just before the first reading.
+
+After the mandatory reading at the origin the sum of
+prices of single-contour continuations is at most
+$B$. To prove this choose an eligible site of
+largest $10a+b$ for $a$ known $R$ neighbours and $b$ known
+colour neighbours. Keep all chosen factors fixed in this comparison.
+They remain valid under further readings. If $B_j$ denotes the new
+product for each of the four possible readings, the finite
+inequality is
+\begin{equation}\label{eq:continuations}
+                          \sum_j B_j/B\le1 .
+\end{equation}
+Induct on the number of further readings allowed and let
+it increase. Every finite single contour requires only
+finitely many readings, because a marked site must be on
+a face incident to an active bond.
+
+For the finite verification enumerate axial and diagonal
+neighbours up to simultaneous colour permutation, ordering
+colours by first appearance in these two lists.
+The invariance is checked in \texttt{mk.py}. Require
+eligibility at the centre. Omit a case if an unknown diagonal
+site already has higher priority and is eligible from the
+two visible neighbours next to the centre. For each axial
+site try all five symbols at distance two in that direction,
+again excluding higher-priority eligible unknown sites as
+determined from their axial data. These exclusions are valid
+by monotonicity. For fixed first two lists the log changes
+at the centre and on the four faces are known, and the
+four neighbouring site and bond changes now depend on
+separate variables. Bound each trial reading by maximizing
+these changes separately. If their exponentials sum to less
+than one, the whole box passes. Otherwise split on the
+next distance-two variable in slot order. Of $60680$
+admissible initial patterns \texttt{cover.cpp} certifies
+$124552$ final boxes. Rounding the four ratios upwards
+in units $2^{-32}$ gives maximum sum $4294953644<2^{32}$.
+
+\subsection{Removing all leaves}
+Call a deviation with at most one axial neighbour in the
+deviation set a leaf. Whenever there is a leaf, fix the
+first one in row order. Vary its label among $R,1,2$,
+keeping all other sites fixed. Three edges of its dual
+square stay active. They already connect all four dual
+vertices, so the fourth edge cannot affect connectivity or
+support. This partitions the terms into triples even at the
+boundary of the finite square. The sum inserts $T-P_0$.
+With four exterior neighbours this gives zero. With three,
+the remaining vector has norm at most $3\cdot10^{-12}$,
+as checked below.
+
+Charge each triple to its member with $R$ at that leaf.
+The fourth slot meets a gauge or a colour vector, each of
+norm less than two. The one-site price there is at least
+$.00019$. Thus the triple costs at most
+$6\cdot10^{-12}/.00019$ times the product bound without
+pair or corner discounts. This is an injection into the
+original contour assignments. By \eqref{eq:continuations}
+the sum of the latter bounds per site, even including
+contours without leaves, is at most the first reading price
+\[
+            2^{-329564/M}+2\cdot 2^{-724954/M}<.032 .
+\]
+Hence all contours with a leaf together cost less than
+$.0011\cdot10^{-6}$ per site. In the remaining sum each
+deviation must have at least two deviation neighbours.
+
+\subsection{Integer checks on tensors}
+All data in this section are in \texttt{scripts/analytic03/}
+except the multiplication routine \texttt{scripts/gram03.cpp}.
+Put $A=d^2\zeta$. Let $A_{jt}$ be the sum defining $A$ with
+slot $j$ fixed at $t$ and its vector factor omitted. Use
+$u_j=\widetilde w$ at left and bottom and $u_j=w$ elsewhere.
+Check $\|b\|,\|c\|<2$. The squared norm in the leaf cancellation is
+\[
+                  \frac{\sum_t (dA_{jt}-A u_j(t))^2}{A^2d}
+                  \le 9\cdot10^{-24}.
+\]
+
+Here is the rounding convention in \texttt{tensor.py}.
+Represent real and imaginary parts of a midpoint by integers
+in units $1/Q$ with $Q=2^{44}$, and a Frobenius error by
+an integer $e$ in the same units. Each real product uses
+128-bit signed sums and one rounding at the end. Inputs
+have fewer than $4Q$ units per component in absolute value
+and at most $2^{24}$ entries. The accumulator thus has
+magnitude less than $2^{116}$. For true operator norm bounds
+$u_A/Q,u_B/Q$ the output error in units is at most
+\[
+ \left\lceil (e_Au_B+e_Bu_A+e_Ae_B)/Q\right\rceil
+                     +\left\lceil\sqrt{kn}\right\rceil ,
+\]
+for $n$ output entries, $k=1$ for real and $k=2$ for complex
+products. A midpoint Frobenius norm plus radius suffices
+when no better bound is available. Rational rescaling rounds
+the transformed radius upwards and adds one unit for each
+real component in the Euclidean error estimate.
+
+The last 64 rows of \texttt{gauge.txt} define $X$ by scaling
+their integers by $Q/10^{12}$ and rounding down in units.
+Check symmetry and the charge blocks. Compute a candidate
+$Y_0$ with the same structure and certify
+\[
+ \|X\|_2\le1.5,\qquad \|Y_0\|_2\le1.49,\qquad
+                 \|I-XY_0\|_F\le\delta<10^{-4}.
+\]
+Then $\|Y\|_2<1.5$ and one may use Frobenius error
+$1.5\delta/(1-\delta)$ for $Y_0$ by a geometric series.
+On a conserved entry compute
+$R=L/\zeta-3\widetilde w_l\widetilde w_i w_o w_r/d^2$.
+Round $1/\zeta$ and the two pair products divided by $d$
+down, then multiply the latter by one rounded product.
+Each pair is below $1/4$, so $L\le2$ gives error at most
+six units. Nonconserved entries are exactly zero.
+Use integer square roots for the real and imaginary parts
+of the colour vectors. Apply the gauges after contracting
+colour slots. Divide by the proposed $h$ before checking
+the norm. Use the normalized tensors for pairs and corners. The arm
+operators and their Gram matrices have norm at most one
+by composition.
+
+To certify operator bound $b_*/Q$, let $A_0$ be the midpoint
+in real units and use a rounded Gram matrix $G/Q$ on the
+shorter side, of order $n$. Take
+\[
+ D_*=\lfloor(b_*-e)^2/Q\rfloor,\qquad B=(D_*-32n)I-G .
+\]
+Check $b_*>e$. From a numerical Cholesky factor take an integer
+candidate $L_0$ in units $1/Q$. Compute a midpoint $Y_*/Q$
+for $L_0 L_0^*/Q^2$ and verify
+$\|B-Y_*\|_F+e_G+e_Y\le32n$ in integer units.
+Positivity of this exact Gram product gives the required
+bound. For single columns or rows use the Frobenius norm.
+On a fully open tensor use the three conserved blocks with
+the whole error radius on each. The checks cover 256 sites
+and 676 pairs. No floating-point certificate is accepted
+without the integer comparisons.
+
+\subsection{Summation}
+Read the first eligible site in the order $(x+y,y)$.
+Inequality~\eqref{eq:continuations} is needed only for
+the sum of completions when stopping, so this order is
+arbitrary. Require a deviation at the origin and exclude
+any reading which creates a deviation with three known zero
+neighbours. At the first occurrence of a nonzero colour take
+colour one with multiplicity two by conjugation.
+
+After each reading visit the centre, left, top, right and
+bottom sites in that order. At an $R$ consider pairing to
+any adjacent $R$, removing all pairs touching either site.
+Take the largest strict log saving, breaking ties in slot
+order. The maximum needed for an incomplete pair is found
+by filling the first unknown in its two lists in all four
+ways and taking the largest value recursively.
+
+Stop at termination or at price $2^{-41}$ or less, including
+multiplicity. No branch requires more than 123 readings.
+The first seven symbols split the work, requiring unused
+digits to be zero for early stops. At a stop take disjoint
+corner blocks with fully specified neighbours. Repeatedly
+choose the block giving the largest positive log saving
+after removing all pairs it touches. Break ties by reading
+order of the corner, then by decreasing arm codes, right
+arm first before reflection.
+
+At an unfinished branch take several further readings at
+once. Keep all pair and corner discounts fixed. At each
+eligible site compute the sum of the four ratios, rounded
+up individually in units $2^{-32}$, omitting readings
+that create leaves. Retain sums strictly below one. In
+increasing order of sum, breaking ties by $(y,x)$, keep
+a site if its Manhattan distance to all sites already kept
+is at least three. The new bound is the old one times the
+product of the retained sums. Indeed each of the chosen
+sites stays eligible. Their closed axial neighbourhoods
+are disjoint and no face contains two chosen sites.
+Thus all changed price factors are disjoint. The completion
+bound from \eqref{eq:continuations} can therefore be summed
+over these simultaneous readings by factorization.
+
+For rounding each $x^M$ first extract binary powers and
+square sixteen times with upward rounding at scale $2^{120}$.
+For $0\le j<4096$ certify the integer $P_j$ by
+$P_j^{4096}\ge2^{32\cdot4096+j}$. Thus a binary exponent
+rounded up to a multiple of $1/4096$ can be priced by
+$2^{k-32}P_j$ for exponent $k+j/4096$. Bin smaller terms
+on the coarser grid $1/1024$, rounding upwards before
+applying the extra product. Use units $2^{-32}$ for the
+bin multiplicities, rounding the product up after each
+factor. The empty product is one.
+
+Keep every complete reading of price at least $2^{-27}$
+after discounts. All four neighbours of every deviation
+in these records are known, as checked in \texttt{cover.cpp}.
+Take the smaller of its price and a direct contraction when
+available. Use the same rule as on the honeycomb. Join
+two neighbouring tensors along all shared indices,
+minimizing the number of remaining indices. Here accept
+only steps with at most four remaining indices and at most
+five distinct indices before joining. Break ties by fewer
+distinct indices, then by the two least site numbers in the
+respective groups, sorted. For caching take the least list
+of pairs (site number, label) under translation to first
+site zero, anti-diagonal reflection and colour conjugation.
+Use site numbers $x+1024y$ and $-1$ for $R$. Contract the
+normalized tensors and restore the prices, unlike bond
+factors and colour multiplicity. If no legal step remains
+before reaching scalars, keep the search price.
+
+The output \texttt{pc41.txt} has $29262114$ visits and
+32 large records in 22 symmetry classes. Only the solid
+three by three square of $R$ sites needs the fallback
+price. The bounds per square site in units $10^{-6}$ are
+\[
+\begin{array}{lr}
+ \text{all contours with leaves}&.001100\\
+ \text{large complete readings}&18.061192\\
+ \text{smaller complete readings}&.240511\\
+ \text{unfinished branches}&.531255
+\end{array}
+\]
+The sum is less than $18.835\cdot10^{-6}$ per site in
+\eqref{eq:abs}. With $l=1.5320888862379560704$
+and $h=l+10^{-19}$ the last integer comparison gives
+\[
+ \zeta<
+ \left(\frac{1+4l^3}{(1+h^2)^2}\right)^{12}(1+43.828\cdot10^{-6}).
+\]
+Since $(18.835+43.828)/12<5.222$, this proves \eqref{eq:upper}.
+% Source: paper/analytic/replay.tex
+\section{Reproduction of the finite inequalities}\label{replay}
+From the root of the source archive run
+\begin{verbatim}
+bash scripts/check_analytic.sh --tables
+bash scripts/check_analytic.sh --certificates
+bash scripts/check_analytic.sh
+\end{verbatim}
+The first command checks auxiliary tables of the article.
+These scripts are optional audits of the hand calculations.
+They include small matroid slices, triangular side and corner
+tests, the ice injection, prescribed word frequencies, signed
+collision counts, and the moment estimates used in the article.
+On the three-cell honeycomb quotient $K_{3,3}$,
+\path{scripts/check_transport.py} tests both conditional
+codes and the probability ratio for switching entrance paths.
+The switch test opens a horizontal edge and uses distinct
+wall laws for the two copies.
+The second command also checks the finite bounds of this supplement,
+using the saved search totals for rule $03$.
+The last regenerates those totals before comparison.
+Use Python 3.11 or later with assertions enabled, NumPy, and
+a C++17 compiler with 128-bit integers and OpenMP. No external
+data are downloaded.
+
+\paragraph{Two-layer test.}
+To rerun just Section~\ref{sec:pair02}, use
+\begin{verbatim}
+bash scripts/check_analytic02.sh
+\end{verbatim}
+The program \path{scripts/analytic02/strips.py} checks
+the local tensors, the exterior prices and both cores.
+It carries a four-state index around the first ring and
+bounds the three exterior paths of the larger core by
+one interval estimate. The separate coordinate check
+in \path{scripts/analytic02/check_geometry.py} constructs both
+cores and checks disjointness of the six strips and their
+exits for all stopping positions. All calculations use rationals
+or integers after clearing common denominators. They take
+no previously computed bounds as inputs other than the
+prices in Section~\ref{sec:pair02}.
+
+\paragraph{Reflected strip.}
+To rerun the estimates for $\word{03}$ alone use
+\begin{verbatim}
+bash scripts/check_analytic03.sh --certificates
+bash scripts/check_analytic03.sh
+\end{verbatim}
+The first command includes the trial calculation. For the upper bound
+it reads \path{output/analytic03/pc41.txt}.
+The second regenerates the upper search before comparison.
+The trial calculation uses only the fixed leg matrices
+and formulas of Section~\ref{sec:trial}. For a quick check
+including all tests except the strip upper bound run
+\begin{verbatim}
+bash scripts/check_analytic.sh --quick
+\end{verbatim}
+The full upper search visits $29262114$ nodes. It stores
+32 complete readings and two histograms of upper bounds.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Seven}
+\emph{Strict stacking comparisons for seven binary degree rules}.
+Technical notes in Chinese, 19 December 2026.
+\end{thebibliography}
+\end{document}

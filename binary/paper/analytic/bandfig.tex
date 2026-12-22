@@ -1,0 +1,52 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[line cap=round, font=\small]
+\definecolor{amber}{RGB}{160,86,22}
+\begin{scope}[x={(.495cm,0cm)},y={(.2475cm,.4287cm)}]
+\foreach \i in {0,...,12}{
+ \pgfmathtruncatemacro{\jmax}{12-\i}
+ \foreach \j in {0,...,\jmax}{
+  \pgfmathtruncatemacro{\k}{12-\i-\j}
+  \pgfmathtruncatemacro{\h}{int(\i<2)+int(\j<2)+int(\k<2)}
+  \ifcase\h
+    \def\pc{ink!38}
+    \draw[ink!16,line width=1.55pt] (\i+.333,\j+.333)--(\i,\j);
+  \or\def\pc{teal}\else\def\pc{amber}\fi
+  \fill[\pc] (\i+.333,\j+.333) circle (1.8pt);
+ }
+}
+\draw[ink!45,thin] (0,0)--(13,0)--(0,13)--cycle;
+\foreach \i/\j in {0/0,13/0,0/13}
+  \draw[thick,ink,fill=white] (\i,\j) circle (2.7pt);
+\draw[ink,->,thick] (1.5,-.55)--(5,-.55) node[below,midway] {$i$};
+\draw[ink,->,thick] (-.6,1.5)--(-.6,5) node[left,midway] {$j$};
+\draw[thin,ink] (.333,10.333) circle (3pt);
+\end{scope}
+\begin{scope}[xshift=8.40cm,yshift=1.33cm,x=1.70cm,y=1.62cm]
+\foreach \i/\pin/\l/\aa in {0/p/l/a,1/q/h/b}{
+ \coordinate (U\i) at (\i,0);
+ \coordinate (V\i) at (\i,.80);
+ \draw[ink,thick] (U\i)--(V\i) node[midway,left] {$\l$};
+ \draw[teal,very thick,->] (\i,-.79)--(U\i) node[midway,right] {$\aa$};
+ \draw[teal,very thick,->] (V\i)--(\i,1.59) node[midway,right] {$\aa'$};
+ \draw[ink,dashed] (V\i)--++(-.35,.27) node[above left] {$\pin$};
+}
+\draw[ink,thick] (V0)--(U1) node[midway,above right] {$v$};
+\draw[ink] (U0)--++(-.5,.32) node[left] {$c$};
+\draw[ink] (V1)--++(.52,-.39) node[right] {$0$};
+\foreach \i in {0,1}{
+ \draw[ink,thick,fill=white] (U\i) circle (2.7pt);
+ \fill[teal] (V\i) circle (2.7pt);
+}
+\node[ink] at (.5,-1.04) {One column of the band};
+\end{scope}
+\end{tikzpicture}
+\caption{A triangular window with $n=12$. On the left the dots
+are $V$ sites. The three open corners are $U$ anchors.
+Each brown block starts two sides. The ring marks one of the
+three final sites. Grey segments indicate the permitted
+direction of interior holes. On the right open and filled
+circles are $U$ and $V$. The arrows give the incoming and
+outgoing pairs, and the two dashed lines carry the fixed pins.}
+\label{fig:triangle}
+\end{figure}

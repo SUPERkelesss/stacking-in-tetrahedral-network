@@ -1,0 +1,58 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.332cm,y=.332cm,line cap=round,line join=round,
+  graph/.style={draw=ink!72,line width=.47pt},
+  rim/.style={draw=teal,line width=1.14pt},
+  exit/.style={draw=ink!56,line width=.5pt},
+  test/.style={draw=white,line width=.38pt,fill=ink},
+  short/.style={draw=orange!82!black,line width=1.8pt}]
+\def\w{.8660254}
+\def\cell#1{\draw[graph,fill=#1] (90:1)
+    \foreach \a in {150,210,270,330,30}{--(\a:1)}--cycle;}
+% Local origin is a cut site. The strip extends upwards.
+\def\strip{%
+  \draw[graph] (0,-1)--(0,0);
+  \foreach \h in {1,4,7}{
+    \begin{scope}[shift={(0,\h)}]
+      \cell{teal!7}
+      \draw[exit] (-\w,.5)--(-1.32,.76) (\w,.5)--(1.32,.76);
+      \ifnum\h>1
+        \draw[exit] (-\w,-.5)--(-1.32,-.76) (\w,-.5)--(1.32,-.76);
+        \draw[graph] (0,-2)--(0,-1);
+      \fi
+    \end{scope}}
+  \draw[exit] (0,8)--(0,8.55);
+  \draw[rim] (\w,.5)--(0,0)--(-\w,.5);}
+\begin{scope}
+  \cell{ink!13}
+  \foreach \i in {0,60,...,300}{
+    \begin{scope}[rotate=\i]
+      \begin{scope}[shift={(0,2)}]\strip\end{scope}
+      \draw[rim] (-\w,2.5)--(-1.73205,2);
+    \end{scope}}
+  \foreach \a in {90,210,330}{\filldraw[test] (\a:1) circle (1.7pt);}
+  \node[ink] at (0,-12.25) {$-D\qquad (B_0 B_1)^3$};
+\end{scope}
+\begin{scope}[shift={(23,0)}]
+  \foreach \i in {0,120,240}{
+    \begin{scope}[rotate=\i,shift={(0,1)}]\cell{ink!13}\end{scope}}
+  \foreach \i in {0,120,240}{
+    \begin{scope}[rotate=\i]
+      \begin{scope}[shift={(0,3)}]\strip\end{scope}
+      \begin{scope}[shift={(-1.73205,2)},rotate=60]\strip\end{scope}
+      \draw[graph] (\w,1.5)--(1.73205,2);
+      \draw[exit] (1.73205,3)--(2.186,3.262);
+      \draw[rim] (\w,3.5)--(1.73205,3)
+        (-\w,3.5)--(-1.73205,3)
+        (-2.59808,1.5)--(-2.59808,.5);
+      \draw[short] (1.73205,2)--(1.73205,3);
+    \end{scope}}
+  \foreach \a in {30,150,270}{\filldraw[test] (\a:1) circle (1.7pt);}
+  \node[ink] at (0,-12.25) {$D\qquad (L B_0 B_1)^3$};
+\end{scope}
+\end{tikzpicture}
+\caption{The three tested sites are the dark dots. The thick cycle is
+the first ring. Each pale strip meets it in a path of three sites.
+On the right the three short orange edges give the extra pairs $L$.
+Short free ends take singleton prices.}\label{fig:strips}
+\end{figure}

@@ -1,0 +1,217 @@
+\section{From two stackings to every period}\label{sec:rigid}
+
+\begin{theorem}[Fixed-degree rigidity]\label{thm:rigid}
+For a fixed occupied degree $1,2$ or $3$ and any vertical
+activity $t>0$, if $p_\alt>p_\cub$ then
+\[
+   \mathcal E_u=\mathcal R(\rho)\quad
+   (\rho\in\mathcal E_u),\qquad
+   \mathcal E_+\cap\mathcal E_-=\varnothing .
+\]
+In particular $p_{\alt}>p_{++--}$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:swap} gives one inclusion. Conversely let
+$\eta\in\mathcal R(\rho)$ and take a maximizing layer $P$
+of sign $u$ with entrance law $\rho$. Change this
+marginal to $\rho_n$ from \eqref{eq:rho}, keeping the
+conditional law of the layer given the plane. The new
+law $Q_n$ has $\mathsf D(Q_n\Vert P)=o(q)$. Take a local
+limit $Q$ of its rooted averages along a subsequence.
+It is stationary with entrance $\eta$.
+
+Under $P$ the empirical entrance fraction converges almost
+surely to a value $r$ in the compact set
+\[
+        \{r:2p_\alt(r)+\lambda r=s\}\subset(0,1).
+\]
+Indeed almost every horizontal ergodic component maximizes
+$B$, by affinity. Use \eqref{eq:two} on that component
+and Lemma~\ref{lem:interior} for the endpoints.
+By \eqref{eq:rho} the distance of the fraction to this set
+also tends to zero in $Q_n$-probability. Omitting a corner
+changes the count by at most one. Consequently the uniform
+bound and \eqref{eq:room} give
+\[
+      s\le\liminf_n q^{-1}\E_{Q_n}\log Z_{\mathcal C}
+            \le B(Q)\le s
+\]
+by Lemma~\ref{lem:component}. For the first inequality use
+compactness to extract a convergent fraction from any
+sequence of exceptions approaching the set. This proves
+$\eta\in\mathcal E_u$.
+
+A common law would therefore give
+$\mathcal E_+=\mathcal E_-$. Starting with any optimal
+positive layer, its exit law could then serve as entrance
+law of another such layer, indefinitely. Uniform averages
+of the first $j$ layers have equal entrance and exit laws
+in the limit by telescoping. Each limit still maximizes by
+affinity and upper semicontinuity. This gives $p_\cub=p_\alt$
+by \eqref{eq:single}, a contradiction. Finally if $p_{++--}=
+p_\alt$, saturation at the two consecutive positive layers
+gives a common law.
+\end{proof}
+
+\subsection{Fields and prescribed sectors}
+
+Return to explicit brackets for the activity and parentheses
+for a fixed occupation. Let $p(\nu)[t]=\max_r(a(\nu,r)+
+\frac12 r\log t)$, and use $g[t]$, $g(r)$ for the respective
+differences between $\alt$ and $\ta$.
+
+\begin{theorem}\label{thm:flux}
+For exact degrees $k=1,2,3$ and every invariant stacking law,
+\begin{align}
+ g(r)d &\le p_\alt(r)-a(\nu,r)\le \tfrac12(\log 2)d,
+       &g(r)&>0\quad (0<r<1),\label{eq:fixedgap}\\
+ g[t]d &\le p_\alt[t]-p(\nu)[t]\le \tfrac12(\log 2)d .
+\end{align}
+Here $g[t]>0$ precisely on
+$(0,3)$, $(0,\infty)$ and $(1/3,\infty)$ respectively.
+Outside these ranges, and at either endpoint of the flux
+interval, all stackings agree.
+For \emph{every} finite period $C$, $r\mapsto p_C(r)$ is
+strictly concave, and $\lambda\mapsto p_C[e^\lambda]$ is
+continuously differentiable. Its derivative is half the unique
+optimal mean. This mean is interior in the displayed ranges
+and saturated elsewhere.
+\end{theorem}
+\begin{proof}
+The bounds follow at fixed $r$ by reflection and the seam
+estimate. Optimize with the field on both sides for the upper
+bound. For the lower bound apply the reflected partition
+inequality directly with the field. The comparison theorem
+of \cite{Fixed} gives $p_\alt[t]>p_\cub[t]$ in just the
+indicated ranges, so Theorem~\ref{thm:rigid} gives $g[t]>0$.
+At an interior $r$ use any supporting price $\lambda$, i.e.
+$p_\alt[t]=p_\alt(r)+\lambda r/2$. It lies in the strict
+range, since at and beyond the dimer threshold the saturated
+endpoint is the unique maximizer by the collision argument
+of \cite{Fixed}. Now $g(r)\ge g[t]$. The endpoint assertion
+follows from the independence of the horizontal planes.
+
+The endpoint tests in \cite{Fixed} compare even the cubic
+pressure strictly to both endpoint values in the stated
+ranges. Hence every stacking has an interior maximizing mean
+there. We prove uniqueness for arbitrary periods next.
+\end{proof}
+
+\begin{proposition}[Uniqueness of the normal flux]\label{prop:flux}
+At a fixed degree and vertical activity, all equilibrium
+laws of a periodic word have the same vertical mean.
+\end{proposition}
+
+\begin{proof}
+Suppose two different maximizing means are possible. Fix
+as many horizontal edge types as possible to constants zero
+or one, retaining two maximizing means. A type specifies
+both the direction and the phase. Delete these edges and
+subtract occupied ones from the degrees. In each phase
+some horizontal type remains since the total horizontal
+mean is $k-r$.
+
+Here is the geometry of the remaining graph. Choose one
+remaining displacement $b_j$ per layer. By translating the
+two sublattices make these chosen edges and the vertical
+edges have zero horizontal displacement. Explicitly translate
+the address origins for $U_j,V_j$ by $t_j,t_{j+1}$ with
+$t_j=t_{j+1}+b_j$. A vertical period translation is now
+accompanied by a common horizontal translation. This changes
+neither stationarity nor the entropy rate: the two translation
+bases are related by an integral shear, and the tiling entropy
+formula holds on the sheared boxes too. The remaining horizontal
+steps generate a subgroup $G$ of $\Z^2$ spanned by differences
+of available displacements within layers. Its cosets give
+identical connected components of dimension $d=1+\operatorname{rank}G$.
+Indeed the chosen edges allow travel up and down, and every
+generator can be made at the appropriate height.
+A rank-one generator is primitive, and two independent
+differences generate $\Z^2$.
+
+The pressure per cell on a single component equals the original
+one, and two maximizing means are still possible there.
+Restriction to a component can only increase the entropy
+rate per cell by subadditivity over components, with the
+field unchanged. Independent copies on the cosets give the
+reverse inequality. These statements use rectangular boxes
+in an adapted basis. For $d=1$ the residual degree is one
+at every vertex since two different means are possible.
+The paths then have zero entropy rate. Two different means
+cannot both maximize a nonzero linear field. At zero field
+a honeycomb matching endpoint or its complement has strictly
+positive entropy.
+
+Thus $d\ge2$. On a component take two ergodic optimizers of
+different means by affinity under ergodic decomposition.
+They cannot agree on any deterministic horizontal bit,
+since independent replication would contradict maximality
+of the set of fixed types. Their independent pair therefore
+has interior empirical sums on every remaining type, including
+the vertical edges. Orient disagreements from $V$ to $U$ in
+the first colour and oppositely in the second. Under the
+stationary step law of Lemma~\ref{lem:speed} the expected
+vertical displacement is zero by bounded convergence of
+the time averages. Measuring height in layers, its numerator
+is the difference of the two means times the period length.
+This is a contradiction.
+\end{proof}
+
+By compactness uniqueness of the mean gives continuous
+differentiability in $\lambda$. An affine segment in $p_C(r)$
+would have a supporting price with two maximizing means.
+This proves the remaining assertions of Theorem~\ref{thm:flux}.
+
+\subsection{Prescribing all short word frequencies}\label{sec:alltables}
+
+\begin{corollary}\label{cor:alltables}
+At any of the interior densities or activities in the strict
+ranges of Theorem~\ref{thm:flux}, prescribe the length-$l$
+word probabilities $\pi$ of a stationary law. If every
+entry is positive, the possible limiting pressures form
+a closed interval of width $W$ with
+\[
+ \frac14\,\min_u\pi(u)\, e^{-C l^3}
+                    \le W\le\frac{\log 2}{2l}.
+\]
+For rational entries the interval is also the closure of the
+pressures of periodic words realizing $\pi$ exactly.
+\end{corollary}
+
+\begin{proof}
+The fibre is compact and convex. Continuity gives a closed
+interval, and \eqref{eq:freq} gives its upper width even
+after maximization at a prescribed field. For rational
+$\pi$ the lower bound is the finite statistics comparison
+of \cite{Fixed}, with the factor two for cells versus
+vertices. It mixes $X=+^m-^l$ and $X^*=+^l-^m$ in equal
+proportions, or uses $XX^*$, with $m$ sufficiently large
+and proportional to $l$. These choices have identical short
+statistics. Reflection separates their sector entropies by
+at least $e^{-Cl^3}$ per cell. Both choices can be diluted
+with the same residual table, keeping fraction
+$\frac12\min\pi$. For arbitrary $\pi$ approximate by rational
+tables and pass to weak limits of the two laws, using the
+uniformity of $C$.
+
+Here is also the density argument for the entire interval.
+Approximate the length-$j$ probabilities of a law in the
+fibre, $j>l$, by a strictly positive rational circulation
+with the prescribed length-$l$ marginals. Indeed first mix
+slightly with the full-support order-$(l-1)$ Markov extension
+of $\pi$, then approximate within the rational affine space
+defined by consistency and these marginals. An Euler tour
+on the $(j-1)$-words realizes the result exactly. Letting
+$j\to\infty$ gives the assertion.
+\end{proof}
+
+In particular for every rational $0<d<1$ prescribe the table
+of the symmetric two-state chain with probability $d$ of
+retaining the sign, and $l\ge2$. There are balanced periods
+of the same length (by repetition) at precisely this $d$
+with different pressures. Appending a vanishing fraction
+of alternating pairs to long repetitions of the lower one
+strictly decreases its $d$ while keeping its pressure lower,
+by continuity. One can take the cut at a sign change and
+start the pairs with the next sign.

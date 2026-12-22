@@ -1,0 +1,360 @@
+\section{A paired honeycomb for rule 02}\label{sec:pair02}
+
+Take two layers $+,-$ on a square base. Fix the top pins
+arbitrarily. Write $r=\sqrt{2/3}$ and let
+$u=(1,r)/\sqrt{1+r^2}$, $v=(-r,1)/\sqrt{1+r^2}$. Use $u$
+as the bottom price. At a bottom site the test $r v_x/u_x$
+has values $-2/3,1$. Denote the expectation of its product
+over a set $A$ by $\widehat m(A)$, and keep the test fixed
+when changing the prices.
+
+\begin{proposition}\label{prop:pair02}
+There are fixed strictly positive lateral prices such that
+for every interior translate of the tests and every top
+mask,
+\[
+       \widehat m(D)>\eta,\qquad
+       \widehat m(-D)<-\eta
+\]
+for a common $\eta>0$. It suffices that the indicated cores
+and their neighbours lie inside the base. The comparisons
+persist under small independent perturbations of the bottom
+prices.
+\end{proposition}
+
+The two orientations have opposite signs even when the top
+bits are fixed arbitrarily. We will majorize the exterior by
+a nonnegative model. Six straight strips of hexagons then
+give the same error estimate for both tests.
+
+\subsection{The four indices on a bond}
+
+Pair $P(z)=(U_0(z),V_1(z))$ and $Q(z)=(V_0(z),U_1(z))$.
+The two vertices of $Q$ are joined. Its three neighbours are
+$P(z+D)$. Each horizontal index is $i=l+2h$, where $l,h$
+are lower and upper bits in the basis $u,v$. Divide the
+original tensors by their positive all-$u$ entry. The five
+entries, with a factor $r$ per index one, are
+\[
+         t=(1,0,-2/27,-4/27,32/81).
+\]
+A contraction along an index one now pays $r^{-2}=3/2$.
+For a pin $y$ put
+\[
+ \begin{split}
+ w_j&=t_j+z_y t_{j+1},\quad
+       (z_0,z_1)=(-1,3/2),\quad s_y=w_1,\\
+ E_y&=(1,0,w_2-s_y^2,w_3-3s_yw_2+2s_y^3),\\
+ b_y&=(1,1,g_y,3/2),\quad c_y=(1,3/2,3/(2g_y),3/2),
+       \qquad(g_0,g_1)=(1,.95).
+ \end{split}
+\]
+On the three upper legs at $P$ subtract $s_y$ times row
+zero from row one. The inverse operation at $Q$, accounting
+for the contraction price, adds $\tfrac32s_y$ times row one
+to row zero. The resulting upper tensor at $P$ is $E_y$.
+The factors $b_y(i)c_y(i)=(3/2)^{l+h}$ distribute the
+remaining horizontal prices.
+
+Write $L,H$ for the sums of the three lower and three upper
+bits and $\mathbf i=(i_1,i_2,i_3)$. The ordinary and tested
+$P$ tensors are
+\[
+  P_y(\mathbf i)=t_L E_y(H)\prod_j b_y(i_j),\qquad
+  R_y(\mathbf i)=t_{1+L} E_y(H)\prod_j b_y(i_j).
+\]
+For $Q$ let $\mathbf y$ be the three neighbouring pins and put
+\[
+ A(m,\mathbf h)=\sum_{\mathbf k\ge\mathbf h}
+       t_{m+|\mathbf k|}\prod_{j:k_j>h_j}\tfrac32s_{y_j},
+ \quad
+ Q_{\mathbf y}(\mathbf i)=
+ \frac{t_L A(0,\mathbf h)+\tfrac32 t_{1+L}A(1,\mathbf h)}
+      {A(0,\mathbf0)}\prod_j c_{y_j}(i_j).
+\]
+All sums here are over bits. The denominator is positive by
+substitution. Only positive factors common to the two tests
+were omitted. On a missing bond use index zero and take
+$y=0$ at a missing $P$. This gives $u$ on lower slots and
+on upper $P$ slots, and $u+(s_0/r)v$ on upper $Q$ slots,
+all strictly positive.
+
+\subsection{A nonnegative comparison}
+
+Use types $0=Q,1=P$. Let $\mathcal T_i$ be the family of
+ordinary tensors of type $i$ with absolute values taken,
+multiplied by $\beta=1.006$ on all entries except $000$,
+which remains one. All permutations of legs are allowed
+and are already included. Prescribe indices on severed
+legs, taking all other missing indices zero. Call a nonzero
+index active. In an upper sum retain only supports for which
+every nonempty connected component of active edges touches
+an active prescribed leg. With no such leg this sum is one.
+
+At each site charge a price $G_i(w)$, where $w$ lists the
+indices of severed legs being counted. All active legs are
+counted. The price is one if all indices are zero and for
+a nonzero triple it is $\max_{T\in\mathcal T_i} T(w)$.
+The remaining prices, symmetric in the indices, are given
+in units $10^{-3}$.
+\[
+\setlength{\arraycolsep}{2.6pt}
+\begin{array}{c|rrr|rrrrrrrrr}
+ i&1&2&3&01&02&03&11&12&13&22&23&33\\\hline
+ 0&555&688&849&152&235&117&548&184&405&666&324&878\\
+ 1&257&597&434&88&272&54&179&34&120&569&101&340
+\end{array}
+\]
+
+The upper sum is at most the product of the prices. For
+induction delete a marked site of largest $(|w|,i)$ in
+lexicographic order. For each still joined neighbour keep
+the previously counted string $u$ there, using the empty
+string at an unmarked neighbour. Append the index on the
+newly severed edge, even if it is zero. Every remaining
+component touches a mark. For a triple the bound holds by
+definition. For the other cases the required comparison is
+\begin{equation}\label{eq:twocharge}
+ \sum_{j_1,\ldots,j_m} T(w,j_1,\ldots,j_m)
+       \prod_{\ell=1}^m
+       \frac{G_{1-i}(u_\ell j_\ell)}{G_{1-i}(u_\ell)}
+          \le .999\, G_i(w),\qquad m=3-|w|.
+\end{equation}
+Use $T\in\mathcal T_i$ and $u_\ell$ empty or a nonzero
+sorted string with $(|u_\ell|,1-i)<(|w|,i)$.
+An uncounted missing leg only restricts a sum to zero on
+that leg. For clarity, the check uses the three singletons
+and nine pairs above. For $i=0$ there are respectively one
+and four choices for each neighbour, for $i=1$ four and
+thirteen. This gives $8(3+9\cdot4)=312$ and
+$2(3\cdot16+9\cdot13)=330$ substitutions.
+
+\paragraph{From marks to ratios.}
+Write $Z(G)$ for the unmarked signed sum on any finite induced
+subgraph, with missing slots set to zero in the new coordinates.
+Keep all tensors fixed when restricting to a smaller graph.
+Our induction on size will give positivity and, at any vertex
+$x$ with a missing edge,
+\begin{equation}\label{eq:twodel}
+              \beta^{-1}\le Z(G)/Z(G-x)\le 2-\beta^{-1}.
+\end{equation}
+The empty graph has partition sum one. On graphs where the deletion bound is
+available the ratio of a signed sum with prescribed legs
+to $Z(G)$ is bounded in modulus by the upper sum. Expand the components
+meeting the marks. For their union of sites $A$ the untouched
+part contributes $Z(G-A)/Z(G)\le\beta^{|A|}$ by successive
+deletion starting from the marks. This accounts for exactly
+the extra factors in $\mathcal T_i$.
+
+\subsection{Six straight strips}
+
+Take as core a hexagon or the three faces at a $Q$ site.
+Their exterior neighbours at the cuts have cyclic types
+$(01)^3$ or $(101)^3$. In the first surrounding ring each
+of these inward sites is followed by one outward site
+before the next inward site of the same type, or two
+before the next of different type. This follows by filling
+the hexagon between consecutive cut legs, whose bases are
+two or one steps apart respectively.
+
+Group each inward site with the outward sites immediately
+before and after it. If two inward sites compete for a
+common neighbour, give it to the preceding site. Thus with
+$j=1-i$ a group is a triple $j,i,j$ or the pair $1,0$.
+The cyclic lists of groups, indexed by the inward types
+with $L$ denoting a pair, are $(01)^3$ and $(L01)^3$.
+Each of the six triples starts a hexagon. Continue straight
+for two more hexagons, joining each to the next by the
+single edge opposite the entrance. Equivalently complete
+the triple by an outer triple $i,j,i$, then go out one
+edge from its middle to the centre of a new $j,i,j$ triple.
+
+Figure~\ref{fig:strips} shows both configurations.
+\input{stripfig}%
+Only the initial ring is shared in this construction.
+Here are details of the separation check. Between two
+outer triples in the second ring there are at least two
+unused sites. At a pair its single outward leg ends at a
+site separated from either outer triple by at least one
+unused site. Subsequent triples move straight out, leaving
+two new side exits per triple. For an address check start
+with the core lists below, take the sites at distance one
+and two to form the initial ring, and for each triple use
+the successive neighbours just described. After the initial
+ring the six sets of fifteen sites have pairwise disjoint
+closed neighbourhoods, avoiding the ends of the three extra
+legs if present. For each initial sequence of $k=1,\ldots,5$
+further triples the number of distinct neighbours outside
+the sequence and initial ring is $2k+1$ for odd $k$ and
+$2k+2$ for even $k$, exhausting its free edges.
+The coordinate check is reproduced in Section~\ref{replay}.
+Thus all unused side exits can be charged singleton prices.
+
+Write $x_i(a)=G_i(a)$ as a column vector. For a tensor $A$
+let $A(a)$ have index $a$ transverse to a path, with row
+to the previous site and column to the next. In each maximum
+use tensors from $\mathcal T$ of the given types, with the
+pin of each $P$ used also on the adjacent $Q$ slot within
+that path. Take matrix maxima entrywise. This includes
+missing vertices, since the tensor supported at $000$ with
+entry one is dominated for every choice of pins.
+
+For a strip ending in a price vector $y$ a single hexagon
+is evaluated from outside in. Set $H(0,0)=1$ and use
+\begin{align*}
+ H(a,b)&=\max_{A,B,C}\ x_j^{\mathsf T}A(a)
+   \Big(\sum_t y(t) B(t)\Big)C(b)x_j\qquad ((a,b)\ne(0,0)),\\
+ M_i(k)&=\max_{A,B,C}\sum_{a,b}H(a,b)A(a)B(k)C(b).
+\end{align*}
+The types in the two lines are $i,j,i$ and $j,i,j$.
+Start at $y=x_i$. After each of the first two hexagons set
+$y(0)=1$ and round $x_i^{\mathsf T} M_i(k)x_i$ upwards
+to thousandths for $k=1,2,3$. The two triples of numerators
+are
+\[
+ \begin{array}{c|rrr|rrr}
+ i&\multicolumn{3}{c|}{\text{first}}&\multicolumn{3}{c}{\text{second}}\\\hline
+ 0&171&385&313&124&311&220\\
+ 1&86&429&153&64&364&110
+ \end{array}
+\]
+For the innermost hexagon keep $M_i$ as a matrix, rounding
+upwards in units of $10^{-5}$. Denote it by $B_i$ and use
+the same rounding for the pairs
+\[
+                 L(k)=\max_{A,B} A(k)\sum_a x_1(a)B(a).
+\]
+The upper sum for exterior labels $\mathbf k$ is bounded by
+\begin{equation}\label{eq:fourrings}
+ W(\mathbf k)=\tr\prod_\ell M_\ell(k_\ell),\qquad
+ (M_\ell)=(B_0,B_1)^3\ \text{or}\ (L,B_0,B_1)^3.
+\end{equation}
+Indeed expose the initial ring, continuing a strip only
+when a leg going out to its next triple is active.
+With zero legs leave the rest of that strip untouched.
+All remaining active components must meet an active cut.
+The endpoint check permits the product estimate for those
+components, giving the formulas. Summing around the ring
+takes the trace.
+
+\paragraph{Closing the induction.}
+Take an exposed $x$ and a hexagon through it with its missing
+leg outward. Divide $Z(G)-Z(G-x)$ by the ordinary sum on the
+exterior of the hexagon. Only smaller graphs occur there.
+Use $A_\ell=\max_{T\in\mathcal T_{1-i_\ell}}T$ at each
+core site, where $i_\ell$ is the exterior type.
+At $x$ keep only the slice with transverse index zero and
+set its $000$ entry to zero. This bounds the difference
+also for incomplete hexagons. The resulting two traces give
+\[
+ \tr\prod_{\ell=1}^6
+   \left(\sum_k A_\ell(k)\otimes B_{i_\ell}(k)\right)
+ <\begin{cases}.002592& x\text{ of type }P,\\
+                .005357& x\text{ of type }Q .
+   \end{cases}
+\]
+To divide instead by $Z(G-x)$ delete the other five sites
+outwards from $x$. Since $.005357\,\beta^5<1-\beta^{-1}$,
+this proves \eqref{eq:twodel} and positivity. Every nonempty
+finite induced subgraph has an exposed site.
+
+Consequently if $F$ denotes any signed core contraction as
+a function of its exterior indices, its full sum divided by
+the ordinary sum on the exterior differs from $F(\mathbf0)$
+by at most
+\begin{equation}\label{eq:coreerr}
+                   \sum_{\mathbf k\ne\mathbf0}
+                         W(\mathbf k)|F(\mathbf k)|.
+\end{equation}
+
+\subsection{The two cores}
+
+Write $F$ for the tested core on the three faces and the
+negative of the tested core on the hexagon. Put $e=e_1,f=e_2$.
+
+\paragraph{Hexagon.}
+For $-D$ take
+\[
+ P(0),\ Q(-e),\ P(-e),\ Q(-e-f),\ P(-f),\ Q(-f).
+\]
+Each entry is minus the trace of six matrices,
+with the exterior index first, then the indices to predecessor
+and successor. Keep the three top pins at the roots fixed and
+check all eight settings of the extra pin at each of the three
+$Q$ sites.
+
+\paragraph{Three faces.}
+For $D$ take $P(0),P(e),P(f)$ around $Q(0)$, with the three
+paths of types $Q,P,Q$ between consecutive roots at
+\[
+         (-f,e-f,e-f),\quad (e,e+f,f),\quad (f-e,f-e,-e).
+\]
+At the centre use the six-leg tensor
+\[
+ \sum_{i,j,k}Q_{ijk}
+ R_{iab}R_{jcd}R_{kef}
+\]
+with the corresponding pins. Group $(b,c),(d,e),(f,a)$
+as the three indices of an array $H$. For fixed exterior
+triple $z$ on a path, form a vector $L_j(z)$ of length
+sixteen from the product of its three matrices. It has
+eight possible values from the pin at the middle site and
+the two external pins. Contracting $H$ with the three
+vectors gives $F$.
+
+It suffices to bound all three paths at once.
+Let $c_j$ be the entrywise midpoint of the range of
+$L_j(0)$ over its eight pin assignments and let
+$A_j(z)=\max_{\rm pins}|L_j(z)|$, entrywise. For any
+coordinate the radius at zero equals $A_j(0)-|c_j|$.
+Form the sixteen matrices on each path
+\[
+    D_j(a)=\sum_{z} A_j(z)_a S(z),\qquad
+    S(z)=L(z_1)B_0(z_2)B_1(z_3).
+\]
+For arrays $H$ write $H(c)$ for multilinear evaluation on
+the three vectors. The principal term is $H(c)$ and a
+single upper bound for its error is
+\begin{equation}\label{eq:interval02}
+ \sum_{a,b,d}|H_{abd}|
+       \tr\big(D_1(a)D_2(b)D_3(d)\big)
+       -\tr(S(0)^3)\,|H|(|c|).
+\end{equation}
+Indeed nonzero exterior assignments are covered directly
+by \eqref{eq:coreerr}. For the all-zero assignment expand
+each vector into midpoint and error. All terms except the
+product of midpoints cost together at most
+$|H|(A(0))-|H|(|c|)$. This is precisely the remaining
+contribution in \eqref{eq:interval02} before multiplication by
+$\tr(S(0)^3)\ge1$, the latter inequality following from
+the all-zero internal term.
+
+Here are lower bounds on the principal term and upper
+bounds on the error in units $10^{-6}$. On the hexagon
+use the minimum of $F(0)$ and the maximum of
+\eqref{eq:coreerr}, taken separately over the three extra
+pins. Cyclic symmetry reduces the root pins to their number
+$j$ of ones. All comparisons use rational arithmetic.
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\text{hexagon}}
+ &\multicolumn{2}{c}{\text{three faces}}\\
+ j&F(0)&\text{error}&H(c)&\text{error}\\\hline
+ 0&44&28&224&92\\
+ 1&48&34&195&93\\
+ 2&54&42&175&100\\
+ 3&56&49&171&115
+\end{array}
+\]
+Thus both signed numerators divided by the exterior sums
+are uniformly positive. The corresponding ordinary core
+ratios are positive and uniformly bounded above by
+\eqref{eq:coreerr}. All bounds required for strictness have
+slack. In particular the price ratios are strictly less than
+one in \eqref{eq:twocharge} and both tests of
+\eqref{eq:twodel} are strict. Under independent perturbations
+of the bottom prices, divide each ordinary and tested $P$ by
+the same new ordinary vacuum entry. Every local formula varies
+continuously. The finite maxima may be taken over small compact
+neighbourhoods of the original tensors. The strict inequalities
+therefore persist. This proves Proposition~\ref{prop:pair02}.

@@ -1,0 +1,146 @@
+\section{The remaining binary rules}\label{sec:finite}
+
+We state the exact uses of the supplementary estimates
+\cite{Supplement}. Apart from the final strip argument they
+are applications of the same surface theorem. Bounds on
+moments and odds below are local. They are not numerical
+lower bounds on $g$.
+
+\subsection{A spatial test for the even rule}\label{sec:wall-transfer}
+
+The next observation is useful when an entrance cannot be
+rewritten locally. It allows a test with convenient lateral
+prices to be applied to an arbitrary feasible wall. For a
+given far mask let $Z_e$ be a slab sum with a feasible
+lateral wall $e$. Write $Z_*$ for the same sum with strictly
+positive lateral prices. A bounded oscillation of these prices
+per bond is allowed.
+
+\begin{lemma}[Spatial test]\label{lem:spatial}
+Take squares of side $n$ and a positive product entrance
+price $D_0$. Take a bounded local observable $F$ on a family
+$\mathcal A$ of at least $\delta n^2$ disjoint translates of
+its support in the entrance. Put
+\[
+     D_t=D_0\prod_{A\in\mathcal A}(1+tF_A).
+\]
+Suppose on each side of a cut the change from $Z_*$ to any
+feasible $Z_e$ costs $o(n^2)$ in log sum at $D_0$ and $D_t$,
+uniformly in the far mask for fixed sufficiently small $t>0$.
+If at $Z_*$ the mean of $F_A$ is at least $u$ on one side
+and at most $v<u$ on the other for all small independent
+perturbations of the product prices, the cut cannot satisfy
+Theorem~\ref{thm:root}.
+\end{lemma}
+\begin{proof}
+Any sufficiently small perturbation of the weight one on
+a fixed finite set is a positive combination of products
+of arbitrarily small perturbations of its one-bit factors.
+Indeed the products of $1\pm\eta(-1)^x$ form a basis and
+one is their strictly positive average. For fixed small
+$\eta$ this applies to $1+tF_A$. Introduce the disjoint
+factors successively, keeping the preceding factors as such
+mixtures. Each ratio is at least $1+tu$ on one side and
+at most $1+tv$ on the other. The two log ratios for the
+whole product remain strictly separated after the wall
+change. By \eqref{eq:tilt} the same expectation of $D_t/D_0$
+must be a mixture of ratios on each side, which is impossible.
+\end{proof}
+
+For $\word{02}$ take the middle of $++$ in $\ta$, reading
+two layers outwards. Invert the second reading to obtain
+$+,-$ in both cases. For $r=\sqrt{2/3}$ use the price $u$
+of Section~\ref{sec:shell} throughout the entrance and put
+$F=\prod_{i\in D}r v_{x_i}/u_{x_i}$ before inversion.
+Its one-site factors take only the rational values $-2/3$
+and $1$. Denote their product expectation on a shape $A$
+by $\widehat m(A)$.
+Take interior translates spaced five apart.
+The paired honeycomb estimate in \cite{Supplement} gives,
+for some $\eta>0$ uniform in the far mask, under small
+product perturbations,
+\[
+         \widehat m(D)\ge \eta,\qquad
+         \widehat m(-D)\le -\eta
+\]
+with fixed positive lateral prices.
+
+Here the wall change costs only $O(n)$. To see this first
+consider a single layer with the $V$ pins fixed and $U$ pins
+free. A pinned $V$ chooses either zero or two horizontal
+edges for pin zero, exactly one for pin one. The only
+horizontal obstruction at a $U$ is degree three. The free
+pin is then determined at every admissible $U$. Given two
+fillings copy whole $V$ choices from the first on a boundary
+strip and from the second in the interior. The same argument
+allows new $V$ pins on the seam, with arbitrary legal choices
+there. Keep the first lateral stubs.
+
+Repair each overloaded $U$ by deleting an occupied edge.
+If its $V$ has pin zero delete the other occupied edge there
+as well and stop. For pin one move the occupation to either
+of the two vacant edges. Stop if its new $U$ had degree at
+most one. Otherwise continue from this $U$ along either
+previously occupied edge. There is a successful simple path
+of bounded length. Indeed every intermediate $V$ has only
+one occupied predecessor and every continuing $U$ only one
+vacant predecessor. With no success, the number of reached
+vertices therefore grows at least twofold every two steps,
+contrary to quadratic volume growth. Follow a shortest
+successful path, so that the changes preserve all intermediate
+degrees. The final double deletion can only decrease the
+degree at its other endpoint. Repeat for each overload.
+
+Apply this construction first in the top layer, using one
+filling with the required wall as the boundary reference.
+The newly determined intermediate pins agree with the two
+old sets off a fixed-width strip. Now do the lower layer.
+Choose both seams a fixed large distance inside the box.
+Only $O(n)$ bits have changed, so the multiplicity of the
+map and all price changes are bounded by $\exp(O(n))$.
+The other comparison follows by retaining the prescribed
+wall in the free sum. This proves the hypothesis of
+Lemma~\ref{lem:spatial} and gives $g>0$ for $\word{02},\word{24}$.
+
+\subsection{A reflected strip}
+For $\word{03}$ let $r\in(1,2)$ satisfy $r^3-3r+1=0$ and put
+$p_0=\log((1+4r^3)/(1+r^2)^2)$. Set $C=++-$ and use
+\[
+ U_C=\limsup_{n\to\infty}
+ \frac{\log\tr(K_CK_C^{\mathsf T})}{12n^2}
+ \quad\text{on a square of side }n .
+\]
+Group three repeats of $\ta$ into consecutive triples.
+The four triples $++-,-++,--+,+--$ have equal operator
+and Frobenius norms by horizontal inversion and transposition.
+The inequality between these norms, followed by taking
+powers and joint limits, gives
+\begin{equation}\label{eq:strip}
+                         p_\ta\le U_C .
+\end{equation}
+The six signs in the trace are $++-+--$. The supplementary
+estimates give
+\[
+  p_\alt>p_0+5.229\cdot10^{-6},\qquad
+    U_C<p_0+5.222\cdot10^{-6}.
+\]
+The first uses a trial tensor on each side of a single
+layer. The same honeycomb norm estimate used for $\word{02}$
+bounds the error after keeping 95 graphs up to translation.
+The second uses the residue modulo three on a six-layer strip.
+At a site with at most one neighbour in the deviation set,
+the other three incident dual edges already connect all
+four dual vertices. Summing the label there preserves
+the contour support and bounds all such contours at once.
+Thus $g\ge p_\alt-U_C>7\cdot10^{-9}$
+for $\word{03}$ and $\word{14}$.
+
+\paragraph{Conclusion.}
+The rules considered above and their complements exhaust
+the strict cases. Each has $g>0$, and hence $\Delta\ge g>0$
+by \eqref{both}. Together with Proposition~\ref{prop:balance}
+and the six finite counts this proves the classification and the upper-extremum part
+of Theorem~\ref{thm:binary}.
+By continuity every strict inequality involving fixed periods
+also holds on a relative neighbourhood in the nonnegative
+weight cone.

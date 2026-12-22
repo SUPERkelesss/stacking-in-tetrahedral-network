@@ -1,0 +1,286 @@
+\section{Signed contraction and a possibly frozen boundary}\label{sec:signed}
+
+\begin{proposition}\label{prop:signed}
+For $\word{014}$ and $\word{034}$ one has $g>0$.
+\end{proposition}
+
+This case has two difficulties. Fully occupied sites can prevent
+local repair at an arbitrarily large distance. Also, discarding
+all the signs in a neighbourhood of $D$ gives large errors.
+Both can be handled within the layer estimate. The changes are
+a two-dimensional change of basis at a common neighbour and
+the grouping of five exterior slots in a trace.
+
+\paragraph{The layer estimate.}
+Use \eqref{eq:ordered} with
+\[
+ d=.996,\qquad R=.47,\qquad\kappa=.043.
+\]
+For $\word{014}$ take $r\in(.460811127189110,.460811127189112)$.
+The three signs are $-++$. Use
+$(a,b,c)=(.104291,.330609,.226319)$ and the same $A,B,C$
+as before. For the signed calculations one can use the
+interval for $r$ directly in the coefficient formula.
+The following two tables have unit $.001$ except for $s$.
+\[
+\begin{array}{c|rrr|rrrr|rrr}
+ s& f&q&l&P_{00}&P_{01}&P_{10}&P_{11}&T&\lambda&\mu\\\hline
+ 0&194&76&256&1001&153&-155&698&331&740&857\\
+ R&416&221&460&1109&177&-168&779&457&905&975
+\end{array}
+\]
+\[
+\begin{array}{c|rrr|r|rrr|r}
+s&H&F&I&O&B_2&B_3&B_{\rm rh}&x\\\hline
+0&53.3&91.1&1.2&3.3&4.5&2.1&.28&100\\
+R&343&384&212&194&93&46&18&195
+\end{array}
+\]
+Here $G=\left(\begin{smallmatrix}1&q\\q&l\end{smallmatrix}\right)$
+as in Section~\ref{sec:private}. Receiver sites incident to
+all three senders are removed immediately after the senders,
+even if no mark reaches them. This costs exactly one in the
+denominator since only the vertical edge can remain.
+First sum their three incident indices, then take absolute
+values on the remaining slots. This order works for both
+values of $s$. The following changes of basis only estimate
+the resulting sums of absolute coefficients.
+
+Let
+\[
+ [P]_{k,r}^{b}=
+ \sum_{j=0}^k t_{b+j}[z^j]
+          (P_{00}+P_{01}z)^{k-r}(P_{10}+P_{11}z)^r .
+\]
+At a triple receiver insert $P$ on each sender leg and
+$N=P^{-\mathsf T}$ on the receiver legs. The receiver costs
+$g_r=|[N]_{3,r}^0|+s|[N]_{3,r}^1|$ when $r$ indices are one.
+These satisfy \eqref{eq:receiver} with $U=V=1$ by the same
+tridiagonal test. At double receivers factor
+$G=LL^{\mathsf T}$ with a nonnegative Cholesky factor
+($q^2<l$), absorbing one factor into each sender.
+For private receivers use $f$.
+
+Here are all the sender comparisons in one formula. Use
+$(h,g)=(0,1)$ at a vertical root and $(1,1),(2,1),(2,2)$
+for horizontal marks as before. For $i$ private, $j$ double
+and $k$ triple legs, $i+j+k=3-h$, put
+\[
+ W(r,m)=\sum_{v=0}^i\binom iv f^v
+ \left(|[P]_{k,r}^{g+v+m}|+
+ s\ind_{\{h>0\}}|[P]_{k,r}^{g+v+m+1}|\right).
+\]
+Omit a term with zero prefactor. The squared price before
+division by $d^2$ is bounded by
+\[
+ \sum_{r=0}^k\binom kr
+ \sum_{e,e'\in\{0,1\}^j}W(r,|e|)W(r,|e'|)
+                     \prod_{\nu=1}^j G_{e_\nu,e'_\nu}
+ \ \le\ d^2
+ \begin{cases}
+ (T\lambda^i\mu^j)^2&h=0,\\
+ g_{h,g}^2&h>0 .
+ \end{cases}
+\]
+Here $|e|$ counts ones. The ten root and twelve other
+inequalities follow by substitution. To see the formula,
+apply the cubic and two-leg Euclidean inequalities successively
+to the modified senders and expand their squared norms.
+The two-leg contraction after the split just identifies the
+new indices. All legs at one receiver have distinct senders.
+Missing edges can be padded by unused private legs. Classify
+triple legs using intact edges only. Losing an edge can only
+lower a root price in the geometric count, since
+$\lambda<\mu<1$. This proves the horizontal bounds, including
+the cases $h=3$ by direct deletion. The bounds for $H,I,O$
+and the denominator now follow as before, with deviation
+below $.0032$.
+
+\paragraph{Small clusters.}
+We spell out the refinements needed to start a layer. A private
+site with at most one of its two further destinations shared
+with a single other site can be charged $F$ in place of $f$:
+\[
+       (A+Bf,B+Cf)G(A+Bf,B+Cf)^{\mathsf T}\le F^2 .
+\]
+This is the same Cholesky argument at the next step.
+If both destinations are private use $H$.
+An isolated double site uses
+$G_1=\left(\begin{smallmatrix}1&A+Bf\\A+Bf&B+Cf\end{smallmatrix}\right)$.
+Write $M(t)=\left(\begin{smallmatrix}at&a+bt\\a+bt&b+ct\end{smallmatrix}\right)$
+and use $h(t),u(t)$ from Section~\ref{sec:private}. Define
+\[
+ v=h(F),\qquad
+ L=v_0\begin{pmatrix}1&A\\A&B\end{pmatrix}
+    +v_1\begin{pmatrix}A&B\\B&C\end{pmatrix}.
+\]
+For two sites use
+\[
+ d^2 B_2\ge\max\{h(t)^{\mathsf T}G_1h(t),u(t')^2\},\quad
+ t=(F+H)/2,\quad t'=\max\{2H+f,H+2F\}/3 .
+\]
+Indeed for nonadjacent roots two possible overlaps at the
+next step can concern one or two private sites on either side.
+
+For three sites use $d^3 B_3$ at least the maximum of
+\[
+ \begin{gathered}
+ u(f)^3,\quad u(f)h(f)^{\mathsf T}G h(f),\quad
+ v^{\mathsf T}G M(f)Gv,\quad v^{\mathsf T}Lv,\quad
+ \tr((M(H)G_1)^3).
+ \end{gathered}
+\]
+These are the same five graphs as before. For a path of
+two edges the two end roots use $F$ at their private sites.
+To check the incidences take $0,e_1,2e_1$ or $0,e_1,e_1+e_2$
+up to the symmetries of $D$ and translation. Only a middle
+private site can have two shared destinations, and no
+destination has three incoming edges. In the common-centre
+case all six private sites use $F$. In the other triangle
+all three private sites use $H$ and all three doubles use
+$G_1$. The only four-site calculation needed is for a
+rhombus $0,e_1,e_2,e_1+e_2$. Its five private sites use
+$F$ and both doubles use $G_1$. Thus
+\[
+        \tr\big((M(F)G_1)^2 M(F)L\big)\le d^4 B_{\rm rh}.
+\]
+All these refinements concern nonnegative expansions over the
+first two steps and persist after deletions.
+For each of the four columns $O,B_2,B_3,B_{\rm rh}$ the
+$\mathcal L$ bound is below $\kappa R^m$ for the corresponding
+number $m$ of sites.
+
+For the rest write $i,j,k$ for the \emph{numbers of sites}
+with one, two and three incoming legs. Besides $i\ge3$ and
+$2i+j\ge12$ we have $i+2j=3(m-k)\ge9$. Indeed if $k\ge2$,
+expanding those $k$ sites by $D$ uses at least $k+3$ roots,
+by the row argument above (a single row adds $k+1$).
+When $m=4,i=5,j=2$ there is one triple and the fourth
+site adjoins two vertices of its triangle, giving exactly
+the rhombus. Check
+\[
+ \mathcal L(T^m\lambda^i\mu^{2j})<\kappa R^m
+\quad\text{at}\quad
+ (m,i,j)=(4,3,6),(4,4,4),(5,5,2),(4,6,2),(4,7,1),(4,9,0).
+\]
+These cover all possibilities by coordinatewise monotonicity
+after division by $R^m$. This completes the induction.
+
+\paragraph{Controlling the wall.}
+We need one extension of the horizontal bound. Suppose $m$
+distinct sites carry one horizontal mark each, possibly in
+both parts. At a fixed $s$ their cost is at most $(\sqrt l)^m$.
+Delete the marked $U$ sites first. At a previously marked
+$V$ insert a fixed index one as one of the incoming legs.
+If there are zero, one or two further senders, this costs
+respectively $f,\sqrt l,\sqrt{P_{01}^2+P_{11}^2}$. The
+second price is the length of row one of the Cholesky factor.
+The last comes from the extra sender carrying the fixed index.
+The three prices are bounded by
+$f(\sqrt l/f)^j$ for $j=0,1,2$ further senders.
+Every marked site has at most two marked neighbours.
+Multiplying gives the claim. In the absence of adjacencies
+the price is $f^m$. In particular joining a cut horizontal
+edge multiplies the sum by at least
+$1-\mathcal L(f^2)>.95$.
+
+Call a vertex full if all four incident bits are one.
+In the opened boxes at a cut consider a shortest horizontal
+path within a full component, with $n$ vertices. It is
+chordless, and its $n+2$ exterior horizontal edges have
+distinct ends. Two such edges meeting would force another
+full vertex, giving a shortcut or a four-cycle.
+The $n$ vertical slots lead to ordered marks or are already
+open. For this fixed path the probability of fullness is at
+most a constant times
+\[
+ \left(\frac{(r+R)(r+.679)}{(1+r^2)d\,\Lambda}\right)^n,
+ \qquad \Lambda=\frac{1+4r+r^4}{(1+r^2)^2}>1.965 .
+\]
+Indeed open one nonpath horizontal edge at the initial site
+if necessary, at bounded cost by the joining estimate and
+positivity of $u$. Delete the path in order in the unmarked
+sum. Each vertex contributes at least $d\Lambda$.
+In the constrained sum expand the fixed one vector on each
+external leg as $(ru+v)/\sqrt{1+r^2}$. Apply the horizontal
+bound with $\sqrt l<.679$ and the ordered vertical bound.
+Already open ends contribute $u_1$ only. The two extra legs
+and $\mathcal L1$ are absorbed in the constant.
+There are at most $3\cdot 2^{n-2}$ paths starting at a
+specified site for $n\ge2$, and twice the displayed base
+is below $.9$.
+
+To clear all horizontal edges at the entrance window, clear
+also the horizontal edges incident to every full component
+meeting the window or its horizontal neighbours. Keep the
+vertical edges. Every affected vertex now has degree at most
+one, or loses edges from a degree at most one. Any new
+entrance can be written. Thus the probability of a bad wall
+tends to zero as the horizontal collar grows, uniformly in
+the opened boxes. This argument needs only a single layer.
+
+\paragraph{Retaining the signs in the trace.}
+Use the same observations, region and two polynomials as in
+\eqref{eq:starpoly}--\eqref{eq:hexpoly}. In each case
+$P_\pm$ denotes the numerator after division by $\alpha^3$.
+The constant coefficients are $>.317$ and $<-.067$,
+respectively. Upper bounds on sums of absolute linear
+coefficients are
+\[
+\begin{array}{c|ccc}
+ & x& l&\text{all vertical}\\\hline
+ +&.808&.032&1.034\\
+ -&.382&0&.346
+\end{array}
+\]
+For these numbers differentiate one factor at zero for each
+orbit. In the first row the six private $x$ and six private
+vertical coefficients coincide. In the second row keep the
+shared and private sites separate.
+
+For clarity here is a two by two calculation bounding all
+remaining degrees. Set $D_j=(t_{j+p+q})_{p,q=0,1}$ and use
+the \emph{root} matrices $H,G$ of \eqref{eq:starpoly}. Put
+\[
+ C_*=\begin{pmatrix}1&-.30\\.28&1\end{pmatrix},
+ \quad [X]=|C_*^{-1}XC_*|\quad\text{entrywise},\qquad
+ A_i=[z^i](1+xz)(1+sz).
+\]
+Set $A_{-1}=A_3=0$, $J_0=H,J_1=G$ and form the nonnegative polynomial matrices
+\[
+ \begin{split}
+ Q_b&=\sum_{i,j=0}^2\sum_{k=0}^1
+      A_i A_j f^k Z^{i+j+k}[D_k D_i J_b D_j],\\
+ M_*&=\sum_{i=0}^3\sum_{j=0}^2
+      (A_i+xA_{i-1})A_j Z^{i+j}[(t_iH+t_{i+1}G)D_j].
+ \end{split}
+\]
+Indeed cyclically moving the start of a factor in the
+positive trace to the extra $U$ groups the five slots as
+$1+2+2$. The negative trace groups them as $3+2$.
+Conjugation cancels around the trace. Taking absolute values
+after this grouping bounds the coefficient for every choice
+of exterior slots. The horizontal $x$ prices satisfy the three
+path inequalities of Section~\ref{sec:shell}.
+
+In \eqref{eq:starpoly} substitute $Q_0,Q_1$ for $Q,S$,
+$a,b,c$ for $\alpha,\beta,\gamma$ and $sZ$ for $e$.
+For the other sign use $\tr M_*^3$. The values at one less
+the constant and linear terms are bounded as follows:
+\[
+\begin{array}{c|rr}
+ &s=0&s=R\\\hline
+ +&.0103&2.49\\
+ -&.0248&3.31
+\end{array}
+\]
+Add the linear estimates with prices $\min(x,I),I,s$ and
+apply $\mathcal L$. The two errors are below $.147,.178$
+respectively. Including the denominators gives
+\[
+ m_+/\alpha^3\ge \frac{.317-.147}{1.004^{13}}>.16,
+ \qquad
+ m_-/\alpha^3\le \frac{-.067+.178}{.996^9}<.12 .
+\]
+This contradicts free-box exchange and proves
+Proposition~\ref{prop:signed}.

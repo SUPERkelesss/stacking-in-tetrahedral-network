@@ -1,0 +1,154 @@
+\section{The other end of the comparison}\label{sec:minimum}
+
+The same surface law can detect a loss at the \emph{constant}
+stack. Here we need the cost of a change of sign, rather than
+that of an equal junction. All claims in this section are
+conditional only on the stated two-pressure comparison.
+
+\begin{theorem}\label{thm:minimality}
+Suppose $p_\alt>p_\cub$. If the support contains two
+consecutive degrees other than in the two cases
+$\word{014},\word{034}$, or is one of
+$\word{02},\word{24},\word{024},\word{13}$,
+there exists $c>0$ such that
+\begin{equation}\label{eq:minimum}
+                     p(\nu)-p_\cub\ \ge\ c(1-d)
+\end{equation}
+for all invariant stacking laws. The two exceptions and
+the modulus-three rule are treated in Section~\ref{sec:triangle}.
+\end{theorem}
+
+\subsection{Two possible improvements}
+
+Take a positive layer $L$ attaining the cubic maximum in
+\eqref{eq:single}, with common plane law $\pi$ at both ends.
+Join this layer to its reverse by conditional independence,
+using either the entrance or the exit as common plane.
+Both pairs have value $4p_\cub$. If either pair can be
+improved in $B$ by $\epsilon>0$ while retaining the two far
+marginals $\pi$, then \eqref{eq:minimum} holds with
+$c=\epsilon/4$. Indeed in a cyclic word the turns of either
+one specified kind are disjoint pairs, numbering half the
+sign changes. Use the improved pairs there and individual
+layers elsewhere. Concatenate using $\pi$ and pass to limits.
+
+Suppose neither pair can be improved. We are exactly in the
+setting of Lemma~\ref{lem:component} with $P=Q_n=L$. Hence
+the expected log norm on the sampled component, divided by
+$q$, is asymptotically at most $2p_\cub$.
+
+\subsection{Reaching the interior}
+
+For these supports \emph{every} component admits arbitrary
+torus fillings in a square inset by a bounded distance.
+
+Use the positive-layer torus transfer of the inner square.
+Consider its two leading nonnegative singular vectors and
+extend them by constant unit vectors on all extra bits.
+If all torus fillings can be placed in a component with the same inner
+masks and multiplicity at most $\exp(o(q))$, then
+\begin{equation}\label{eq:lift}
+  \log Z_{\mathcal C}\ge
+           \log\|K_{\rm inner}\|-o(q)=(2p_\alt-o(1))q .
+\end{equation}
+Keeping the cut ends of wrap bonds preserves the interior
+weights. The extra sites cost $O(1)$ each in log weight
+and log price. On exceptional components even a single
+filling gives the lower bound $-O(q)$ on the log norm.
+
+Use the square with two omitted corners from
+Section~\ref{sec:components}. Keeping either vertical mask
+fixed gives a move within a component.
+
+\paragraph{Consecutive degrees.}
+After complementation first suppose degrees one and two are
+allowed. Fix the $V$ mask. Use an internal matching edge
+just at those $V$ vertices with both exterior horizontal
+contribution and vertical bit zero. Every $V$ is legal.
+The horizontal degree at $U$ is at most two. Give $U$ a
+vertical one just at horizontal degree zero. Now fix this
+$U$ mask and use the entire matching. Every $U$ has the sum
+of its exterior contribution and its vertical bit at most
+one, as required. The $V$ mask can be taken zero.
+Throughout the interior we now have the same-cell matching
+and can vary either mask freely, one after the other.
+
+If zero and one are allowed, degree two absent and three
+allowed, fix the $V$ mask and use the matching edge only
+where the exterior bit and the vertical bit are both one.
+All $V$ degrees are legal and all horizontal degrees at
+$U$ admit a vertical completion. Throughout the interior
+the horizontal filling is now empty, admitting arbitrary
+masks. For support $\word{01}$ simply clear internal edges.
+
+Thus away from a boundary strip one may put the desired
+masks on both sides, then replace the interior horizontal
+filling. Concretely take a square one cell larger on all
+sides than the torus being inserted. Keep the wrap bits as
+stubs at the inner square and give them to the adjacent
+vertices of the extra strip. No such vertex receives two
+stubs. Clear other edges in that strip and use vertical
+bits to attain degree one if required. No occupied edge
+crosses the outer boundary of the extra square in the
+standard interior filling. This proves \eqref{eq:lift}.
+
+\paragraph{Parity.}
+Complement $\word{24}$ and consider $\word{02},\word{024}$
+or $\word{13}$. Fix the $V$ mask and use the internal
+matching edge precisely where the exterior contribution plus
+the vertical bit has the wrong parity. Every horizontal
+degree is at most two, and the $U$ pins are determined by parity. Away from the
+outer strip this is a subset of the same-cell matching.
+Take a slightly smaller square with no occupied edges
+leaving it.
+
+On this square horizontal subgraphs have unique vertical
+completion. The only restriction is maximum degree two for
+$\word{02}$.
+Any two such subgraphs of equal edge parity communicate.
+Delete pairs of incident occupied edges successively, keeping
+the pin at their common endpoint and thus all pins of its
+class. The remainder is a matching. Slide one edge by
+successive pivots towards another along a shortest path,
+stopping on contact and deleting the pair. Each pivot
+keeps the common pin and never creates degree three.
+Thus one reaches the empty graph or a single edge, which
+can itself be moved anywhere. All moves are reversible.
+Insert the desired torus filling with wrap bits as above,
+completing the extra strip by parity. Use a spare disjoint
+edge in the buffer if required to match total parity.
+This proves \eqref{eq:lift} also here.
+
+Combining \eqref{eq:lift} and Lemma~\ref{lem:component}
+would give $p_\alt\le p_\cub$. This contradiction proves
+Theorem~\ref{thm:minimality}.
+
+\subsection{Applying the exchange lemma to ice and dimers}
+
+\begin{theorem}\label{thm:fixedmin}
+For $k=1,2,3$ and $0<r<1$ there is a $c_r>0$ with
+\[
+                 a(\nu,r)-p_\cub(r)\ge c_r(1-d).
+\]
+The same statement holds with the vertical activity fixed in
+the respective strict ranges of Theorem~\ref{thm:flux}.
+\end{theorem}
+\begin{proof}
+Fix $r$. Take the layer of an ergodic cubic maximizing law
+at a price supporting $p_\cub(r)$. The mean is $r$ by
+Proposition~\ref{prop:flux}. Its empirical frequency in each
+individual horizontal plane is $r$ almost surely. Indeed
+the planar ergodic theorem gives a limit invariant under
+horizontal translations. Conservation and the boundary
+estimate make it identical on successive planes, so full
+ergodicity makes it constant. The argument of
+Lemma~\ref{lem:component} applies at this $r$ with
+$2p_\cub(r)$ on the right, since a pair improvement with
+fixed far marginals preserves the mean.
+
+Use the bound of Lemma~\ref{lem:room} at zero field.
+The uniform bound and Fatou's lemma give $p_\cub(r)\ge
+p_\alt(r)$, contradicting Theorem~\ref{thm:flux}.
+For the assertion with activity test the maximizing cubic
+mean, which is interior in the stated ranges by \cite{Fixed}.
+\end{proof}

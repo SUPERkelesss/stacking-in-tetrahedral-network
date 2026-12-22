@@ -1,0 +1,284 @@
+\section{A path bound from real stability}\label{sec:stable}
+
+\begin{proposition}\label{prop:stable}
+For $\word{12}$ and $\word{23}$ one has $g>0$.
+\end{proposition}
+
+We use the same triangle as in Section~\ref{sec:shell}.
+This time only the roots and their shared neighbours will
+be removed. We first give a criterion that reduces all the
+remaining error estimates to two-point functions.
+
+\paragraph{From stability to moments.}
+A real polynomial is stable if it does not vanish when each
+argument has positive imaginary part. Encode occupancy at
+$U$ and vacancy at $V$. For $\word{12}$ the first vertex
+polynomial is $e_1+e_2=e_2(z_1,z_2,z_3,z_4,1)$, stable by
+differentiating $(s+1)\prod_i(s+z_i)$ three times in $s$
+and setting $s=0$. The second is obtained by reciprocating
+the variables and clearing denominators. Real coefficients
+permit simultaneous use of the lower half-plane.
+To join two slots identify their variables and extract the
+linear term, imposing equality of the physical bits.
+Differentiation and real specialization preserve stability
+or give zero, by the univariate root theorem for derivatives
+and Hurwitz's theorem. Products, positive slot prices and
+marginals therefore give stable slot polynomials. The sums
+are nonzero by restriction of a perfect matching.
+
+Let $X_i=v_b/u_b$ at an exposed bit $b$ and $m_i=\E X_i$.
+The centred variables $Y_i=\pm(X_i-m_i)$, with minus at $V$,
+are positive multiples of the centred encoded bits. For
+distinct slots the polynomial $\E\prod_i(1+z_iY_i)$ is
+stable. Indeed the change for a bit of mean $p$ uses
+$(1+(1-p)z)/(1-pz)$ up to positive scaling.
+Write $d_{ij}=-\E Y_iY_j\ge0$, the sign following already
+by setting the two arguments equal. For $n\ge2$ distinct
+slots, including slots at the same vertex, we have
+\begin{equation}\label{eq:stable}
+ \left|\E\prod_i Y_i\right|\le
+ \frac{(2\sum_{i<j}d_{ij}z_i z_j/n)^{n/2}}{\prod_i z_i}
+ \quad(z_i>0).
+\end{equation}
+In fact $\E\prod_i(1+t z_iY_i)=\prod_{j=1}^n(1+\lambda_j t)$
+with real $\lambda_j$, possibly zero. Their sum vanishes
+and their squared sum is $2\sum_{i<j}d_{ij}z_i z_j$.
+Use the arithmetic-geometric mean inequality on the squares.
+For three variables stability of
+$1-\sum_{i<j}d_{ij}z_i z_j+t_3 z_1z_2z_3$ gives the sharper
+\[
+             |t_3|\le 2\sqrt{d_{12}d_{13}d_{23}} .
+\]
+For example, fix the last argument at any real $s$.
+The two-variable inequality gives
+$d_{13}d_{23}s^2-t_3s+d_{12}\ge0$ by solving for one root.
+
+\paragraph{A general deletion test.}
+Assume the preceding stability property on all cut pieces of
+a bipartite graph of degree at most four. Use the normalized
+tensor of Section~\ref{sec:shell} with $\alpha\le0$.
+For exposed slots at vertices $x,z$ let
+$\Pi_h(x,z)$ be the sum of $h^{|\pi|}$ over simple paths
+from $x$ to $z$ in the remaining graph. At coincident vertices
+count just the empty path. Suppose that for any two neighbours
+of a vertex after its deletion,
+$C\Pi_h\le L$. Put
+\[
+ K=2L^{3/2}+3SL+S^3,\qquad B=b+Sa+(c+Sb)S,
+ \quad A=a+2(b+Sa)S+(c+Sb)S^2 .
+\]
+The following scalar checks suffice:
+\begin{align*}
+ 1-3aS^2-bK&\ge d,&
+ 3aS+3b(L+S^2)+cK&\le dS,\\
+ a+2bS+c(L+S^2)&\le d(C-S^2),&
+ A+2B\sqrt L+3(c+Sb)L&\le dh,\qquad d>0 .
+\end{align*}
+They imply
+\begin{equation}\label{eq:pathcov}
+ |m_i|\le S,\qquad |\op{Cov}(X_i,X_j)|\le C\Pi_h(x,z)
+\end{equation}
+for distinct slots and $D_p\ge d$ at any exposed vertex.
+
+To prove this use induction on the number of vertices in
+\eqref{eq:delete}. The children after deletion are in one
+part, so each pair has raw moment between $-L-S^2$ and
+$S^2$, and each triple has absolute moment at most $K$.
+This proves the estimates for the denominator, one mark
+and two marks at a common vertex. For distinct vertices,
+delete $x$. In the covariance the numerator on the smaller
+graph is the covariance with $X_j$ of
+\[
+    \sum_{J\subset N(x)}(t_{|J|+1}-m_i t_{|J|})
+                        \prod_{k\in J}X_k .
+\]
+After centering the children the coefficients in degrees
+one through three have magnitudes at most $A,B,c+Sb$.
+Write $D'=\sum_{k\in N(x)} d'_{kj}$ for the sum of the
+absolute covariances in the smaller graph. The centred
+triples sum in absolute value to at most $2\sqrt{L}D'$
+by the three-variable estimate. For four variables use
+\eqref{eq:stable} with the three child prices one and the
+last price optimized. The bound is the sum of the three
+child pair covariances in absolute value times $D'$, hence
+at most $3LD'$. This proves the bound $hD'$ after division.
+Concatenating the first edge with each remaining path proves
+\eqref{eq:pathcov}.
+
+\paragraph{Short walks in a stack.}
+Use
+\[
+ (S,C,h,d,L)=(.0063,.249,.265,.9998,.0053).
+\]
+For $\word{12}$ the signs are $-++$. Use
+\[
+ r\in(.7925172139743,.7925172139744),\qquad
+ (a,b,c)=(.246066,.087268,.256168).
+\]
+These give the scalar inequalities directly.
+
+We record the walk counts to make the spatial part of the
+test explicit. Between distinct vertices in the same part
+there are at most twelve nonbacktracking walks of length six.
+For length four the bound is four, improved to two if they
+are in the same layer or share a neighbour. To check, let $B$
+be the squared adjacency matrix restricted to one part.
+For lengths four and six the walk matrices are
+\[
+ B^2-10B+12,\qquad B^3-16B^2+63B-36 ,
+\]
+by subtracting immediate reversals, with four choices on
+the first reversal and three subsequently. Encode horizontal
+translations by $x,y$. Write $D_+=1+x+y$, $D_-=1+x^{-1}+y^{-1}$,
+$t=D_+D_-$. The diagonal of the layer matrix $B$ is $1+t$,
+and the off-diagonals on each step are $D_\pm$ in one direction
+and $D_\mp$ in the other. For absolute height difference $j$
+factor out the product of the $j$ mandatory steps. The remaining
+polynomials and the maxima of the resulting coefficients
+after restoring those steps are
+\[
+\begin{array}{c|cc|cc}
+ j&4&6&\max_4&\max_6\\\hline
+0&t^2-6t+3&t^3-7t^2+8t+12&2&12\\
+1&2t-8&3t^2-23t+34&4&12\\
+2&1&3t-13&3&11\\
+3&0&1&0&6
+\end{array}
+\]
+At $j=0$ omit the zero displacement. At $j=1$ the coefficient
+in the length-four column is two at each of the three
+displacements of the mandatory step. These small products
+also verify the claims for either sign of each step.
+
+At an exposed starting vertex there are at most three
+choices for each successive edge. A simple path ending with
+six steps starts those steps away from its endpoint. Hence
+$J=12h^6/(1-9h^2)$ bounds the tail for same-part endpoints.
+After deletion of a common neighbour the length-two path
+is lost and $C(2h^4+J)<L$. This verifies the remaining
+hypothesis. In particular the denominators are in
+$[d,1.005]$, using $1+3a(L+S^2)+bK$ for the upper bound.
+
+\paragraph{A fixed collar for repair.}
+Use a prism whose far mask and lateral wall are more than
+121 steps from the window. Pin the entrance bits. To flip
+a pin prepare its vertex at degree two for a current one
+and degree one for a current zero. When a change is needed
+call the root part adding or deleting according to that change.
+Follow vacant edges from the adding part and occupied edges
+from the deleting part, avoiding pins. Stop at a vertex able
+to absorb the arrival. Flipping a shortest such path works.
+To see that it exists distribute mass one uniformly among
+outgoing choices at every step. At a continuing vertex
+the incoming to outgoing ratio is at most $1/3$ on the adding
+part and $1$ on the deleting part, or $1/2$ and $2$ at a
+pinned vertex. These ratios bound the increase in the maximal
+mass per outgoing edge. Since all pins lie in one part, the
+product for two successive arrivals is at most $2/3$. If
+there were no success in 120 steps all mass would still
+be in one part, giving $1\le4\cdot241^3(2/3)^{60}<1$.
+Prepare and flip one pin at a time. This gives good walls
+for the free-box test.
+
+\paragraph{The smaller region.}
+At the opened cut of Section~\ref{sec:shell} delete just
+the three roots and their \emph{shared} $V$ neighbours.
+Normalize the numerator by $\alpha^3$ as before. Its exterior
+slots now have three types:
+\begin{itemize}
+\item $v$ at a private $V$ in the first layer,
+\item $x$ at a remaining $U$ there, from a shared $V$,
+\item $y$ above a shared $V$ in the next layer.
+\end{itemize}
+These are distinct nonadjacent sites. Put $H=.0228$,
+$Q=.0103$. For a same-part pair use $L$ except at distance
+two where we use $H>Ch^2+L$. In the positive case the six
+$v$ sites have three disjoint near pairs, one between each
+pair of roots. There is just one $y$. In the negative case
+there are three sites of each type and the near pairs are
+exactly the pairs among the $y$ sites. These incidences
+follow by subtracting $D$ from the three roots, as in
+Section~\ref{sec:shell}. For the $x,y$ bound observe that
+$x$ has no vertical edge and the downward edge at $y$ was
+deleted. A four-step path must rise on its second step.
+There are at most two choices for the first, then at most
+one two-step completion for each. Thus $L$ still applies.
+
+For an opposite-part pair use $Q$. A three-step path
+from $v$ to $x$ must stay in the honeycomb, where it is
+unique if it exists. Two such paths would require the
+opposite corners of an intact hexagon. For roots $-D$ the
+three private sites are $0,-2e_1,-2e_2$ and the three $x$
+sites are $e_1-e_2,e_2-e_1,-e_1-e_2$.
+For each opposite pair of corners one of the two arcs meets
+a deleted root. A three-step path from $v$ to $y$ must rise
+immediately and has at most one completion. Consequently
+$h(H+2C(4h^4+J))<Q$ bounds the covariance by the first
+step of \eqref{eq:pathcov}.
+
+\paragraph{A short moment calculation.}
+For $n$ slots with $r'$ near pairs and $z$ opposite pairs
+put $f=\binom n2-r'-z$. The centred bound is
+\[
+ B(n,r',z)=
+ \begin{cases}
+  1&n=0,\\
+  0&n=1,\\
+  2\sqrt{H^{r'} Q^z L^f}&n=3,\\
+  (2(r'H+zQ+fL)/n)^{n/2}&\text{otherwise}.
+ \end{cases}
+\]
+For any raw moment add $\sum_{j<n}\binom nj S^{n-j}B_j$,
+where $B_j$ is the largest centred bound at size $j$ for
+the corresponding sign. For $+$ maximize over $i$ private
+slots and $e=0,1$ vertical slots with $i+e=j$, taking
+$r'=\lfloor i/2\rfloor,z=ie$. For $-$ take counts $i,l,k$
+of $v,x,y$, each from zero to three, with sum $j$ and
+$r'=\binom k2,z=i(l+k)$. These bounds just expand the
+product about its means.
+
+For $+$ write $\ell_1,\ell_2,\ell_3$ for the numbers of
+marked private slots at each root. For $e=0,1$ the coefficient is
+\[
+ \sum_{b\in\{0,1\}^3} t_{e+|b|}
+            \frac{\prod_{j=1}^3 t_{1+\ell_j+b_j}}{\alpha^3},
+\]
+Use the ten sorted triples in $\{0,1,2\}^3$ with their
+permutation multiplicities and $\prod_j\binom2{\ell_j}$.
+In the centred bound for $i=\sum\ell_j=2,3$ average the
+cases $r'=0,1$ with weight $\sum_{p<q}\ell_p\ell_q/4$ on
+the latter. Indeed this is the probability of selecting a
+near pair under uniform choices, and at most one can occur.
+Otherwise the maximum for $r'$ suffices.
+
+For $-$ write $J_0,J_1$ for the matrices $H,G$ at the roots
+in \eqref{eq:starpoly} and $D_j=(t_{j+p+q})_{p,q=0,1}$.
+The coefficient for three successive choices of
+$(u,b,c)\in\{0,1\}^3$ on the hexagon is the trace of the
+product of $J_uD_{b+c}$, one private leg and the following
+shared site per choice. Upper bounds on sums of absolute
+coefficients in degrees one and two are
+\[
+ .876v+.398(x+y)+.667v^2+.384v(x+y)+.186xy+.082(x^2+y^2).
+\]
+For higher degrees use the positive polynomial
+\[
+         \tr\left(\sum_{u,b,c=0}^1
+           |J_uD_{b+c}|\,v^u x^b y^c\right)^3
+\]
+with entrywise absolute values. Here variables of each type
+are identified after taking the majorant.
+
+The constant coefficients are $>.08726$ and $<-.06375$.
+Multiplying by the raw moment bounds just given, the errors
+in successive degrees are at most
+\[
+\begin{array}{c|rrrrrrr}
+ &1&2&3&4&5&6&\ge7\\\hline
+ +&.01209&.02191&.02763&.01137&.00171&.00016&.00002\\
+ -&.01054&.01481&.02490&.00752&.00332&.00031&.000093
+\end{array}
+\]
+The totals are below $.075$ and $.062$. Division by the
+positive denominators leaves opposite signs. This proves
+Proposition~\ref{prop:stable} by free-box exchange.

@@ -1,0 +1,288 @@
+\section{Two even tensors and a four-site test}\label{sec:four}
+
+\begin{proposition}\label{prop:nae}
+For $\word{123}$ and $\word{0134}$ one has $p_\ta<p_{\alt}$.
+\end{proposition}
+
+Use $r=1$. Bit complementation makes all odd moments vanish.
+The tensor is $(1,0,\alpha,0,\gamma)$, and we again write
+$a=|\alpha|$, $c=|\gamma|$. This time take
+\begin{equation}\label{eq:nae}
+ T=\{-e_1,0,e_1,e_1-e_2\}.
+\end{equation}
+We will separate $m(T)/\alpha^4$ and $m(-T)/\alpha^4$ in
+the open window of Section~\ref{sec:shell}. As there, the
+two measurements may be made on the two faces of the same
+box with the second face inverted. The rest of the box need
+not be symmetric. We first extend the layer bound. The main
+simplification is that, in the absence of vertical transmission,
+every horizontal continuation from a single mark is a path.
+
+\subsection{Continuation by pairs of paths}
+
+Use the following constants for \eqref{eq:ordered}:
+\[
+\begin{array}{c|rr|rrr}
+ &\alpha&\gamma&d&R&\kappa\\\hline
+ \word{123}&-1/7&-1/7&.999&.23&.075\\
+ \word{0134}&1/5&-3/5&.997&.40&.070
+\end{array}
+\]
+In the next table all entries after $s$ are in thousandths.
+Use the horizontal inequalities of Section~\ref{sec:layerwise}
+for $f,q,l,H,I$. Use the refinement of
+Section~\ref{sec:private} with $U',V'$ on double receivers,
+$U,V$ on triple receivers. Write $T_*$ for the price called
+$T$ there. The same comparisons \eqref{eq:receiver} and
+the ten inequalities for $i+j+k=3$ hold with $b=0$.
+The column $x$ is for the exterior calculation below.
+\begin{center}
+\setlength{\tabcolsep}{3.25pt}\small
+\begin{tabular}{@{}cc|rr|rrr|rr|rr|rrr|r@{}}
+\toprule
+ &$s$&$U$&$V$&$f$&$q$&$l$&$H$&$I$&$U'$&$V'$&$T_*$&$\lambda$&$\mu$&$x$\\\midrule
+$\word{123}$&0&1160&240&107&71&155&31&0&1230&188&142&766&984&63\\
+ &$R$&1140&290&123&85&154&69&47&1230&210&154&771&979&65\\
+$\word{0134}$&0&1120&330&173&116&213&70&0&1200&282&252&766&985&110\\
+ &$R$&1170&521&272&169&279&208&152&1280&384&371&781&944&136\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If $m$ is odd in the initial layer, an even observation has
+at least one other mark. The term at $s=0$ vanishes and
+$T_*<R$ suffices. For $m\ge4$ even, use the bounds on
+$p_1,p_2$ from Section~\ref{sec:private}. For $m=4$ we have
+$p_1\ge4$ since $p_1+2p_2\le12$ and $2p_1+p_2\ge12$.
+Since $\lambda<\mu^4<1$, the product is at most
+\[
+ B_m=T_*^m\lambda^h\mu^{2(12-2h)},
+ \qquad h=4\ \text{if }m=4,\quad h=3\ \text{if }m\ge6 .
+\]
+The two checks $\mathcal L B_m<\kappa R^m$ for $m=4,6$
+suffice for all even $m\ge4$.
+
+\paragraph{Horizontal paths at zero transmission.}
+Put $p=a/d$, $b'=c/d$. For two horizontal marks at distinct
+vertices the expansion at $s=0$ follows a simple path, paying
+$p$ per vertex including the endpoints. A coincident pair
+costs $p$. More generally all nonzero continuations pair
+the slots along disjoint paths, since no vertex can take four
+horizontal indices. For upper bounds sum over pairings and
+drop disjointness. A path of length $j$ between fixed endpoints
+has at most $2^{j-1}$ choices: the first vertex already has a
+missing edge and the last step is prescribed. At lengths two,
+three and four the bounds are $1,2,2$. The first two follow
+from the girth and the displacements $d_1-d_2+d_3$ with
+$d_i\in D$ and no cancellation. In four steps the two
+successive triangular-lattice steps must have a common
+intermediate site and there are at most two. Thus at
+horizontal distance at least $2,3,4$ with the corresponding
+parity, use
+\[
+ K_2=p^3+K_4,\qquad
+ K_3=p^4\left(2+\frac{16p^2}{1-4p^2}\right),\qquad
+ K_4=p^5\left(2+\frac{32p^2}{1-4p^2}\right).
+\]
+The denominator check becomes
+\[
+ \max\{3a(K_4+\kappa H^2),\
+          a(K_4+\kappa(H^2+2RI))\}<1-d ,
+\]
+where $H,I$ here and below are taken at $s=R$.
+Indeed a pair of horizontal neighbours of the deleted
+vertex is at remaining horizontal distance at least four.
+
+\paragraph{Two vertical slots.}
+When their roots share a horizontal neighbour call them near.
+Each root sends either one or three marks. A path between
+slots from the same root costs at most $K_4$. For the nine
+possible cross pairs the costs sum to at most
+$p+K_2+7K_4$ for near roots, $2K_2+7K_4$ otherwise,
+by the same overlap count as in Section~\ref{sec:private}.
+To bound all pairings put
+\[
+        B=p^2+2pb'K_4+(b')^2(K_4^2+2K_2^2).
+\]
+The first three contributions with one cross pair have
+zero, one, or two same-root paths. With three cross pairs
+choose a distinguished pair, taking a coincident one if
+present. The other two pairs cost at most $K_2$ each and
+can be joined in two ways. This proves the $s=0$ estimate.
+
+At $s=R$ let $J,J'$ be the two bounds from the two-root
+calculation in Section~\ref{sec:private}, divided by $d^2$,
+in the order given there. The bounds on the full ratios are
+\[
+ P=(p+K_2+7K_4)B+\kappa J,\qquad
+ P'=(2K_2+7K_4)B+\kappa J' .
+\]
+Both are below $\kappa R^2$, completing the induction.
+For a near pair with both edges present the length-two
+term is $\alpha^3$ divided by three deletion ratios.
+The error after subtracting $\alpha^3$ is at most $P-a^3$.
+Indeed its positive majorant already contains $p^3$
+and the variation of the term is at most $p^3-a^3$.
+This last refinement uses the actual short path. The
+preceding upper bounds allow missing edges throughout.
+
+\subsection{One more ring for the four roots}
+
+Take the same open square as in Section~\ref{sec:shell}.
+In the positive layer put $\mathcal A=T$ or $-T$, and
+let $\mathcal V=\mathcal A-D$. Include in $\mathcal U$ the
+roots $\mathcal A$ and every site touched by two or more
+members of $\mathcal V$. The remaining horizontal exits
+lead to $X$ sites in the $U$ part and $L$ sites in the $V$
+part. There is one adjacency between these two sets. Include
+both endpoints inside the region:
+\[
+\begin{array}{c|cc|rr|rr}
+ &\text{added }V&\text{added }U&
+ |\mathcal V|&|\mathcal U|&\#X&\#L\\\hline
+ +&(0,-2)&(1,-2)&9&6&10&1\\
+ -&(0,1)&(1,1)&10&9&7&4
+\end{array}
+\]
+Recompute $X,L$ after this addition. Write $Y$ for the
+vertical exits at all $V$ in the region. Thus every exterior
+slot is at a distinct site, no two adjacent. Joining $X$
+sites if they have a common remaining neighbour gives paths
+on $3,3,4$ sites for $+$ and $2,2,3$ for $-$. These lists
+follow by adding $D$ at $V$ and subtracting $D$ at $U$.
+
+Delete $\mathcal U$ first, then $\mathcal V$.
+For each sign let $P_\pm$ be the contraction of this
+region, divided by $\alpha^4$, with the four marked entrance
+slots and a variable at each exterior exit. The rule is to
+multiply by that variable when the exit has index one.
+Thus
+\[
+        \frac{m(\pm T)}{\alpha^4}
+        =\frac{\mathcal E_\pm P_\pm}{N_\pm},
+ \qquad d^{n_\pm}\le N_\pm\le(2-d)^{n_\pm},
+ \qquad (n_+,n_-)=(15,19),
+\]
+where $\mathcal E_\pm$ replaces variables by the corresponding
+exterior moments and $N_\pm$ is the product of the deletion
+ratios. Write $\widehat P_\pm$ for the polynomial with
+$\alpha,\gamma$ replaced by $a,c$.
+
+\paragraph{All higher degrees.}
+At fixed $s$ the $Y$ variables cost $s$, and the $L$ variables
+cost $f$ from the row for $s$. The $X$ variables cost $x$.
+To verify this delete them first. They have only two remaining
+horizontal legs and a free vertical slot, so must use exactly
+one leg, with price $p$. Their occupied components along the
+listed paths are intervals. For
+\[
+ G=\begin{pmatrix}1&q\\q&l\end{pmatrix},\qquad v=\binom f1,
+ \qquad J_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+an isolated site costs $2pf\le x$, and $j=2,3,4$ consecutive
+sites cost
+$p^jv^{\mathsf T}(GJ_0)^{j-2}Gv\le x^j$.
+This is the same endpoint calculation as for $\word{023}$.
+A receiving site cannot be an old $L$ mark. Consequently
+all terms of degrees at least four cost at most
+$\mathcal L E_s$, where
+\[
+ W_s(z)=\widehat P_\pm(X=xz,L=fz,Y=sz),\qquad
+        E_s=W_s(1)-W_s(0)-[z^2]W_s(z).
+\]
+The notation means substitution for all variables of each type.
+Only even degrees occur.
+
+\paragraph{The quadratic term.}
+Call two exits close if their sites have a common remaining
+neighbour. The test for a pair of $Y$ sites is displacement
+in $(D-D)\setminus\{0\}$, independent of the next sign.
+Two exits of different types cannot be close. At each pair
+subtract $\alpha^3$ for a close pair and zero otherwise.
+Absolute errors for $XX,LL,YY,LX,XY,LY$, in this order,
+are bounded by
+\begin{align*}
+ &K_4+\kappa x^2+p^3-a^3,\qquad
+ K_4+\kappa f^2+p^3-a^3,\qquad
+ \max(P-a^3,P'),\\
+ &K_3+\kappa xf,\qquad 2p\kappa RI,\qquad \kappa RI ,
+\end{align*}
+using prices from the $R$ row.
+For $XX,LL$ the pure path bound after the short path starts
+at length four. For $LX$ it starts at three.
+For $XY,LY$ the zero-transmission term vanishes and the
+horizontal mark costs $I$. At $X$ we can first take one
+step for a further factor $2p$.
+The bounds in millionths, rounded up, are
+\[
+\begin{array}{c|rrrrrr}
+ &XX&LL&YY&LX&XY&LY\\\hline
+ \word{123}&488&1306&413&1585&232&811\\
+ \word{0134}&2516&6400&2949&7071&1708&4256
+\end{array}
+\]
+
+\paragraph{Small polynomial calculation.}
+We give details for reproducing the contraction without
+generating layer configurations. Choose any spanning tree of
+the displayed region and fix the other edges. There are
+three or five such edges, so eight or thirty-two summands.
+For a fixed assignment start at the leaves. At a vertex let
+$j$ count fixed ones and the possible root mark. With $m$
+incoming two-vectors $w_i$ send the vector with entries
+\[
+     \sum_{k=0}^m t_{j+k+b}[Z^k]
+                 \prod_{i=1}^m(w_i(0)+Zw_i(1)),\qquad b=0,1 .
+\]
+An exterior variable $z$ starts with $(1,z)$. Take only
+$b=0$ at the final vertex. Divide the sum by $\alpha^4$.
+For the majorant substitute $a,c$ throughout. For
+quadratic coefficients keep just degrees zero through two.
+If specifying the occupied exterior slots first, parity
+fixes every tree edge.
+
+Here are upper bounds for the sums of coefficients of the
+quadratic part of $\widehat P_\pm$, obtained by identifying
+variables of the same type.
+\[
+\begin{array}{cc|rrrrrr}
+ &&XX&LL&YY&LX&XY&LY\\\hline
+ \word{123}&+&.131&0&.111&.00483&.31678&.00406\\
+ &-&.03913&.00076&.15044&.01417&.18525&.02763\\
+ \word{0134}&+&.48666&0&.41805&.02653&1.41175&.02484\\
+ &-&.13190&.00544&.77924&.06965&.78029&.18512
+\end{array}
+\]
+Write $C=P_\pm(0)$ and let $B$ be the sum of the
+\emph{signed} quadratic coefficients of $P_\pm$ on close
+pairs. To compute $B$ in one product use a separate
+orthonormal basis vector for each possible common neighbour
+and at each exit insert the sum of the vectors at its
+remaining neighbours. Multiply two linear terms by taking
+the inner product, discarding higher degrees. The two regions
+have 23 and 24 close pairs.
+
+The table gives $C,B$ to within $10^{-6}$, one-sided
+bounds on $C+\alpha^3 B$ and upper bounds on the three
+errors. The last four columns are in millionths. The
+quadratic error column is the dot product of the two
+preceding tables, rounded up.
+\[
+\begin{array}{cc|rr|rrrr}
+ && C&B&C+\alpha^3 B&\text{quadratic}&E_0&\kappa E_R\\\hline
+\word{123}&+&.01833055&-.04827782&<18472&195&1&42\\
+ &-&.02163882&-.00975981&>21667&171&1&33\\
+\word{0134}&+&.01914880&.10312499&<19974&5162&59&4729\\
+ &-&.04411045&-.00337325&>44083&5278&21&4360
+\end{array}
+\]
+Add the three errors on the $+$ side and subtract them on
+the $-$ side, then use the bounds on $N_\pm$. This gives
+\[
+ \begin{array}{c|ccc}
+ &m(T)/\alpha^4&&m(-T)/\alpha^4\\\hline
+ \word{123}&<.0191&&>.0210\\
+ \word{0134}&<.03131&&>.03251
+ \end{array}
+\]
+which contradicts exchange and proves Proposition~\ref{prop:nae}.

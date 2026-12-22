@@ -1,0 +1,106 @@
+\begin{lemma}[Zero velocity]\label{lem:speed}
+On a connected periodic bipartite graph over $\Z^d$, $d\ge2$, with
+prescribed periodic degrees, let $P$ be the maximal entropy rate
+plus a fixed finite periodic linear field per period cell.
+Take a stationary pair of legal fillings of joint entropy
+plus the sum of the two field terms equal to $2P$. Suppose the
+empirical means of their sum lie strictly between zero and two
+on every edge type almost surely. Pair opposite differences
+uniformly and independently at each vertex. Almost surely each
+resulting infinite trail has zero asymptotic velocity.
+\end{lemma}
+
+\begin{proof}
+We first establish invariance of null sets under feasible
+finite changes after forgetting the colours.
+Write $f$ for the sum of the two fillings. It is a flow of
+capacity two on edges oriented from $V$ to $U$, with divergence
+twice the prescribed signed degree. Keep the pairings on the
+odd edges of $f$, forgetting their colours. For any stationary
+law $\eta$ of such data put
+\[
+ \Phi(\eta)=h(\eta)+\kappa(\eta)\log 2
+      -\E_\eta\sum_{v\ {\rm in\ a\ period\ cell}}\log(r_v!),
+\]
+where $2r_v$ is the odd degree and $\kappa$ is the intensity
+of finite circuits, counted once each. The entropy here is per
+period cell. Orient the trails and circuits independently and
+fairly. Traversals with and against the reference direction
+give a valid splitting into two fillings. This adds
+$\kappa\log 2$ to the rate, since pieces meeting the boundary
+of a box require only a boundary number of bits. Forgetting
+the pairings costs at most the displayed factorial term.
+Consequently $\Phi(\eta)+e(f)\le2P$, where $e(f)$ denotes the
+expected field term evaluated on the sum. Our projected law attains
+equality, since adding the random pairings gained exactly the
+factorial term and forgetting orientations lost at most
+$\kappa\log 2$.
+
+In this projected law almost sure properties persist under every
+feasible finite change. Indeed if a replacement $\alpha\to\beta$
+violates the assertion, some exterior event has positive mass
+with $\alpha$ and zero mass with $\beta$. Approximate it by an
+exterior cylinder $C$ including the legality test. We can arrange
+$u=\Pr(C,\alpha)>a>0$ and $\Pr(C,\beta)<\epsilon$ for arbitrarily
+small $\epsilon$. On disjoint widely spaced copies of this
+test replace each eligible pattern independently with probability
+$t$. Randomize the grid origin. Per grid point the entropy gain
+is at least
+\[
+ u H_{\rm bin}(t)-(ut+\epsilon)\log 2.
+\]
+Given the input one has the independent decisions, and given
+the output only occurrences of $(C,\beta)$ require a binary
+choice to recover the input. This argument on boxes loses only
+boundary terms. The other terms of $\Phi+e$ can decrease by at
+most $C_0ut$ per grid point, with $C_0$ depending on the changed
+pattern alone, by charging destroyed circuits to changed
+incidences. Small $t$ and then small $\epsilon$ contradict
+maximality. Countability gives the simultaneous assertion.
+
+\paragraph{Vertical speed.}
+For a stationary oriented pairing give unit mass to each step
+starting in the root period cell, and normalize in expectation
+if the intensity is positive. Following the successor and
+recentering preserves this law by translation and the unique
+predecessor. The ergodic theorem gives a vertical velocity in
+both time directions, with the same signed forward velocity
+on the past half. This holds at every step almost surely.
+In particular a ray of strictly positive upward speed must
+be continued at its other end by a ray going to minus infinity.
+This last property of unoriented data holds even after all
+feasible finite changes.
+
+Suppose upward rays of positive speed have positive intensity.
+In a plane of some fixed phase the expected number per unit
+base volume of crossings continuing upwards without returning to that
+plane is then $\theta>0$, counting just these rays. Indeed every
+positive-speed trail has last crossings, and there are only
+countably many edges. Take a box of base sides $AN$ and
+height $2N$ periods, placing its upper face at this phase.
+By the multiparameter ergodic theorem the empirical type fields
+satisfy the weak convergence in Lemma~\ref{lem:patch} almost
+surely (first test rational rectangles). Fix $A>4$ and erase
+the odd edges in the core inset by $N/2$ on all sides by that
+lemma. Pair the new odd incidences arbitrarily where necessary,
+keeping the exterior and the crossing edges fixed.
+
+Follow each counted upper crossing inwards. Its continuation
+must reach minus infinity. Before reaching the middle plane it
+can leave through a side, or make excursions above the upper
+face. Excursions returning to the face within the window can
+be followed further. An escape through the top with the next
+crossing outside the window has expected count $o((AN)^{d-1})$:
+a returning exterior excursion has finite horizontal displacement,
+so first truncate it at a fixed distance and then let the
+distance grow. An excursion never coming back to that plane
+cannot lead to minus infinity. Each remaining continuation
+uses a side crossing or a middle crossing in the unerased rim.
+There are $O(A^{d-2}N^{d-1})$ of these, with a constant independent of
+$A$. No two counted rays can use the same continuation, since
+two upper ends cannot be joined. The probability that replacement
+is unavailable tends to zero, with at most $O((AN)^{d-1})$ crossings
+at stake. Division by $(AN)^{d-1}$ gives $\theta\le C/A$ for every
+$A$, a contradiction. Apply the same argument to each coordinate and its negative.
+
+\end{proof}

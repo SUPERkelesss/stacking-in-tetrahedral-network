@@ -1,0 +1,367 @@
+\section{A trial honeycomb for rule 03}\label{sec:trial}
+
+Write $r\in(1,2)$ for the root of $r^3-3r+1=0$ and put
+$p_0=\log((1+4r^3)/(1+r^2)^2)$. We prove
+\begin{equation}\label{eq:trial03lower}
+               p_\alt>p_0+5.229\cdot10^{-6}.
+\end{equation}
+A three-direction estimate reduces the signed network
+to a scalar honeycomb. A new point is that an upper bound
+on the pressure of the scalar model controls the entire
+remainder after \emph{any} list of explicitly included
+graphs. Here the list consists of arrangements of up to four
+hexagons.
+
+\subsection{The trial tensors}
+
+Rotate all slots into the orthonormal basis
+$(1,r),(-r,1)$ divided by $\sqrt{1+r^2}$. After division
+by $e^{p_0}$ the tensor entries are $t_0=1,t_1=0$ and
+\[
+ -(t_2,t_3,t_4)=\frac{(r(2r^2-r-2),\,r^3+3r^2-1,\,r(4-r^3))}
+                         {1+4r^3}.
+\]
+A symmetric tensor of order three will be given by its four
+entries indexed by the number of ones. Write
+\[
+\begin{gathered}
+ A=(t_0,t_1,t_2,t_3),\quad B=(t_1,t_2,t_3,t_4),
+ \quad c=-.115,\quad E=(1,0,0,0),\\
+ V=(0,c,-.47,0),\qquad
+ W=(1,0,-.00158/c^2,.000785/c^3).
+\end{gathered}
+\]
+Use the positive-layer honeycomb. Define a vector on its
+$U$ sites by putting $E$ or $V$ there according as the
+mask bit in the rotated basis is zero or one, putting $W$
+at every opposite site and summing all internal bits.
+The other trial vector interchanges the two parts. On a
+torus the norms of the two vectors agree.
+
+Let $\otimes$ on trivalent tensors mean a tensor product
+bundling the corresponding legs, in lexicographic order.
+The trial matrix element with the normalization above,
+and the squared norm of either vector, are contractions
+of a pair $P,Q$ on the same honeycomb. The pairs are
+\begin{equation}\label{eq:honraw}
+ \begin{array}{c|cc}
+     &P&Q\\\hline
+ \mathrm{trial}&
+ W\otimes(A\otimes E+B\otimes V)&
+ (E\otimes A+V\otimes B)\otimes W\\
+ \mathrm{norm}& E\otimes E+V\otimes V&W\otimes W .
+ \end{array}
+\end{equation}
+The order of the three constituent binary indices in the trial row
+is the auxiliary network for the $V$ sites, the physical
+layer, and the auxiliary network for the $U$ sites.
+We bound the first contraction from below and the second
+from above. Their log difference divided by $2q$ is a
+lower bound on the normalized log operator norm minus
+$p_0$ in the limit.
+
+\subsection{Entrywise data and local inequalities}
+
+Use mutually consistent
+messages $F=(1,f)$ from $P$ and $G=(1,g)$ from $Q$.
+In this calculation they are constant on each part. Each
+is obtained by contracting the site against two copies
+of the other and dividing by the first entry. At $P,Q$ respectively apply
+\[
+ B_* = \begin{pmatrix}1&g^{\mathsf T}\\-f&I\end{pmatrix},
+ \qquad C_* = \begin{pmatrix}1&f^{\mathsf T}\\
+   -g&(1+f^{\mathsf T}g)I-g f^{\mathsf T}\end{pmatrix}
+\]
+to the three legs, and divide each tensor by its all-zero
+entry. Since $B_*^{\mathsf T}C_*=(F^{\mathsf T}G)I$, put
+\[
+    z=\frac{P(G,G,G)\,Q(F,F,F)}{(F^{\mathsf T}G)^3}.
+\]
+This is the factor removed per cell. The one-leg terms
+vanish. Hence every nonempty connected component of active
+edges has degrees two and three.
+
+For fixed active edges choose any one of the three
+directions as special. Orient its edges from $P$ to $Q$,
+the other two oppositely. With the zero direction special
+the heights of $P(x,y),Q(x,y)$ are $2(x+y),2(x+y)+1$,
+increasing by one on every step. The other two choices are
+conjugate by permuting directions. Thus in the plane the
+absolute contraction is bounded by the product of site
+norms from incoming to outgoing active legs. Indeed contract
+in height order, leaving all other live factors unchanged.
+Allow the
+gauge on the active subspace of an edge to depend on the
+active degrees at both its ends. Insert $L$ at $P$ and
+$L^{-\mathsf T}$ at $Q$. The matrices $L$ are given in
+\texttt{legs.txt} in millionths, rows in order. The first
+eight matrices have order seven. For the ordinary and
+then the special direction take the degree pairs in order
+$(2,2),(2,3),(3,2),(3,3)$, $P$ degree first. The final
+two matrices have order three, for the norm row in ordinary
+and special directions independently of degree.
+
+Take geometric means over directions. At degree two the
+first three bounds below are for zero, one and two
+neighbours of degree three along the two active edges.
+They use one Frobenius norm and two operator norms. At
+degree three use the operator norm from one to two legs
+or its transpose. All bounds are strict.
+\[
+\begin{array}{c|ccc|c|ccc}
+ &\multicolumn{3}{c|}{\text{degree two}}&
+ \text{degree three}&a&b&\lambda\\\hline
+ \mathrm{trial}&.1313&.1675&.2336&.6887&.234&.690&.425\\
+ \mathrm{norm}&.1377&.1377&.1377&.7247&.138&.726&1
+\end{array}
+\]
+In particular the price at a degree-two site with $j$
+degree-two neighbours is at most $.999a\lambda^{j/3}$,
+and at a degree-three site at most $.999b$.
+
+Here and below the checks are given in \texttt{honey.py}.
+Locate $r$ by bisection in units $10^{-30}$. To specify
+message boxes start with $F=(1,0,\ldots,0)$ and update
+$G,F$ in this order fifty times, keeping the midpoints
+in the same units after each update. Use radius $10^{-20}$
+for all coordinates except the first, which is exactly one.
+Direct interval substitution puts the new messages strictly
+inside these boxes, in the varying coordinates. All
+denominators are positive. Brouwer's theorem gives existence.
+For every degree pattern and each of the two parts form
+the matrix on the indicated active legs. For the operator
+norm, form a midpoint Gram matrix and add to its diagonal
+the row sums of the entrywise errors. This majorizes
+the true Gram matrix as a quadratic form. Check the upper
+bounds by positive leading minors against a scalar matrix.
+All these tests have order at most seven.
+
+\subsection{A scalar pressure bound for a signed remainder}\label{sec:hontail}
+
+Write $t_C$ for the signed contraction on a single nonempty
+connected active graph $C$ in the centred tensors, $n_j$ for
+its number of sites of degree $j$ and $n=n_2+n_3$. Of the
+three directions distinguish one as vertical, calling the
+remaining two horizontal. Let $e(C)$ count the edges with
+both ends of degree two and $e_i(C)$ those of direction $i$.
+Use positive activities
+\[
+          w_C^{(i)}=a^{n_2} b^{n_3}\lambda^{e(C)-e_i(C)}
+\]
+and write $w_C$ when $i$ is the vertical direction.
+
+The point of giving up the discount on vertical edges is
+that the transverse index of a row is then binary. Nothing
+is lost in the local comparison. An edge between degree-two
+sites earns two factors $\lambda^{1/3}$, so
+\begin{equation}\label{eq:anisoh}
+ |t_C|\le .9995^n\left(\prod_{i=1}^3 w_C^{(i)}\right)^{1/3}
+       \le \tfrac13 .9995^n \sum_{i=1}^3 w_C^{(i)}
+\end{equation}
+on a sufficiently large square torus. Indeed in the plane
+we have $.999$ instead. For a torus of side $L$ cut its two
+periods, choosing offsets to meet $O(n/L)$ active edges by
+averaging. For each direction of contraction an index fixed on
+a cut has unit vector norm and a trace costs at most the
+active dimension per cut. This accounts for the change to
+$.9995$. Permuting the three directions is an automorphism
+of the square quotient, by an integral change of lattice
+basis and a relative translation of the two parts.
+
+\paragraph{A local bound.}
+In both scalar models and for every choice of vertical direction
+we will use
+\begin{equation}\label{eq:ancho}
+            \max_x\sum_{C\ni x}w_C< m,\qquad m=.00009 .
+\end{equation}
+Apply the exposed-site argument of Section~\ref{sec:pair02}.
+A severed slot records $0$ if inactive and otherwise the
+degree, $2$ or $3$, at the deleted end. On vertical edges
+record $3$ for either active degree. Use a dash for a slot
+still joined. Put $G=1$ with no active slots. On a completed
+word with $k>0$ active slots and $j$ entries equal to $2$,
+use $0,a\lambda^j,b$ at $k=1,2,3$, respectively.
+For a partial word with a mark the trial prices in
+ten-thousandths are as follows, up to interchanging the first
+two slots. The third is vertical.
+\[
+\begin{array}{c|rrrrrrr}
+ w& {-}{-}3&2{-}{-}&3{-}{-}&0{-}3&2{-}0&2{-}3&20{-}\\\hline
+ 10^4 G&8215&7175&8357&2274&966&7117&1345\\[2pt]
+ w&22{-}&3{-}0&3{-}3&30{-}&32{-}&33{-}&\\\hline
+ 10^4 G&6921&2274&8125&3007&6995&8029&
+\end{array}
+\]
+For the norm use $.800$ on a single mark and $.225,.776$
+on two severed slots with one or two active, respectively.
+
+Delete a marked site with most severed slots. Take its
+partial word $w$ and on each joined leg take a neighbour
+word $u$ with that leg joined, either all dashes or marked
+with at most as many severed slots as $w$. At an unmarked
+neighbour we may replace previously severed zeros by dashes.
+Its old price is one and the table shows that its new price
+can only increase. Sum over bits on
+the joined legs. For each choice charge the completed cost
+at $w$, recording new active entries as $3$ there. This
+leaves the horizontal discount to the other end. Multiply
+by $G(u')/G(u)$ for each neighbour, where $u'$ records the
+new bit by the convention above. The sum is less than
+$.999 G(w)$ in all 166 cases per model. Thus the product
+of prices bounds the remaining sum when every component
+touches a mark.
+
+Take seven by seven cells, with the undiscounted direction
+between rows. At the central $P$ suppress the empty entry.
+All exterior neighbours have just one severed slot. Price
+these by $G$ since every exterior component of a connected
+graph through the centre meets the patch. Positivity allows
+any other components inside the patch. The resulting sums
+are below $.000088,.000034$, proving \eqref{eq:ancho}
+by symmetry of the two parts. Here are the small matrices
+used both for this check and for the strip below. On a
+horizontal half-edge use alphabet $0,2,3$ and contract across it with
+\[
+          J=\begin{pmatrix}1&0&0\\0&\lambda&1\\0&1&1\end{pmatrix}.
+\]
+A site $T_{ijk}$ has two horizontal labels $i,j$ and one
+vertical bit $k$. Count the nonzero labels, including $k$,
+to get $d$. Each nonzero horizontal label must equal $d$.
+Give legal entries the value $(1,0,a,b)_d$ and all others
+zero. Vertical bits contract by equality. For the patch read
+rows of seven pairs, with the incoming bit on $P$, outgoing
+on $Q$ and $J$ between successive sites. Use the single-slot
+prices at all four boundaries.
+
+\paragraph{Pressure comparison.}
+Set $\delta=10^{-4}$. Let $Z$ be the centred signed sum, so its terms are
+products of $t_C$ over vertex-disjoint families. Let
+$Z^+$ be the analogous sum with $w_C$. We compare
+extensive logarithms, always divided by the number $N=2q$
+of sites. In any induced subgraph, also when activities
+are multiplied by a common number in $[0,1]$,
+\[
+ 1-\delta\le Z/Z_{-x}\le1+\delta,\qquad
+ 1\le Z^+/Z^+_{-x}\le1+m .
+\]
+Indeed separating the component at $x$ gives the recursion
+$Z/Z_{-x}=1+\sum_{C\ni x} t_C Z_{-C}/Z_{-x}$.
+Use induction and delete the remaining $n-1$ sites.
+The bound $\sum_{C\ni x}|t_C|(1-\delta)^{-n}<\delta$
+follows from \eqref{eq:anisoh}, \eqref{eq:ancho} and
+$m<\delta$. The positive
+inequality follows directly by inclusion.
+
+Choose any direction-symmetric list $\mathcal D$ of components including their
+translates, and put
+\[
+ W_0=N^{-1}\sum_{C\in\mathcal D}w_C,\qquad
+ H_0=\max_x\sum_{\substack{C\in\mathcal D\\ C\ni x}}w_C .
+\]
+In our lists vertex symmetry makes the latter exactly
+$N^{-1}\sum_{C\in\mathcal D}n w_C$. Turning on these
+activities alone in $Z^+$ gives log sum per site at least
+$W_0-H_0^2/2$. Indeed at multiplier $s$ on the list,
+the derivative contribution of $C$ is $w_C Z^+_{-C}/Z^+$.
+The ratio is the probability of no intersecting component,
+at least $1-snH_0$ by a union bound. Integrate from zero
+to one. Now turn on all remaining components. Their
+contributions are at least $w_C(1+m)^{-n}$ by the
+positive deletion bound.
+
+In the signed gas turn on all components together.
+For each listed term the contribution is between the two
+numbers $t_C(1\pm\delta)^{-n}$. The sum of the remaining
+contributions in absolute value, divided by $N$, is at most
+\begin{equation}\label{eq:tail03}
+                 N^{-1}\log Z^+-W_0+H_0^2/2 .
+\end{equation}
+Indeed $.9995(1+m)<1-\delta$. Sum \eqref{eq:anisoh}
+times $(1-\delta)^{-n}$ over unlisted components. The
+three sums agree by symmetry, and each is bounded by
+the last positive increment.
+In particular the list requires no exhaustive enumeration.
+
+\subsection{Two narrow strips and a list of shapes}
+
+For clarity we detail an upper bound on the scalar pressure.
+Read the honeycomb in parallel zigzag rows of $2l$ vertices.
+A row has $l$ input and $l$ output legs in alternation.
+If the row transfer is $M_l$, its operator norm controls the
+pressure from above, and for any even $h$
+\[
+ \|M_l\|^h\le\tr (M_l M_l^{\mathsf T})^{h/2}.
+\]
+In this last contraction pair successive rows at the same
+positions, alternating between the two parities of column.
+This follows directly by reversing input and output of a
+row while keeping its positions fixed. Read instead along
+the $2l$ columns. Each column uses the gate
+\[
+     R_{ij,km}=\sum_{s=0}^1 H_{iks}H_{jms},\qquad
+                    H_{iks}=\sum_u J_{iu}T_{uks},
+\]
+on disjoint pairs of the $h$ horizontal labels. Thus the two successive
+columns act by $A=R^{\otimes h/2}$ and its conjugate by a
+cyclic shift $S$ through one position. A positive vector
+$u$ fixed by $S^2$ with $ASu\le\beta u$ implies that their
+product on $u$ is at most $\beta^2u$. Indeed on the
+$S^2$-invariant subspace this product is $(AS)^2$ with
+the appropriate starting column. The trace is at most
+$3^h\beta^{2l}$. Letting $l$ grow gives
+\[
+              \limsup N^{-1}\log Z^+\le h^{-1}\log\beta.
+\]
+Take $h=8$. Start with the constant vector $10^{30}$ and
+replace $u$ by $\mathbf1+\lfloor ASu\rfloor$ 32 times.
+The shift through two places is preserved. Since $10^6 H$
+is integral this uses only integer operations. Check the
+largest component ratio $\beta$ of $ASu$ to $u$. The bounds
+$10^6(\beta-1)/8$ are below $2.93813,3.57442$ respectively.
+
+Use the following list for both rows of \eqref{eq:honraw}.
+Include all translates and orientations, omitting duplicate
+edge sets.
+\begin{itemize}
+\item All unions of one to four faces connected by shared
+edges. With two or three faces also allow removal of
+any one shared edge.
+\item A path of one or two edges, with a hexagon attached
+at each end, using both other incident edges at that end.
+\end{itemize}
+There are 95 shapes up to translation.
+The table gives multiplicities per cell and bounds on the
+signed contribution per site, in millionths. The latter
+already include the factors $(1\pm\delta)^{-n}$.
+\[
+\begin{array}{rrr|rr}
+ n&n_3&\text{copies}&\text{trial, lower}&\text{norm, upper}\\\hline
+ 6&0&1&.950251&-.013345\\
+10&0&3&.000385&.000001\\
+10&2&3&.018007&.000064\\
+12&2&3&.000194&.000000\\
+13&2&12&-.000112&.000000\\
+13&4&2&-.000447&.000001\\
+14&2&18&.000014&.000000\\
+14&4&9&.000254&.000000\\
+16&6&3&.000034&.000001\\
+17&6&12&-.000015&.000000\\
+18&6&29&.000004&.000001\\
+\end{array}
+\]
+These contractions can be made by taking the centred
+site tensors restricted to the active legs and contracting
+two neighbours along all their common indices until a
+scalar remains. The gauges are needed only for the tail.
+The list is invariant under translations and interchange
+of the two parts followed by inversion.
+
+For the trial and norm rows respectively, $10^6W_0$ is
+greater than $2.93264,3.57355$ and $10^6 H_0$ is less
+than $18.77,21.97$. Hence \eqref{eq:tail03} costs
+at most $.00567,.00112$ in the same units.
+The two removed constants $10^6(\log z)/2$ are bounded
+below by $8.368060$ in the numerator and above by
+$4.113994$ in the denominator. These comparisons use
+$x-x^2/2\le\log(1+x)\le x$ for $x\ge0$.
+Combining the displayed bounds gives \eqref{eq:trial03lower}.

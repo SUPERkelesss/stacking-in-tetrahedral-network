@@ -1,0 +1,293 @@
+\subsection{Triangles with three prescribed corners}\label{sec:triangle}
+
+\begin{theorem}\label{thm:modmin}
+For supports $\word{014},\word{03}$ and their complements,
+$p_\alt>p_\cub$ implies \eqref{eq:minimum} whenever the cubic
+maximum in \eqref{eq:single} has a maximizer other than the
+constant full layer for $\word{014}$ or the empty layer for
+$\word{03}$, with the bits reversed for the complements.
+This hypothesis always holds at binary weights.
+\end{theorem}
+
+Take one of the two displayed supports. For $\word{014}$
+call any site of degree at most one an anchor. For $\word{03}$
+call a horizontal zero a hole. A site has zero, one or
+three holes. Its vertical bit equals the number of holes
+modulo three. An anchor here is a site with no holes.
+Both rules admit a local change on a triangle with just
+three anchors.
+
+Use triples of nonnegative integers, of sum $n$ at $V$ and
+$n+1$ at $U$. The neighbours of a $V$ are obtained by
+incrementing one coordinate. These are triangles in the
+original lattice, by keeping the first two coordinates as
+addresses. All lateral stubs are at $U$. The corners are the
+three $U$ sites with two zero coordinates. See
+Figure~\ref{fig:triangle}.
+\input{bandfig}
+
+For $\word{014}$ take anchors at the three corners.
+Clear every internal horizontal edge, keeping the $V$ pins
+and setting the $U$ pins to zero. This works because even
+a corner has at most one occupied exterior stub.
+All inner masks can now be assigned successively, and
+the insertion of Section~\ref{sec:minimum} applies. For
+$\word{03}$ we need a two-row boundary construction.
+
+\begin{lemma}[Clearing a triangle]\label{lem:triangle}
+If the corners are anchors and $n\ge8$, keeping \emph{every}
+$V$ pin fixed, one can make all holes in the interior a
+subset of the same-cell matching. More precisely on the
+paired cells $V(i,j,k),U(i,j,k+1)$ with $i,j,k\ge2$ the
+only possible incident holes are those joining the paired
+vertices.
+\end{lemma}
+
+\begin{proof}
+In the interior send a hole in the last coordinate precisely
+at a $V$ pin one. We must fill a band two sites wide around
+the boundary without sending holes into the interior.
+A pair of bits on the end of a band is read from outside to
+inside, as the binary number $2a+b$. Keep one of two sets of
+available pairs, $A=\{0\}$ and $B=\{1,2,3\}$. Availability
+means that every member can be realized.
+
+\paragraph{Along a side.}
+Use the side $i=0,1$ and run $j$ from 2 to $n-3$.
+A column has two $V$ sites with pins $p,q$. The incoming
+pair $(a,b)$ is from the preceding column. The outer $U$
+has exterior hole bit $c$. Denote the outgoing pair by
+$(a',b')$, the across-band bit by $v$ and the two
+same-column bits in the last coordinate by $l,h$.
+The tests are
+\[
+ a+c+l\ne2,\quad b+v+h\ne2,\qquad
+ l+v+a'\equiv p,\quad h+b'\equiv q\pmod3 .
+\]
+There is zero transmission from the inner row into the
+interior. Substitution gives the following sets of available
+outputs, with digits concatenated:
+\[
+\begin{array}{c|cccccccc}
+ cpq&000&001&010&011&100&101&110&111\\\hline
+ A&02&013&02&0123&0&01&02&123\\
+ B&0&012&02&0123&02&123&02&013
+\end{array}
+\]
+Each contains $A$ or $B$.
+
+\paragraph{Starting two sides.}
+At the corner $i=j=0$ take the four $V$ sites with $i,j\le1$,
+with pins $p,q,r,z$ at $00,10,01,11$. The two lateral
+bits at $U(0,0,n+1)$ are zero. Write $s,t$ for the lateral
+hole bits at $10,01$. To record the short check put
+\[
+ T_p(u,v)=\{(a,b)\in\{0,1\}^2:
+    a+b+l\equiv p\pmod3,\ u+v+l\ne2
+                       \text{ for some bit }l\}.
+\]
+The available pairs of outputs into the two sides are
+\[
+ (2d+i,2g+j),\qquad
+ (a,b)\in T_p(0,0),\quad(d,e)\in T_q(a,s),\quad
+ (f,g)\in T_r(b,t),\quad(i,j)\in T_z(e,f).
+\]
+They contain $A\times A$ except for $s=t=1$ and
+$pqrz=0011,0101$, where they contain respectively
+$A\times B,B\times A$. For instance, to check the zero
+pair first take $a=b=0,e=sq,f=tr$. This works unless
+$e+f+z=2$. If $e=f=1$, put $a=1,b=1-p$ and take
+$e=0,f=p$. If $e=z=1,f=0$, use $a=1,b=0$ when $p=1$.
+For $p=0$ use $a=b=1$ if $t=r=0$, or $a=b=0,e=f=1$
+if $r=1$. This leaves just the stated exception and
+its reflection, directly from $T$. Thus the two sides
+can be continued independently.
+
+\paragraph{Meeting the next corner.}
+One $V$ at $(0,n-2,2)$ remains on this side. The two pairs
+from opposite ends feed the outer two $U$ sites and their
+common inner neighbour. Each outer site also has a lateral
+bit. For a pin one at the last $V$, if both sets are $A$
+or both are $B$, use respectively $00$ on both or $01$ on
+both, and send the hole to the inner site. For $A,B$ use
+$01$ on the $B$ side and send the hole to an outer site
+with lateral zero. If neither has lateral zero, use $10$
+and send it to the outer $B$ site.
+For a pin zero, use no holes and choose $01$ on any single
+$B$ side. With two $B$ sides use $10$ where the lateral bit
+is zero and $01$ elsewhere. If both lateral bits are one,
+take $10$ on both sides and send all three holes instead.
+All received counts are legal. This closes the three sides.
+\end{proof}
+
+\paragraph{Filling the interior.}
+On the paired cells we can reach every filling having no
+outward hole and the required total number of horizontal
+holes modulo three. Indeed at fixed $V$ pins any such filling
+can be replaced by the subset of same-cell holes indicated
+by those pins. All matchings of the same size communicate by
+Lemma~\ref{lem:slice}, applied to holes as in the dimer case.
+For size at least three put three same-cell holes at the
+three $V$ neighbours of an interior $U$, with all other holes
+also on the same-cell matching. Move the three to this common
+$U$ keeping the $V$ pins fixed. Erase the star, which does not
+change the $U$ pins. These reversible moves prove the claim.
+
+In both cases, for a triangle with three anchored corners,
+\begin{equation}\label{eq:trianglelift}
+  \log Z_{\mathcal C}\ge (2p_\alt-o(1))q,\qquad
+                              q=\tbinom{n+2}{2}.
+\end{equation}
+Tile the interior up to $o(q)$ cells with squares of side
+$\lfloor\sqrt n\rfloor$ separated by four spare rows and
+columns. Use a tensor product of the leading singular vectors
+on these tori, extending as in \eqref{eq:lift}. For $\word{03}$
+continue each cut wrap bit to the adjacent strip. A buffer
+site receives at most one hole, giving a legal pin when all
+other horizontal edges there are occupied. Adjust the total
+residue by up to two spare disjoint holes. A single adjustment
+for the whole triangle suffices. For $\word{014}$ use the
+empty background as before. Inverting and interchanging the
+two classes gives triangles based at $V$ anchors as well.
+
+\paragraph{What is visible on either mask.}
+A mark is a zero bit for $\word{014}$ and a three by three
+square of one bits for $\word{03}$. On either face one can
+write such a mark in a sufficiently large anchored triangle.
+For $\word{03}$ use the corresponding same-cell holes and
+adjust the residue elsewhere.
+
+Conversely a mark gives an anchor within a bounded distance,
+possibly after a move in the component. Only $\word{03}$
+needs proof. Suppose the mark is on $V$. The central $V$
+sends two occupied edges to $U$ sites. Unless one is an
+anchor both have one hole. Move their holes onto these
+two edges, keeping every $U$ pin. The central $V$ now
+has three holes, and the two previous recipients are
+distinct by absence of four-cycles. Both are inside
+the square and become anchors. The other case is identical.
+
+\begin{lemma}[Packing triangles]\label{lem:pack}
+In the common square window of $q=n^2$ cells suppose
+all but a fraction $\delta$ of the translates of an $l$
+by $l$ square in one specified mask contain a mark.
+For fixed $l$ and $\delta>0$,
+\begin{equation}\label{eq:pack}
+       \log Z_{\mathcal C}\ge
+             (2p_\alt-C_w\delta-o_{l,\delta}(1))q ,
+\end{equation}
+where $C_w$ is independent of $l,\delta$.
+\end{lemma}
+
+\begin{proof}
+Call a square good if at least half the $l$-squares it
+contains have a mark. In any large good square of side $m$,
+at least $c_l m^2$ sites are potential anchors of one type
+$U$ or $V$, since a bounded number of marks can give the
+same site. Discard a fixed-width margin for the moves.
+By the corners theorem \cite[Section~4]{Corners}, three
+such sites form the required oriented triangle with leg at
+least $b_l m$. Indeed partition a slightly trimmed square
+into interlaced $N$ by $N$ grids of step
+$\lfloor(m-O(1))/N\rfloor$, by taking residue classes.
+Choose $N$ for density $c_l/2$ and apply the theorem to
+a grid of at least that density, reversing both axes for
+the other type. The three local moves are disjoint.
+
+In a good square reserve this triangle, of area at least
+$\gamma_l m^2$, and subdivide into $M$ by $M$ subsquares.
+Keep for the next round those missing the triangle and
+its fixed-width margin. The loss outside the triangle is
+$O(m^2/M)+O_M(m)$ by its three straight sides. Set aside
+bad squares permanently. These are disjoint and their
+combined area is at most $(2\delta+o(1))q$, by counting
+unmarked $l$-squares. Take first a fixed number $j$ of
+rounds with $(1-\gamma_l)^j<\delta$, then $M$ sufficiently
+large, then $n\to\infty$. Thus all but at most
+$(4\delta+o(1))q$ cells are covered. Rounding subdivisions
+loses $o(q)$ cells. All selected sides tend to infinity.
+
+The moves and fillings in the separate triangles can be
+made independently, holding their stubs fixed. Keep the
+remaining sites fixed after the moves. Product tests in
+\eqref{eq:trianglelift} and unit coordinate vectors on the
+remaining mask bits give \eqref{eq:pack}, since the latter
+sites cost only a bounded amount each.
+\end{proof}
+
+Call a sampled layer active if it has an anchor.
+Under the assumptions of Lemma~\ref{lem:component}, almost
+surely this is equivalent to occurrence of a mark on the
+first mask, and also to occurrence on the second. Indeed
+every prescribed finite change within a component preserves
+null sets by \eqref{eq:comp}. The presence of a local pattern
+agrees almost surely with its positive planar frequency,
+by stationarity and the ergodic theorem. Frequencies are
+unchanged under finite moves. Thus a mark implies activity.
+On an active layer positive density gives arbitrarily large
+anchored triangles by the same corners argument. Writing a
+mark on either face proves the reverse implication.
+
+\begin{lemma}[Layers without anchors]\label{lem:inactive}
+For $\word{03}$ a stationary layer with no anchors has
+$B\le 2p_\cub$, strictly unless it is empty.
+\end{lemma}
+\begin{proof}
+The occupied horizontal edges have degree zero or two,
+and the pins record degree two. The two masks have the
+same density $r$ by counting edges. Colour the hexagonal
+faces with colours zero and one, changing colour across an
+occupied edge. This is consistent since every vertex has
+even horizontal degree and the plane is simply connected.
+At a vertex the three colours are not all equal precisely
+at a pin one.
+
+Fix the $V$ pins. The corresponding face triples are all
+unit triangles of the same orientation. Sweep the triangular
+lattice by rows so each triangle uses one old colour and
+two consecutive new ones. For a one pin and old colour zero
+the matrix of allowed new pairs is
+$\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$,
+of norm $\varphi=(1+\sqrt5)/2$. For a zero pin only $00$
+is possible, giving norm one. Old colour one exchanges
+the labels. Thus a row with $a$ one pins has at most
+$2\varphi^a$ completions by the matrix product bound.
+The initial row and uncovered ends cost boundary order.
+This bounds $h_2(L)-h_2(Y)$ by $r\log\varphi$ and the
+reverse sweep gives the same bound given $X$. Hence
+\[
+ B(L)\le 2(1-r)\log w_0+r(2\log w_3+\log\varphi).
+\]
+The empty configuration and the complements of perfect
+matchings on cubic tori give
+$2p_\cub\ge\max(2\log w_0,2\log w_3+\log(27/16))$
+by Schrijver's bound \cite{Schrijver}. Since $27/16>\varphi$,
+this proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:modmin}]
+Use the stated cubic maximizer $L$. At binary weights
+there is positive entropy by using subsets of one matching
+for $\word{014}$ or complements of perfect matchings for
+$\word{03}$. Suppose neither turn can be improved.
+Activity has positive probability by Lemma~\ref{lem:inactive}
+or, for $\word{014}$, because its absence means every site
+is full. Condition on activity. This has bounded relative
+entropy cost, and the new stationary law $Q$ still has equal
+mask marginals, since activity can be read from either one.
+
+Now $Q$-almost surely marks occur with positive frequency.
+For each $\delta>0$ the probability of meeting the hypothesis
+of Lemma~\ref{lem:pack} tends to one in the successive limits
+$n\to\infty$, $l\to\infty$. Indeed the expected fraction
+without a mark is just the probability of no mark in a
+single $l$-square, tending to zero. Use \eqref{eq:pack}
+and the uniform $-O(q)$ bound on all log norms, then send
+$\delta$ to zero. By \eqref{eq:robust} and \eqref{eq:single},
+$2p_\alt\le B(Q)\le2p_\cub$, a contradiction.
+\end{proof}
+
+Theorems~\ref{thm:minimality}, \ref{thm:fixedmin} and
+\ref{thm:modmin} exhaust the strict rules. Together with
+the preceding upper comparison and the seam estimates they
+complete Theorem~\ref{thm:binary}.

@@ -1,0 +1,92 @@
+\subsection{Both faces of a layer}\label{sec:components}
+
+For a stationary layer $P$, take two copies conditionally
+independent given one of its masks. Suppose for \emph{each}
+choice of mask this double slab maximizes $B$ with the far
+marginals fixed. This holds in particular when $B(P)=s$.
+We will also use it at the opposite extremum.
+
+In a finite window let $\ell$ record both masks $x,y$, the
+internal edges and the lateral stubs. Write $w(\ell)$ for
+the product of weights over the window vertices.
+For fixed stubs form a bipartite graph with masks as vertices
+and an edge per legal filling, of weight $w(\ell)$. Let
+$K_{\mathcal C}$ be the transfer restricted to the connected
+component of the edge $\ell$, summing parallel weights. Put
+$Z_{\mathcal C}=\norm{K_{\mathcal C}}_2$. The component
+includes the specification of the stubs.
+
+\begin{lemma}[Probability of a filling]\label{lem:component}
+Under the two optimality assumptions, every legal filling satisfies
+\begin{equation}\label{eq:pointwise}
+ P(\ell)\,Z_{\mathcal C}\ \le\
+                 w(\ell)\sqrt{P_X(x)P_Y(y)} .
+\end{equation}
+Here the probabilities are ordinary window marginals.
+For any law $Q\ll P$ write $D_\ell,D_x,D_y$ for the relative
+entropies of its indicated marginals with respect to those of $P$.
+Then
+\begin{equation}\label{eq:robust-finite}
+ \E_Q\log Z_{\mathcal C}
+ \le \tfrac12 H_Q(\ell\mid x)+\tfrac12 H_Q(\ell\mid y)
+          +\E_Q\log w(\ell)+D_\ell-\tfrac12(D_x+D_y).
+\end{equation}
+In particular let $Q_n$ have relative entropy $o(q)$ on
+windows of $q$ cells with negligible boundary. If their
+uniformly rooted averages converge locally to $Q$, then
+\begin{equation}\label{eq:robust}
+       \limsup_n q^{-1}\E_{Q_n}\log Z_{\mathcal C}\le B(Q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $E$ include the entire exterior and the stubs. Write
+$p(x)$ and $p'(y)$ for conditional probabilities given just
+the exterior of the respective plane. Almost surely,
+\begin{equation}\label{eq:comp}
+     P(\ell\mid E)=b_{E,\mathcal C}\sqrt{p(x)p'(y)}\,w(\ell).
+\end{equation}
+Indeed, at fixed $y$, the diagonal argument of
+Theorem~\ref{thm:root} gives proportionality to
+$\sqrt{p(x)}w(\ell)$ for all fillings at that $y$. One may
+retain any finite exterior data as wall information there
+and take conditional limits. Fix $x$ in the opposite reading.
+Positivity propagates along both adjacencies by the zero
+convention in \eqref{eq:root}. Thus division gives one
+constant per component, zero on unused components.
+
+Fix one filling $\ell_0$ with masks $x_0,y_0$ in component
+$\mathcal C_0$. Take its component's nonnegative leading unit
+singular vectors $f,g$, extended by zero. On the random filling
+put
+\[
+       F=f(x)\sqrt{p(x_0)/p(x)},\qquad
+       G=g(y)\sqrt{p'(y_0)/p'(y)} .
+\]
+Conditioning separately on the two plane exteriors gives
+$\E_P F^2\le P_X(x_0)$ and $\E_P G^2\le P_Y(y_0)$.
+On the other hand, by \eqref{eq:comp},
+\[
+ \E_P[FG\,\ind_{\{\mathcal C=\mathcal C_0\}}\mid E]
+       = \frac{P(\ell_0\mid E)}{w(\ell_0)} Z_{\mathcal C_0}.
+\]
+Indeed on a used component both denominators are positive
+at every edge. Cauchy--Schwarz proves \eqref{eq:pointwise}.
+
+Take logarithms and average under $Q$ to obtain
+\eqref{eq:robust-finite}. For \eqref{eq:robust} tile by
+fixed rectangles and average over offsets. Conditional
+subadditivity and concavity bound each upper limiting
+conditional entropy per cell by its rectangular counterpart
+under $Q$. Boundary costs are $o(q)$, including the stubs.
+Increase the rectangles to finish.
+\end{proof}
+
+\paragraph{A common window.}
+For a positive layer take coordinates $0,\ldots,n-1$ and
+omit $U(0,0)$ and $V(n-1,n-1)$. Each remaining vertex has
+at most one exterior horizontal edge. There is an internal
+perfect matching using the same-cell edge away from the
+boundary. Reroute along the bottom row and the right column
+from $V(0,0)$ to $U(n-1,n-1)$. Inverting the square gives
+the corresponding window for a negative layer.

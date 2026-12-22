@@ -1,0 +1,193 @@
+\section{What equality forces at a cut}\label{sec:root}
+
+The following observation applies even if a boundary condition
+determines every edge of the slab. Entropies in this section are in
+nats. Write $s=2p_{\alt}$ and use $h_2$ for entropy per horizontal
+cell. A layer $L$ includes its two vertical masks $X,Y$.
+The energy term $e(L)$ is the expected sum of the two log vertex
+weights in one cell. We always restrict to legal (positive weight)
+fillings.
+
+\begin{lemma}[Saturation]\label{lemma:saturation}
+For every horizontally stationary layer law,
+\[
+ B(L):=h_2(L)+e(L)-\tfrac12 h_2(X)-\tfrac12 h_2(Y)\le s.
+\]
+In a maximizing stationary law on a periodic word of pressure
+$p_{\alt}$, every finite consecutive slab $S$ of $m$ layers,
+read in either direction, satisfies
+\begin{equation}\label{eq:saturation}
+ h_2(S)+e(S)=ms+\tfrac12 h_2(X)+\tfrac12 h_2(Y)
+\end{equation}
+with its two outer masks.
+\end{lemma}
+
+\begin{proof}
+The first claim is \eqref{eq:two} for one layer. For a
+slab of length $m$ subadditivity gives $B(S)\le ms$. A strict
+deficit on any slab could be repeated on disjoint translates
+by whole periods. This would lower the three-dimensional
+variational value below $s$.
+\end{proof}
+
+Fix a cut of such a maximizing law $\mu$. Denote its plane by $X$,
+a finite window by $W$, the mask in it by $x$, and the rest of the
+plane by $z$. Put $p_z(x)=\mu(X_W=x\mid X_{W^c}=z)$. Take a finite
+prism in either direction whose base contains $W$. Its wall $e$
+comprises the lateral stubs and its far mask. Entrance bits in
+the base outside $W$ stay fixed at their values in $z$. A filling $\ell$ includes all
+remaining bits except the entrance. Suppressing $z$, write $w(x,\ell,e)$ for the
+product of the vertex weights inside the prism, set to zero if
+the data are illegal.
+
+\begin{theorem}[A common surface law]\label{thm:root}
+For almost all $z$, in either direction,
+\begin{equation}\label{eq:root}
+ \sqrt{p_z(x)}\,\mu(\ell,e\mid x,z)=a_z(e)\,w(x,\ell,e)
+\end{equation}
+for nonnegative coefficients depending on the direction and prism.
+At $p_z(x)=0$ the left side means zero. In particular for any
+nonnegative function $D$ with positive normalizer the \emph{same}
+entrance law
+\begin{equation}\label{eq:tilt}
+ \nu_{z,D}(x)=\frac{D(x)\sqrt{p_z(x)}}{\sum_y D(y)\sqrt{p_z(y)}}
+\end{equation}
+is obtainable on both sides by mixing wall conditions, with
+interior weights $D(x)w(x,\ell,e)$. The wall mixtures may differ.
+\end{theorem}
+
+\begin{proof}
+Condition on the entire entrance plane and take two independent
+copies of the same outward slab. Their joint law, including the
+entrance, has entropy plus energy per cell
+\[
+ 2(h_2(S)+e(S))-h_2(X)=2ms+h_2(Y).
+\]
+This is conditional additivity as in Theorem~\ref{thm:slab}.
+Now the two copies, joined along $X$, constitute an ordinary
+$2m$-slab with both outer marginals equal to the law of $Y$.
+The displayed value attains the upper bound from the lemma.
+
+Consequently every finite internal block, including a window in
+the joined plane, has the Gibbs conditional law given its exterior
+when the two far masks are retained. For completeness, any strict
+conditional relative entropy deficit persists when conditioning
+on a sufficiently large finite collar by conditional probability
+convergence. Space translated copies of the block on a grid with
+disjoint collars and resample each according to its local Gibbs
+law. Conditional subadditivity for the old blocks and independence
+for the new ones give a gain at least the deficit per grid point.
+Boundary errors vanish in the rate. Averaging the grid offset
+preserves the gain and both far marginals, a contradiction.
+
+Given $z$, consider the event that the two walls both equal $e$.
+The probability of $(x,\ell,\ell)$ with these walls equals
+$p_z(x)\mu(\ell,e\mid x,z)^2$ by conditional independence.
+The conditional resampling just proved makes it proportional to
+$w(x,\ell,e)^2$ with a single factor for all $x,\ell$.
+If the wall event has zero mass take the factor zero. Taking
+square roots proves \eqref{eq:root}. Multiplication by $D$ and
+normalization prove \eqref{eq:tilt}.
+\end{proof}
+
+\input{components}
+
+\subsection{Opening a window on a torus}\label{sec:open}
+
+Some estimates require free slots at \emph{every} missing edge
+of the graph. In this situation a wall from
+Theorem~\ref{thm:root} need not be suitable. The following
+consequence allows us to work on an actual torus with a cut.
+
+Take a fixed window $W$ at a fixed phase of a maximizing word.
+Cut its vertical edges and price the two face strings by the
+same positive function $\omega$. Let $\Pr_o,Z_o$ refer to this
+opened ensemble, and $\Pr_t,Z_t$ to the original one. In an
+outward block as in Theorem~\ref{thm:root}, write
+$L_e(x)=\sum_\ell w(x,\ell,e)$. The wall data include the
+entrance bits of the base outside $W$. Call a wall good if
+$L_e(x)>0$ for every $x$.
+
+\begin{corollary}[Exchange of the open faces]\label{cor:open}
+Suppose there are blocks on one side for which the limiting
+upper probability of a bad wall under $\Pr_o$ tends to zero.
+Then the two face strings in the opened ensemble become
+exchangeable as the torus grows.
+\end{corollary}
+\begin{proof}
+Let $R=Z_o/Z_t$, $m=\min\omega^2$. The diagonal terms give
+$R\ge m$ and $\Pr_t(\mathrm{bad})\le R\Pr_o(\mathrm{bad})/m$.
+Take any subsequence with a local limit $\mu$ of the original
+laws. It maximizes by the entropy bound in
+Appendix~\ref{sec:close}. For fixed strings $x,y$ the opened
+probability of $x$ on the other face, $y$ on this face, and a
+good wall is exactly
+\[
+ \frac{\omega(x)\omega(y)}R
+ \E_t\left[\ind_{\{X_W=x,\ \mathrm{good}\}}\,
+               \frac{L_e(y)}{L_e(x)}\right].
+\]
+Use zero on bad walls. For a fixed block the expectation
+converges. By \eqref{eq:root} its limit is
+\[
+ \E_z\sum_{e\ \mathrm{good}}\sqrt{p_z(x)}\,a_z(e)L_e(y).
+\]
+Here $p_z(x)>0$ whenever a good wall has positive coefficient.
+Including all walls gives the symmetric expression
+$\E_z\sqrt{p_z(x)p_z(y)}$. The omitted term is at most
+$\sqrt{\mu(\mathrm{bad})}$ by Cauchy--Schwarz, since it equals
+$\E_z\sqrt{p_z(x)p_z(y)}\,\mu(\mathrm{bad}\mid y,z)$, with
+zero contribution at $p_z(y)=0$. The prefactor is bounded
+and the diagonal comparison bounds the resulting exchange
+error by $O_\omega(\sqrt{\limsup\Pr_o(\mathrm{bad})}
++\limsup\Pr_o(\mathrm{bad}))$. Increase the block to finish.
+\end{proof}
+
+\paragraph{Free boxes.}
+For a test uniform over all sufficiently interior origins,
+the same conclusion applies to
+an average of opened free boxes. Prescribe a fixed positive
+product price at the outer boundary. Average over translations
+of the test position, keeping the phase and staying an
+increasing distance from the boundary, with an omitted
+fraction tending to zero. Weight each opened law in this
+average by its own ratio $R$ and renormalize. In the proof
+above the factor $1/R$ then cancels at each origin. The
+unopened spatial average has maximizing limit points by
+the free-box argument of Appendix~\ref{sec:close}, since
+outer prices cost only surface order. The average of the
+ratios is at least $m$. For exceptional walls the same
+diagonal comparison bounds the unopened bad probability by
+the average ratio times the bad probability in the reweighted
+opened law, divided by $m$. The square-root estimate above
+therefore still tends to zero if these latter probabilities
+vanish as the block grows, uniformly over interior positions.
+Thus the averaged law is asymptotically exchangeable. In particular uniform strict separation on the
+individual boxes is impossible.
+
+\paragraph{Examples of good walls.}
+For $\word{012}$ any window can be rewritten by clearing the
+horizontal edges at the roots. For $\word{0124}$ the only
+forbidden degree is three. After a flip producing degree three,
+delete an occupied horizontal edge and continue around a
+horizontal hexagon containing it while the next vertex had
+degree four. Each such vertex loses two edges. A vertex of
+degree one or two can stop the deletion. On returning to the
+root its degree becomes one. These operations fit inside a
+fixed collar and can be repeated one root at a time. Thus
+both rules meet the hypothesis with no exceptional walls.
+
+For \(\word{013}\) the three matrices on a cycle, with zero, one or two occupied noncycle slots at the vertex, are \((P_0,I,J)\), where $I$ is the identity, $J$ the swap and $P_0=J+E_{00}$. A cyclic word containing $P_0$ has product with at least three positive entries and hence positive trace. Take the first layer positive by inversion, write \(a=e_1,b=e_2\), and take a horizontal hexagon \(C\) through \(U(0),q=V(0),U(a)\) consecutively. Two more hexagons avoid the root and share \(qU(a)\). With \(c\) denoting an upward edge and signs indicating forward \(V\)-to-\(U\) traversal or its reverse, their steps starting at \(q\) are
+\[
+ (a,-0,b,-a,0,-b),\qquad (a,-b,c,-d_1,d_2,-c),
+\]
+where the actual horizontal displacement labels \((d_1,d_2)\) in the next layer are \((a,b)\) for a positive layer and \((-b,-a)\) for a negative one. Each cycle remains connected after removing any vertex and the common edge ensures the union does too. Thus the root and any other vertex in the union lie on a common simple cycle. If a nonroot vertex has degree zero, use such a cycle through it after changing the root bit. Its factor \(P_0\) ensures positive trace. Otherwise all nonroot degrees in the union are odd. Complementing either auxiliary cycle preserves odd degrees and avoids the root. Use the two cycles to clear both edges at \(q\) exterior to \(C\). Its factor is now \(P_0\), so refill \(C\).
+
+For $\word{023}$ and $\word{0134}$ the three cycle matrices
+are $(I,P_1,P_0)$ and $(P_0,I,P_1)$ respectively,
+where $P_1=J+E_{11}$. A horizontal hexagon can always be
+refilled after changing the entrance bit. A product using
+only $I$ has trace two, and any product with one of the
+$P_i$ has positive trace.
+For $\word{123}$ fill the edges of a horizontal hexagon
+alternately. These repairs give good walls in a fixed collar.

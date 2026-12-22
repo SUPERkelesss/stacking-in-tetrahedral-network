@@ -1,0 +1,17 @@
+Here the variable is a set of occupied edges. At a vertex of degree four the weight of \emph{each} pattern with \(i\) occupied edges is \(w_i\ge0\). Thus \(w_i\) does not include the multiplicity \(\binom4i\). A binary rule is written as a string of its allowed degrees, for example \(\word{013}\).
+
+Write \(D=\{0,e_1,e_2\}\subset\Z^2\). Each cell \((z,j)\) has vertices \(U(z,j)\) and \(V(z,j)\). Given a sequence of layer signs \(\sigma_j\in\{+1,-1\}\), join \(V(z,j)\) to
+\[
+ U(z+\sigma_j a,j)\quad (a\in D),\qquad U(z,j+1).
+\]
+On the torus of periods \(L_1,L_2,H\), put \(q=L_1L_2\) and
+\[
+ Z_\sigma=\sum_{F\subseteq E}\prod_x w_{\deg_F(x)},\qquad
+ P_\sigma=\frac{\log Z_\sigma}{2qH},\qquad
+ d_\sigma=\frac1H\sum_{j\bmod H}\ind_{\{\sigma_j=\sigma_{j+1}\}} .
+\]
+Addresses match across every vertical junction. Parallel edges, if any, keep their labels. For a fixed word we repeat it to height \(H\) and take all three dimensions independently to infinity. The limiting pressure is \(p_\sigma\). Use
+\[
+ \alt=+-,\qquad \cub=+,\qquad \ta=++--,\qquad
+ g=p_\alt-p_\ta,\qquad \Delta=p_\alt-p_\cub .
+\]

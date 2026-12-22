@@ -1,0 +1,486 @@
+\section{A common three-point calculation for four degree sets}\label{sec:shell}
+
+\begin{proposition}\label{prop:shell}
+For $\word{012},\word{0124},\word{013},\word{023}$ and their complements,
+$p_\tau<p_{\alt}$.
+\end{proposition}
+
+The test will again be the triangle $D$. A useful choice is to
+open the vertical slots in a fixed neighbourhood of that triangle. In
+particular the first layer has only three available edges at
+each entrance vertex. Removing a further ring of neighbours
+then leaves distinct, mutually nonadjacent marks in both
+geometries. We give the numerical details as elementary
+inequalities. All terminating decimals in this section are
+rational numbers.
+
+\subsection{Marks and deletion}
+Take $u=(1,r)/\sqrt{1+r^2}$, $v=(-r,1)/\sqrt{1+r^2}$.
+Use the price $u$ on all cut slots. Replacing $u$ by $v$
+in a slot is called marking it. The ratio of the new sum to
+the original one is the expectation of the product of $v_i/u_i$
+on the marked bits. The tensor in this basis, divided by its
+all-$u$ entry, is denoted $(1,0,\alpha,\beta,\gamma)$.
+Indeed the entry at $k$ before normalization is proportional
+to the sum over the allowed powers of $X$ of the coefficients of
+$(1+rX)^{4-k}(X-r)^k$. Choose $r$ by making the $k=1$ entry zero.
+The following intervals follow by substitution. Write
+$a_0<|\alpha|<a$, $b_0<|\beta|<b$, $|\gamma|<c$.
+\[
+\begin{array}{c|c|c|ccccc}
+ &r&\operatorname{sgn}(\alpha,\beta,\gamma)&a_0&a&b_0&b&c\\\hline
+\word{012}&(.68469473,.68469474)&--+&.1395&.1396&.0344&.0345&.267\\
+\word{0124}&(.744644285,.744644286)&-++&.0610&.0611&.0909&.091&.392\\
+\word{013}&(.7244919590,.7244919591)&++-&.09685&.09686&.06351&.06352&.76463
+\end{array}
+\]
+Write $t_i$ for the five entries.
+If $p$ has $k$ marks, let $A'$ contain the other marks and
+$N$ be its remaining neighbours. Use primes for the graph
+with $p$ removed, pricing new slots by $u$. Expanding
+$I=uu^{\mathsf T}+vv^{\mathsf T}$ gives the exact identities
+\begin{equation}\label{eq:delete}
+ D_p=\sum_{J\subset N}t_{|J|}M'(J),\qquad
+ M(A)=D_p^{-1}\sum_{J\subset N}t_{k+|J|}M'(A'+J).
+\end{equation}
+Here $J$ marks the newly exposed slots at its members and
+$M(\varnothing)=1$. All unmarked sums are positive, by
+restriction of a legal full configuration. Use $D_p$ only
+when $p$ has at least one free slot, marked or otherwise.
+
+\subsection{Eliminating one layer at a time}\label{sec:layerwise}
+
+We use finite boxes with free slots, including pieces left by
+arbitrary cuts and deletions. Call vertical marks ordered if
+those at $V$ lie strictly below those at $U$. In particular
+they may all be on one side. The key estimate is
+\begin{equation}\label{eq:ordered}
+ |M(A)|\le \kappa R^n\quad(n=|A|\ge1),\qquad
+ d\le D_p\le 2-d,
+\end{equation}
+for ordered vertical marks, and for every exposed $p$ in the
+second assertion. Use
+\[
+ d=.996,\qquad R=.45,\qquad
+ (\kappa_{\word{012}},\kappa_{\word{0124}},\kappa_{\word{013}})
+       =(.048,.010,.022).
+\]
+The argument uses only the honeycomb within each layer and
+the vertical matching. We give the general estimate as the
+small prefactor in \eqref{eq:ordered} is useful even when the
+rotated fourth entry is large.
+
+\paragraph{Order of elimination.}
+Use induction on the number of vertices. Prove the denominator
+bound first from smaller graphs. For the moment bound choose
+the lowest layer with a $U$ mark, or the highest with a $V$
+mark if there is no $U$ mark. All its marks are in one part.
+Delete them by \eqref{eq:delete}, then delete vertices with
+new horizontal marks within the same layer until none remain.
+At each step a vertical edge may transmit a mark to the layer
+on either side. The marks left when we finish are still ordered.
+Indeed new marks below are at $V$, new ones above are at $U$,
+and a vertical slot cannot be marked twice. The same procedure
+works starting with horizontal marks in a layer, provided all
+other marks are vertical at $V$ below or at $U$ above.
+
+For a nonnegative function of one variable write
+\[
+          \mathcal L F=F(0)+\kappa F(R).
+\]
+During this expansion charge each vertex a factor $1/d$ and
+each final vertical mark a variable $s$. Thus a bound $F(s)$
+for the absolute expansion, including any vertical marks
+already present elsewhere, gives the bound $\mathcal L F$
+for the true ratio. This follows termwise from
+\eqref{eq:ordered} on smaller graphs and $1\le\mathcal L1$.
+We use it only after at least one deletion. Each bound for
+the expansion at a given $s$ can itself be proved by induction
+on the remaining sites of the layer.
+
+\paragraph{Horizontal marks.}
+A vertex with $i\ge1$ marked horizontal slots, sending
+$j$ more horizontal marks, costs at most $a'_{i+j}$, where
+\[
+ (a'_1,a'_2,a'_3)=(A,B,C)
+       = (as,a+bs,b+cs)/d.
+\]
+This sums both choices on its vertical edge. A vertex charged
+with $h$ missing horizontal edges, of which $i$ carry marks,
+gets one of the following bounds:
+\[
+ g_{h,0}=1,\quad g_{11}=f,\quad g_{21}=q,\quad g_{22}=l,\quad
+             (g_{31},g_{32},g_{33})=(A,B,C).
+\]
+We may ignore any other missing edges. For marked vertices
+all in one part the product of the indicated bounds suffices.
+The parameters and several consequences used below are in
+units of $10^{-3}$ except for the column $s$.
+\begin{center}
+\small
+\begin{tabular}{@{}cc|rr|rrr|rrrr|rrrr@{}}
+\toprule
+ & $s$ & $U$ & $V$ & $f$ & $q$ & $l$ & $x$ & $H$ & $I$ & $O$
+ & $t_0^*$ & $t_1^*$ & $t_2^*$ & $t_3^*$\\\midrule
+$\word{012}$&0&1060&290&111&76&146&111&32&1&1&49&88&116&146\\
+ & $R$ &1100&430&180&122&193&138&125&96&43&81&119&150&193\\
+$\word{0124}$&0&1030&230&48&30&77&48&7&1&1&10&35&52&78\\
+ & $R$ &1080&460&164&76&211&75&69&37&9&40&73&106&164\\
+$\word{013}$&0&1050&230&70&47&105&70&14&1&1&22&55&77&123\\
+ & $R$ &1200&590&289&108&344&122&151&71&28&119&167&221&388\\
+\bottomrule
+\end{tabular}
+\end{center}
+In this table $U,V$ denote two real numbers.
+Use the three inequalities, for $h=1,2,3$,
+\begin{equation}\label{eq:receiver}
+ \left(\sum_{i=0}^h\binom hi g_{hi}z^i\right)^2
+                        \le (U+Vz^2)^h .
+\end{equation}
+Here is a short arithmetic check. Write the difference
+as $\sum c_j z^j$, placing $c_{2j}$ on the diagonal of a
+tridiagonal matrix and $c_{2j+1}/2$ on the next diagonals.
+All leading minors are positive by the recursion starting
+with $1,c_0$ and using
+$D_{j+1}=c_{2j}D_j-(c_{2j-1}/2)^2D_{j-1}$.
+The matrix is a Gram matrix on $1,z,\ldots,z^h$.
+
+Delete the marked part first. A receiving vertex with $h$
+neighbours just deleted is charged $g_{hi}$ when $i$ of
+them transmit. By \eqref{eq:receiver} the sum against $h$
+nonnegative two-vectors is at most the product of their
+norms $(Uw_0^2+Vw_1^2)^{1/2}$. Indeed after scaling, a
+symmetric nonnegative form attains its maximum on equal
+unit vectors. Among maximizing tuples choose one with largest
+norm of the vector sum. With all but two entries fixed the
+form is $v^{\mathsf T}Mw$, $M$ symmetric. At a positive maximum
+$m$ one has $Mv=mw$, $Mw=mv$. Replacing the two vectors by
+the normalized sum preserves $m$ and improves the secondary
+objective unless they coincide.
+
+Apply the inequality one receiver at a time, holding other
+edges fixed. The incoming factors are from distinct deleted
+vertices. The sum of squares at each such vertex then uses
+the product of the weights $U,V$ on its edges. This proves
+the horizontal product bound by the following comparisons:
+\[
+  A^2U^2+2B^2UV+C^2V^2\le f^2,\qquad
+  A^2U+B^2V\le q^2,\qquad B^2U+C^2V\le l^2 .
+\]
+Absent edges may be treated as fixed zero since $U\ge1$.
+For a single horizontal mark with the vertical slot already
+free the same calculation uses $2a^2UV+b^2V^2\le d^2x^2$.
+
+\paragraph{Two improvements and the denominator.}
+Several single horizontal marks on one side with no common
+remaining horizontal neighbour can each use $H\ge A+2Bf+Cf^2$,
+since every receiving vertex has at most one sender.
+For a lone mark use $I$ with
+$A+2BI+CH^2\le I$. Indeed the two children have no further
+common neighbour, by girth six. For $D_p$ the exposed
+horizontal neighbours of $p$ also have no further common
+neighbour. With or without a vertical neighbour one obtains
+\[
+ |D_p-1|\le
+ \max\{\mathcal L(3aH^2+bH^3),
+        \mathcal L(a(H^2+2sI)+bsH^2)\}<.0014 .
+\]
+This proves the denominator step.
+
+\paragraph{Starting a layer.}
+Suppose the initial layer has $m$ vertical marks. At a root
+let $j$ count the neighbours shared with other roots. For
+private neighbours use $f$ directly and for shared neighbours
+use \eqref{eq:receiver}. Thus the price per root is bounded
+by $t_j^*$, since, writing $(w_0,w_1,w_2,w_3)=(0,a,b,c)$
+locally,
+\[
+ \sum_{i=0}^{j}\binom ji U^{j-i}V^i
+ \left(\sum_{k=0}^{3-j}\binom{3-j}k w_{i+k} f^k\right)^2
+      \le (dt_j^*)^2 .
+\]
+Each pair shares at most one neighbour. Hence $j\le m-1$
+and the prices increase with $j$. For a single root improve
+this by the horizontal bounds above to
+$(3aI+3bH^2+cH^3)/d\le O$.
+Put $B_1=O$, $B_i=(t_{i-1}^*)^i$ for $i=2,3,4$ and
+$B_i=(t_3^*)^i$ thereafter. The four comparisons
+$\mathcal L B_i\le\kappa R^i$, $1\le i\le4$, imply all
+the others since $t_3^*<R$. With $n-m$ pre-existing vertical
+marks elsewhere this yields
+$\mathcal L(s^{n-m}B_m)\le\kappa R^n$ as required.
+This completes the induction.
+
+\subsection{Counting private neighbours for rule 023}\label{sec:private}
+
+Small sets require one refinement for $\word{023}$.
+Use signs $--+$, $R=.48$, $\kappa=.047$, the same $d$ and
+$r\in(1.1451026911,1.1451026913)$. Take
+\[
+ (a_0,a,b_0,b,c)=(.12957,.12958,.22630,.22631,.33661).
+\]
+This time use units of $10^{-4}$.
+\[
+\begin{array}{c|rr|rrr|rrrr}
+ s&U&V&f&q&l&x&H&I&O\\\hline
+ 0&10900&4300&1595&854&2017&846&473&7&19\\
+ R&13700&6400&4121&2049&4189&1733&3258&1990&1618
+\end{array}
+\]
+The preceding inequalities for the horizontal expansion
+up to and including $O$ still hold, except that $x$ will
+be justified directly for the exterior configurations below.
+The denominator deviation is below $.0033$.
+We replace the estimates $B_m$ for $m\ge2$ as follows.
+
+\paragraph{Two or three roots.}
+Write
+\[
+ G=\begin{pmatrix}1&q\\q&l\end{pmatrix},\quad
+ M=\begin{pmatrix}af&a+bf\\a+bf&b+cf\end{pmatrix},\quad
+ h(t)=\binom{2at+bt^2}{a+2bt+ct^2},\quad
+ u(t)=3at+3bt^2+ct^3 .
+\]
+Private neighbours can be charged $f$ and shared ones the
+entries of $G$ when touched by two roots. With two roots
+one can do better. If they share a neighbour, that neighbour
+has at most one remaining edge. Its destination cannot coincide
+with any new destination of a private neighbour by girth six.
+Across the two pairs of private neighbours at most one pair
+has a common destination. Indeed for roots $0,e_1$ the
+private sites are $-e_1,-e_2$ and $e_1,e_1-e_2$, and the
+only overlap is $e_1-e_2$ in the root sublattice.
+Use the next horizontal step simultaneously. The possibly
+interacting pair costs $f$ per mark and the two isolated ones
+cost $H$ each. This follows by applying the receiver inequality
+only to the former pair. The shared site with one or two arrivals
+costs at most $A+Bf$ or $B+Cf$ respectively. Symmetric products
+of the two private prices are bounded by using their mean
+$t=(H+f)/2$ for both.
+
+If the roots have no common neighbour, at most two of the
+three sites on either side can share new destinations with
+the opposite triple. A shared destination is a common
+triangular-lattice neighbour of the two roots, at most two
+when they are nonadjacent, as is seen by taking differences
+in $D-D$. Again use the arithmetic mean. Thus $d^2B_2$ can
+be taken to dominate
+\[
+  h(t)^{\mathsf T}\begin{pmatrix}1&A+Bf\\ A+Bf&B+Cf\end{pmatrix}h(t),
+  \qquad u((2f+H)/3)^2 .
+\]
+For three roots put $h=h(f)$, $u=u(f)$. A single common
+neighbour gives the first term below. Otherwise the shared
+neighbours define a simple graph on three sites, with zero
+through three edges. Contracting these small graphs gives
+the other four terms. Use $d^3B_3$ at least their maximum:
+\[
+ h_0^3+3Ah_0^2h_1+3Bh_0h_1^2+Ch_1^3,\quad
+ u^3,\quad u h^{\mathsf T}Gh,\quad
+ h^{\mathsf T}GMGh,\quad \tr\big((MG)^3\big) .
+\]
+The following choices
+satisfy the displayed bounds.
+
+\paragraph{Four or more roots.}
+In the table below $T$ bounds the price at a root with
+three triply shared neighbours.
+\[
+\begin{array}{c|cc|ccc}
+ s&B_2&B_3&T&\lambda&\mu\\\hline
+ 0&.0066&.0031&.258&.8&\sqrt{.8}\\
+ R&.078&.040&.422&.915&1
+\end{array}
+\]
+For a root having $i$ private, $j$ doubly shared and $k$
+triply shared neighbours, $i+j+k=3$, the price is at most
+$T\lambda^i\mu^j$. To see this use $(U',V')=(1.15,.251)$
+when $s=0$, and $(U',V')=(U,V)$ otherwise, for the doubly
+shared neighbours only. These weights satisfy
+\eqref{eq:receiver} for $h=2$. For the ten triples check
+\[
+ \sum_{a'=0}^j\sum_{b'=0}^k
+ \binom j{a'}\binom k{b'}
+ (U')^{j-a'}(V')^{a'} U^{k-b'} V^{b'}
+ \left(\sum_{m'=0}^{i}\binom i{m'}f^{m'}w_{m'+a'+b'}\right)^2
+ \le d^2 T^2\lambda^{2i}\mu^{2j}.
+\]
+Count multiplicities in the full plane. Missing edges are
+set to zero, and a missing site contributes only the empty
+entry. This convention is valid throughout since all
+majorants are nonnegative.
+
+For a finite set $S$ of $m\ge4$ roots the neighbourhood
+$S+D$ has at least $m+4$ sites, after inversion if necessary.
+Horizontal expansion adds at least the number of nonempty
+rows and vertical expansion adds the last row on top.
+This suffices unless there are just two rows with a singleton
+on top. Then the lower row has at least three sites, adding
+at least one more site by vertical expansion. There are
+also at least three private sites. For each vertex of $D$
+choose a generic linear functional maximized there and take
+the extreme point of the sum. Its representation is unique.
+If $p_1,p_2$ count private and doubly shared sites then
+$2p_1+p_2=3(|S+D|-m)\ge12$. Consequently the products
+are bounded by
+\[
+ B_m(0)=.258^m\, .8^6,\qquad
+ B_m(R)=.422^m\, .915^3 .
+\]
+As before $\mathcal L B_i\le\kappa R^i$ for $1\le i\le4$
+and hence for every $i$. This proves \eqref{eq:ordered}
+for the fourth rule.
+
+\subsection{A ring of neighbours around the three roots}
+
+Assume $p_\tau=p_{\alt}$. Open a fixed square large enough
+to contain the constructions below, for example $[-8,8]^2$,
+at the middle of $++$. Use the free-box version of Corollary~\ref{cor:open}. After
+inverting horizontal coordinates in the second reading the
+three marks to compare are the entrance vertices at $D$ and
+$-D$ in a positive first layer. Write $m_+,m_-$ for their
+moments. The two first layers see the same open prices and the
+rest of the box may be left in place.
+
+Delete the three roots and \emph{all} their $V$ neighbours.
+In the $+$ case these are the centre and six private neighbours.
+The latter have twelve remaining horizontal incidences. Three
+pairs end at the same $U$. Delete these three $U$ vertices
+as well. In the $-$ case there are three pairwise shared $V$
+and three private $V$, and all nine remaining horizontal
+incidences have distinct ends. Thus
+\[
+ m_+/\alpha^3=\mathcal E_+P_+/\mathcal N_+,\qquad
+ m_-/\alpha^3=\mathcal E_-P_-/\mathcal N_- .
+\]
+Here $\mathcal N_\pm$ are products of thirteen and nine
+denominators $D_p$ in the stated order. In $P_\pm$ an
+exterior edge carrying index one contributes a variable for
+its outer slot. The linear map $\mathcal E_\pm$ replaces
+each monomial by the moment of its marked slots on the remaining
+graph. The following formulas give the polynomials after
+identifying variables of the same type, \emph{after} taking
+coefficientwise majorants when bounding errors.
+
+Write $x$ for an incidence at an exterior $U$ in the first
+layer, $y$ for a vertical incidence at a private or shared
+$V$, and $e$ for the vertical incidence at the centre. Use
+$l$ for the one outgoing horizontal incidence at each of the
+three additional deleted $U$ in the $+$ case. Put
+\[
+ u'=\beta/\alpha,\quad v'=\gamma/\alpha,\qquad
+ H=\begin{pmatrix}0&1\\1&u'\end{pmatrix},\quad
+ G=\begin{pmatrix}1&u'\\u'&v'\end{pmatrix},
+\]
+\[
+ B(x,y)=\begin{pmatrix}
+ 1+\alpha xy&\alpha(x+y)+\beta xy\\
+ \alpha(x+y)+\beta xy&\alpha+\beta(x+y)+\gamma xy
+ \end{pmatrix}.
+\]
+The matrices $H,G$ come from fixing one root leg to zero or
+one, after taking out $\alpha$. In the $+$ geometry each
+successive pair of roots on the outer ring is connected by
+two private $V$ and one additional $U$. Its matrix is
+\[
+ M=B(x,y)
+ \begin{pmatrix}1&\alpha l\\\alpha l&\alpha+\beta l\end{pmatrix}
+ B(x,y),\qquad Q=HM,\quad S=GM .
+\]
+Summing the centre gives
+\begin{equation}\label{eq:starpoly}
+ P_+=\tr Q^3+3\alpha e\tr(Q^2S)
+       +3(\alpha+\beta e)\tr(QS^2)+(\beta+\gamma e)\tr S^3 .
+\end{equation}
+For $-$ sum each private $V$ first. Its two entries at the
+root edge are $t=1+\alpha(x^2+2xy)+\beta x^2y$ and
+$w=\alpha(2x+y)+\beta(x^2+2xy)+\gamma x^2y$. The remaining
+hexagon gives
+\begin{equation}\label{eq:hexpoly}
+ P_-=\tr\big[((tH+wG)B(x,y))^3\big].
+\end{equation}
+At zero exterior variables the terms using none of the three
+additional $U$ connections in $P_+$ give $\beta$.
+The constant term in $P_-$ is $\beta^3+3\alpha\beta$, by
+the trace and determinant of $H\operatorname{diag}(1,\alpha)$.
+Their difference is nonzero for all four rules.
+
+\paragraph{Exterior estimates.}
+All exterior slots are at distinct, mutually nonadjacent
+vertices. For example, the three $l$ destinations in the
+positive case are $V(1,1),V(-2,1),V(1,-2)$ and none meets
+an $x$ vertex. The exterior vertical marks all lie in the
+next $U$ plane. At a fixed $s=0,R$ assign them price $s$.
+Delete all $x$ marks first. These have a missing vertical
+edge, so use the price $x$ in the table. This step leaves
+the $l$ marks in the same part as the receiving vertices,
+at distinct sites. They cost at most $f$ each. When there
+is just one horizontal mark we can use $I$ instead. This
+application of the expansion starts on a smaller graph after
+the indicated root deletions.
+
+For $\word{023}$ the smaller price $x$ is valid by one
+additional calculation. Join two exterior $x$ sites when they
+share an available horizontal neighbour. The graph is three
+disjoint pairs in the positive geometry and three paths of
+three sites in the negative geometry. This follows by taking
+the horizontal incidences from $D-D$ or $-D-D$ and deleting
+the indicated roots and duplicate sites. No receiving site
+has three sources. A subset gives paths on one through three
+sites. With $G$ from Section~\ref{sec:private}, put
+\[
+ v=\binom{af}{a+bf},\qquad M_0=\begin{pmatrix}0&a\\a&b\end{pmatrix}.
+\]
+Their prices after removing the factors $1/d$ are bounded
+respectively by
+\[
+       2af+bf^2\le dx,\qquad v^{\mathsf T}Gv\le(dx)^2,
+       \qquad v^{\mathsf T}GM_0Gv\le(dx)^3 .
+\]
+Each end has one private edge and each interior vertex has
+two shared edges. This explains the two entries of $v$
+and the use of $M_0$.
+
+\paragraph{Finishing the calculation.}
+Replace $(\alpha,\beta,\gamma,u',v')$ by
+$(a,b,c,b/a_0,c/a_0)$ in \eqref{eq:starpoly}--\eqref{eq:hexpoly}.
+For either polynomial put every vertical variable equal
+to $sZ$ and put the two horizontal types equal to $xZ,fZ$
+respectively. Call the result $F_s$. Call it $G_s$ when the
+horizontal prices are both replaced by $I$ from the same row.
+The error in the numerator from the leading term is at most
+\[
+ E_\pm=F_0(0)-L_\pm+
+ \mathcal L\!\left([Z]G_s+F_s(1)-F_s(0)-[Z]F_s\right),
+ \quad L_+=b,\quad L_-=b^3+3ab .
+\]
+Indeed the identified leading terms contribute at least
+$L_\pm$ to the constant coefficient of the majorant. The
+estimate just uses the lone-mark improvement in degree one.
+The three contributions, rounded upwards, are
+\[
+\begin{array}{cc|rrr}
+ & & \text{constant}&s=0&s=R\text{ with factor }\kappa\\\hline
+\word{012}&+&.000590&.000772&.013228\\
+ &-&.000011&.002746&.010579\\
+\word{0124}&+&.000264&.000175&.003195\\
+ &-&.000032&.000689&.001475\\
+\word{013}&+&.000426&.000372&.013331\\
+ &-&.000002&.001605&.006257\\
+\word{023}&+&.007539&.007292&.093512\\
+ &-&.000010&.016789&.121281
+\end{array}
+\]
+Put $J=b^3+3ab$ for $\word{013}$ and $J=b^3-3a_0b_0$
+otherwise. We obtain
+\[
+ \frac{(\operatorname{sgn}\beta)m_+}{\alpha^3}
+ \ge \frac{b_0-E_+}{(2-d)^{13}}
+ >
+ \frac{\max(0,J+E_-)}{d^9}
+ \ge \frac{(\operatorname{sgn}\beta)m_-}{\alpha^3}.
+\]
+The strict comparisons are respectively $>.018$ against
+zero, $>.082$ against zero, $>.046$ against $<.028$,
+and $>.111$ against $<.065$.
+This contradicts exchange and proves Proposition~\ref{prop:shell}.

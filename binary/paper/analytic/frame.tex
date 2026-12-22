@@ -1,0 +1,239 @@
+\section{A slab variational principle}\label{sec:frame}
+
+A single positive layer defines a matrix $K=K_+$ on the $2^q$
+vertical masks. Its entry at $X,Y$ sums the weights of all
+horizontal fillings, with $X$ incident to the $U$ vertices and
+$Y$ to the $V$ vertices. Interchanging the two sublattices
+gives $K_-=K^{\mathsf T}$. Write $K_C$ for the ordered product
+for a word $C$, and $C^*$ for the reversed word with all signs
+changed. Thus $K_{C^*}=K_C^{\mathsf T}$ and $Z_C=\tr K_C$.
+In formulas involving norms we use the Euclidean operator norm.
+
+We use three facts proved in Appendix~\ref{sec:close}. For
+every nonzero nonnegative $w$ and fixed periodic sequence the
+periodic pressure exists as a joint limit and equals the free
+pressure, obtained by cutting the boundary edges into independent
+slots of unit price. It is continuous in $w$. It is also the
+maximum of entropy plus mean log weight, both per vertex, over
+stationary laws on legal configurations. Stationarity means
+invariance under horizontal translations and shifts by a period
+in height. A rule with
+\begin{equation}\label{consecutive}
+ w_k w_{k+1}>0\quad\text{for some }0\le k\le 3
+\end{equation}
+admits a direct frame construction. Residue constraints use
+a bounded number of extra planes. Exact degrees use a joining
+inequality with matching means.
+
+\subsection{A variational formula for an open slab}
+
+Let $S$ denote a horizontally stationary law of legal fillings
+of a slab with word $C$ and outer masks $X,Y$. Use $h_2$ for
+entropy per horizontal cell and $e(S)$ for the expected sum of
+the log vertex weights in a column. Define
+\[
+ B(S)=h_2(S)+e(S)-\tfrac12 h_2(X)-\tfrac12 h_2(Y).
+\]
+At an exact degree $k=1,2,3$ the vertical occupation mean $r$
+is constant throughout every such slab by summing degrees.
+Use $I=[0,1]$ and restrict all laws to this $r$. In all other
+cases $I$ is a singleton and there is no restriction.
+Write $p_C(r)$ for the stationary variational pressure with
+this convention, so $p_C=\max_{r\in I}p_C(r)$.
+Appendix~\ref{sec:close} identifies $p_C(r)$ with the
+continuous function $a(\nu_C,r)$ of the periodic orbit law
+$\nu_C$.
+
+\begin{theorem}[Two ways of joining]\label{thm:slab}
+For any word $C$ of length $m$, at each $r\in I$,
+\begin{equation}\label{eq:two}
+ \begin{split}
+ 2m p_C(r)&=\max_{S:\,X\ \mathrm{and}\ Y\
+                    \mathrm{have\ the\ same\ law}} B(S),\\
+ 2m p_{CC^*}(r)&=\max_S B(S).
+ \end{split}
+\end{equation}
+In the second line the same slab can be read in reverse
+by interchanging its sublattices, with all addresses unchanged.
+\end{theorem}
+
+\begin{proof}
+When consecutive slabs share a mask $Y$, their total $B$ is
+at most the sum of their individual $B$'s. This is entropy
+subadditivity conditional on the shared mask. Equality holds
+when the slabs are conditionally independent given the entire
+mask.
+
+Here are details of the last rate assertion. For a slab
+process $S$ including a whole plane $Y$, the conditional entropy
+rate given the entire plane equals $h_2(S)-h_2(Y)$. On any
+rectangle conditioning on the entire plane rather than its
+restriction can only lower entropy. Conversely tile a growing
+rectangle by copies of a fixed test rectangle. Condition first
+on $Y$ inside the large rectangle, and in the upper bound
+for each interior tile keep only the mask in a finite collar
+around and including this tile. Let the large rectangle and
+then the collar grow. This bounds $h_2(S)-h_2(Y)$ by the
+conditional entropy per cell on every test rectangle given
+the entire plane. Take the infimum over test rectangles.
+Conditional independence now gives additivity of the
+conditional rates.
+
+For equal endpoint laws concatenate copies of $S$ by sampling
+each next slab given just its entrance. With arbitrary endpoints
+alternate $S$ and its reverse in the same way. These stationary
+constructions use the conditional laws on whole planes. The
+finite chains are consistent at both ends, and invariant under
+horizontal translations by uniqueness of conditional laws
+almost surely. In either case the entropy plus energy per
+vertex is $B(S)/(2m)$ by additivity, since the two remaining
+outer half-entropies cost at most $\log 2$ per cell in total.
+This proves one inequality in each line.
+
+Conversely restrict a maximizing stationary law to its
+period slabs in the first case, or its successive halves
+of a period in the second. In the latter case reverse every
+other slab. Subadditivity bounds the pressure by the
+corresponding average of $B(S)/(2m)$. Indeed the horizontal
+rate on a stack divided by its height tends to the
+three-dimensional rate per cell by rectangular subadditivity.
+The first construction bounds every term by that same
+pressure, proving equality and attainment.
+\end{proof}
+
+\input{inversion}
+
+\subsection{Reflection and loss}
+
+Starting with a maximizing layer for $p_\cub(r)$ in the
+first line of \eqref{eq:two}, concatenate it in either
+direction as prescribed by a period $\sigma$. All mask
+laws agree. Hence $p_\cub(r)\le p_\sigma(r)$. On the
+other hand, cutting a maximizing law into individual layers
+gives $p_\sigma(r)\le p_\alt(r)$ by the second line.
+The same argument for a partition into longer slabs gives
+\[
+ p_{C_1\cdots C_j}(r)\le
+ \frac{\sum_i |C_i|\,p_{C_i C_i^*}(r)}{\sum_i |C_i|}.
+\]
+In fact for every shift invariant $\nu$ and every $l\ge1$,
+\begin{equation}\label{eq:reflectedapprox}
+ 0\le\sum_{|C|=l}\nu[C]\,p_{CC^*}(r)-a(\nu,r)
+       \le J/(2l).
+\end{equation}
+For the first inequality average the partition bound over
+offsets in long repetitions and use density of periodic laws.
+For the second note that $B(S)\le f(C,r)$ by restriction to
+rectangles, with $f,J$ as in Lemma~\ref{lem:seam}. Now use
+\eqref{eq:freq}. Thus reflected periodic pressures suffice to
+recover the pressure for any stacking with limiting frequencies.
+In particular
+\[
+ p(\nu)=p_\alt\quad\Longleftrightarrow\quad
+ \exists r\in I\ \ \forall C\text{ with }\nu[C]>0,\quad
+ p_{CC^*}(r)=p_\alt .
+\]
+Indeed the upper estimate for $a$ forces equality in each
+term at a maximizing $r$, and the other direction follows by
+letting $l$ grow.
+
+Write $p_m=p_{+^m-^m}$, $g_m=p_\alt-p_m$ and let $d_m$
+denote the fraction of cyclic starting positions of $m$
+identical signs, allowing repetition. We have $g_m\to\Delta$
+by continuity in the frequencies and sign symmetry.
+Using $p_{CC^*}\le p_\alt$ for the remaining blocks gives
+\begin{equation}\label{both}
+ g_m d_m\le p_{\alt}-p_\sigma\le C(w)d ,
+ \qquad g d\le p_{\alt}-p_\sigma\le\Delta .
+\end{equation}
+The seam estimate in Appendix~\ref{sec:close} gives the
+upper bound by $C(w)d$, as well as
+$P_\sigma=p_\sigma+O_w(L_1^{-1}+L_2^{-1}+H^{-1})$ uniformly
+when the entire finite word is taken as a period.
+Since $d(\tau)=1/2$, $g>0$ is necessary and sufficient for
+strict loss on every nonalternating periodic sequence.
+
+For later use the unconditioned second line of \eqref{eq:two}
+also has a matrix expression. With $s_C=\norm{K_C}_2$,
+\begin{equation}\label{reflect}
+ s_C^{2t}\le Z_{(CC^*)^t}
+ =\tr\big[K_C K_C^{\mathsf T}\big]^t\le 2^q s_C^{2t}.
+\end{equation}
+Consequently $\log s_C/(2q|C|)\to p_{CC^*}$ as the base grows.
+
+\begin{corollary}[Sharp bound at fixed density]\label{cor:envelope}
+For $x_m=1-1/m$, put $p_m(r)=p_{+^m-^m}(r)$ and include
+$(x_\infty,p_\infty(r))=(1,p_\cub(r))$. Let $U_r$ be the
+upper boundary of the convex hull of these points. The
+largest attainable limiting pressure at $d\to x$ equals
+$\max_{r\in I}U_r(x)$. The optimal constant in the lower
+bound against $d$ is
+\[
+ c_*=\inf_{2\le m\le\infty}\frac{g_m}{x_m},
+ \qquad g\le c_*\le\min(2g,\Delta),
+ \qquad g_\infty=\Delta.
+\]
+\end{corollary}
+\begin{proof}
+Partition each cyclic word into maximal constant runs. A
+run of length $m$ contributes the pair $(x_m,p_m(r))$ with
+weight proportional to its length, exactly for the density
+and as an upper bound for pressure. A constant word uses the
+point at infinity. The points form a compact family also
+when $r$ varies, by continuity at the limiting law supported
+on the two constant words. Conversely take mixtures of the
+periodic orbit laws at a common $r$. Both the density and
+$a(\nu,r)$ average exactly. Approximation by periodic laws
+and \eqref{eq:torusslab} give attainability. The formula
+for $c_*$ follows by supporting lines through $(0,p_\alt)$
+and testing single reflected words.
+\end{proof}
+
+\subsection{A product eigenvector}
+Flatten the tensor on two inputs and two outputs to form
+\[
+ A_{ij,kl}=w_{i+j+k+l},\qquad i,j,k,l\in\{0,1\},\qquad
+ \rho=\norm A_2 .
+\]
+The following argument uses the free limit and needs no
+positivity of individual entries or components.
+
+\begin{proposition}\label{prop:balance}
+If $A(u\otimes u)=\rho(u\otimes u)$ for a nonnegative unit
+vector $u$, every periodic sequence has pressure $\log\rho$.
+For a binary rule the converse already follows from
+$p_{\cub}=p_{\alt}$.
+\end{proposition}
+\begin{proof}
+Cut the three periodic boundaries. Orient the same-cell edge
+from $V$ to $U$, vertical edges downwards from $U$ to $V$,
+and the two displaced edges in increasing order of $z_1-z_2$.
+Each vertex has two inputs and two outputs, including the
+cut slots. Process columns in this order, and within each
+column process the layers from top to bottom, $V$ before $U$.
+There are $r=L_2H+L_1H+L_1L_2$ incoming slots and as many
+outgoing ones. Each step applies $A$ to two factors, up to
+permutations, so the free sum is at most $2^r\rho^{2qH}$.
+Giving all external slots price $u$ instead yields exactly
+$\rho^{2qH}$, a lower bound on the free sum.
+
+For the converse in the binary case, the strict part of the
+classification, proved below independently of this criterion,
+leaves only the six rules in \eqref{eq:six}. For $\word{0}$,
+$\word{4}$ and $\word{04}$ use a supported constant bit.
+For the other three take $u=(1,1)/\sqrt2$. The row sums
+are constant, respectively $2,2,4$.
+\end{proof}
+
+The six finite counts follow directly. The graph is connected.
+For the constant-bit rules the counts are $1,1,2$.
+The parity constraints have rank $2qH-1$ over $\mathbb F_2$,
+since their only row dependence is the sum of all rows.
+The odd right hand side is consistent because the number of
+vertices is even. Each parity count is $2^{2qH+1}$.
+The unrestricted count is $2^{4qH}$.
+For a weighted example outside the binary list take
+$w=(6,3,4,5,2)$. All row sums are $16$, so its pressure
+is $\log16$ for every period.
+
+\input{norm}

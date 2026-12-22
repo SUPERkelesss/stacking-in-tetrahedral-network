@@ -1,0 +1,59 @@
+\begin{proposition}[A test on three vertices]\label{prop:norm}
+Let $A_{ij}$ act on factors $i,j$ of a fourfold tensor
+product, and put $\theta=\norm{A_{34}A_{23}A_{12}}_2/\rho^3$.
+Then every stacking satisfies
+\[
+           p_\sigma\le\log\rho+\tfrac13\log\theta .
+\]
+Moreover $\theta=1$ if and only if $A$ has a nonnegative
+product eigenvector at $\rho$. Thus even one stacking attaining
+the local bound $\log\rho$ implies that all stackings attain it.
+\end{proposition}
+\begin{proof}
+Group consecutive vertices in each oriented column of the
+previous proof in threes. The shared wire between successive
+vertices can be given labels 2 and 3 in turn. This gives
+the asserted norm bound, with at most two leftover vertices
+per column. The product state realizes equality when it
+exists.
+
+Conversely scale to $\rho=1$ and write $E=\ker(I-A^2)$,
+contained in the symmetric square. For $\theta=1$ take a
+maximizing vector and let $X$ and $Y=A_{23}X$ be the unit
+vectors after the first two applications. Since each step
+preserves the norm, $X$ lies in $E$ on pairs $12,23$, and
+$Y$ on pairs $23,34$. Thus $X$ is symmetric on $123$ and
+$Y$ on $234$.
+
+If $E$ is proper in the symmetric square, complexify and
+take a nonzero quadratic form annihilating $E$. It factors
+as two linear forms $l_1,l_2$. Hence contracting any two
+of the first three slots of $X$ with $l_1,l_2$ gives zero.
+Contract its first slot with $l_1$. If this is nonzero the
+next two factors must both be in $\ker l_2$, giving
+$u\otimes u\otimes f$. If it is zero, all three first factors
+of $X$ lie in $\ker l_1$, so another contraction gives the
+same form. The corresponding contraction of $Y$ is
+$A(u\otimes u)\otimes f$ and is symmetric. Thus for unit
+vectors $u,v$, after absorbing a phase,
+$A(u\otimes u)=v\otimes v$, since the input lies in $E$.
+Taking absolute values gives $A(|u|\otimes |u|)=|v|\otimes|v|$
+by nonnegativity and the norm bound. Full symmetry of the
+four indices now gives
+\[
+  1=\langle |v|^{\otimes2},A|u|^{\otimes2}\rangle
+   =\langle |v|\otimes|u|, A(|v|\otimes|u|)\rangle.
+\]
+The mixed tensor must be symmetric, so $|v|=|u|$.
+
+If $E$ is the full symmetric square, the matrix on the
+orthonormal basis $00,(01+10)/\sqrt2,11$ is nonnegative
+orthogonal, hence a permutation. Its corner entry $w_2$
+is half its middle diagonal entry, so both vanish. Symmetry
+then forces a fixed endpoint, again giving a product vector.
+\end{proof}
+
+Proposition~\ref{prop:norm} characterizes saturation of an
+absolute bound. A comparison between two pressures below
+that bound requires additional information. The next sections
+give two ways of obtaining it from a free surface.

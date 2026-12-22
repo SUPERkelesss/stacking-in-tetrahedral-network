@@ -1,0 +1,58 @@
+\section{Reproduction of the finite inequalities}\label{replay}
+From the root of the source archive run
+\begin{verbatim}
+bash scripts/check_analytic.sh --tables
+bash scripts/check_analytic.sh --certificates
+bash scripts/check_analytic.sh
+\end{verbatim}
+The first command checks auxiliary tables of the article.
+These scripts are optional audits of the hand calculations.
+They include small matroid slices, triangular side and corner
+tests, the ice injection, prescribed word frequencies, signed
+collision counts, and the moment estimates used in the article.
+On the three-cell honeycomb quotient $K_{3,3}$,
+\path{scripts/check_transport.py} tests both conditional
+codes and the probability ratio for switching entrance paths.
+The switch test opens a horizontal edge and uses distinct
+wall laws for the two copies.
+The second command also checks the finite bounds of this supplement,
+using the saved search totals for rule $03$.
+The last regenerates those totals before comparison.
+Use Python 3.11 or later with assertions enabled, NumPy, and
+a C++17 compiler with 128-bit integers and OpenMP. No external
+data are downloaded.
+
+\paragraph{Two-layer test.}
+To rerun just Section~\ref{sec:pair02}, use
+\begin{verbatim}
+bash scripts/check_analytic02.sh
+\end{verbatim}
+The program \path{scripts/analytic02/strips.py} checks
+the local tensors, the exterior prices and both cores.
+It carries a four-state index around the first ring and
+bounds the three exterior paths of the larger core by
+one interval estimate. The separate coordinate check
+in \path{scripts/analytic02/check_geometry.py} constructs both
+cores and checks disjointness of the six strips and their
+exits for all stopping positions. All calculations use rationals
+or integers after clearing common denominators. They take
+no previously computed bounds as inputs other than the
+prices in Section~\ref{sec:pair02}.
+
+\paragraph{Reflected strip.}
+To rerun the estimates for $\word{03}$ alone use
+\begin{verbatim}
+bash scripts/check_analytic03.sh --certificates
+bash scripts/check_analytic03.sh
+\end{verbatim}
+The first command includes the trial calculation. For the upper bound
+it reads \path{output/analytic03/pc41.txt}.
+The second regenerates the upper search before comparison.
+The trial calculation uses only the fixed leg matrices
+and formulas of Section~\ref{sec:trial}. For a quick check
+including all tests except the strip upper bound run
+\begin{verbatim}
+bash scripts/check_analytic.sh --quick
+\end{verbatim}
+The full upper search visits $29262114$ nodes. It stores
+32 complete readings and two histograms of upper bounds.

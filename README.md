@@ -5,13 +5,28 @@ Both networks have four neighbours at every vertex. Their honeycomb layers
 have the same geometry, but the orientation of successive layers alternates
 in the hexagonal network and stays constant in the cubic one.
 
-Two counting problems give the same answer. Hexagonal ice has higher
-proton configurational entropy per molecule, and hexagonal diamond has
-higher perfect-matching entropy per atom. This project studies how that
-dependence on stacking extends to other degree constraints and weighted
-vertex models.
+## Stacking rigidity in tetrahedral networks
+
+**Research draft · 21 December 2026** · [Paper](binary/output/pdf/stacking-analytic.pdf) · [Finite certificates](binary/output/pdf/stacking-certificates.pdf) · [All 31 rules](binary/README.md) · [Source and replay archive](binary/stacking-binary-replay.zip)
+
+To our knowledge, this is the **first complete classification of stacking
+extrema for all 31 nonempty binary degree rules** on the tetrahedral
+networks considered here. Each rule specifies which of the five possible
+numbers of occupied bonds a vertex may have.
+
+* **Six rules** give the same count for every stacking at each fixed box size.
+* **All other 25 rules** have a unique periodic maximum at hexagonal stacking
+  and a unique periodic minimum at cubic stacking, up to symmetry. Theorem 3
+  quantifies the pressure loss at both ends, uniformly in the period.
+
+The arguments for 27 rules are by hand. Four rules require finite calculations
+documented in the supplement. The full classification awaits independent
+review and has no complete Lean formalization.
 
 ## Papers and proofs
+
+The two individual papers below establish the unit-activity comparisons
+for ice and dimers. Each has a separate Lean development.
 
 | Model | Manuscript | Sources | Lean 4 |
 | --- | --- | --- | --- |
@@ -52,7 +67,7 @@ matchings. Increasing one period to give a $2\times3\times2$ box yields
 by direct enumeration and by transfer matrices. The limiting inequality
 requires a separate proof.
 
-## Verify the formal results
+## Verify the formal results for ice and dimers
 
 Each directory is a standalone Lean project with its own pinned dependencies.
 With Git, Python 3.11 or later and [elan](https://github.com/leanprover/elan)

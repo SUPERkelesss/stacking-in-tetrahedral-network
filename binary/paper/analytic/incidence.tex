@@ -1,0 +1,36 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[line cap=round,x=1cm,y=1cm, font=\small]
+\tikzset{root/.style={circle,draw=ink,fill=ink,inner sep=2.55pt},
+         common/.style={circle,draw=teal,fill=teal,inner sep=2.6pt},
+         single/.style={circle,draw=ink!60,fill=white,inner sep=2.15pt}}
+\foreach \n in {0,1,2}{
+ \pgfmathsetmacro{\a}{90+120*\n}
+ \coordinate (l\n) at (\a:.87);
+ \draw[very thick,teal] (l\n)--(0,0);
+ \foreach \b in {-60,60}{
+   \draw[ink!65] (l\n)--++({\a+\b}:.87) node[single]{};
+ }
+}
+\node[common] at (0,0) {};
+\foreach \n in {0,1,2} \node[root] at (l\n){};
+\node[ink] at (0,-2.18) {One common neighbour};
+\begin{scope}[xshift=6.3cm]
+\foreach \n in {0,1,2}{
+ \pgfmathsetmacro{\a}{90+120*\n}
+ \draw[ink!65] (\a:.87)--(\a:1.74) node[single]{};
+}
+\draw[very thick,teal] (90:.87)--(150:.87)--(210:.87)--(270:.87)
+       --(330:.87)--(30:.87)--cycle;
+\foreach \a in {90,210,330} \node[root] at (\a:.87) {};
+\foreach \a in {150,270,30} \node[common] at (\a:.87) {};
+\node[ink] at (0,-2.18) {Three pairwise neighbours};
+\end{scope}
+\end{tikzpicture}
+\caption{The two readings of the same three entrance sites
+(dark dots). Filled light dots are neighbours of at least two
+of them. On a positive layer the two pictures correspond to
+$D$ and $-D$. The pairs of roots have identical incidence
+counts. The triples distinguish a star from a hexagon.}
+\label{fig:triangles}
+\end{figure}

@@ -1,0 +1,99 @@
+\subsection{One layer and an inversion test}\label{sec:inversion}
+
+For a positive layer $L$ with entrance $X$ and exit $Y$, set
+\[
+ \mathcal B(L)=\tfrac12 B(L),\qquad
+ (\iota Y)_z=Y_{-z}.
+\]
+Reversing the layer and inverting all addresses gives another
+positive layer with masks $(\iota Y,\iota X)$. This operation
+preserves $\mathcal B$. The three pressures relevant to
+strictness can now be read off from the same functional.
+
+\begin{theorem}[One-layer principle]\label{thm:inversion}
+Among horizontally stationary legal positive layers one has
+\begin{equation}\label{eq:single}
+ \begin{aligned}
+ p_\alt&=\max_{L}\mathcal B(L),\\
+ p_\ta&=\max_{L:\,Y\,\stackrel{\rm law}=\,\iota Y}
+                       \mathcal B(L),\\
+ p_\cub&=\max_{L:\,X\,\stackrel{\rm law}=\,Y}
+                       \mathcal B(L).
+ \end{aligned}
+\end{equation}
+All three identities hold also at fixed $r$. Moreover,
+\begin{equation}\label{eq:dual}
+ \begin{aligned}
+ p_\ta&=\inf_{\psi\circ\iota=-\psi}\max_L
+              \{\mathcal B(L)+\E_L\psi(Y)\},\\
+ p_\cub&=\inf_{\phi}\max_L
+              \{\mathcal B(L)+\E_L[\phi(Y)-\phi(X)]\},
+ \end{aligned}
+\end{equation}
+where the test functions depend on finitely many bits only.
+Consequently $g>0$ if and only if some local inversion-odd
+observable of the exit has strictly positive expectation for
+every maximizing positive layer for $p_\alt$.
+\end{theorem}
+
+\begin{proof}
+The first and third identities follow from \eqref{eq:two}.
+If $Y$ has inversion-invariant law, join $L$ to its reversed
+and inverted copy by conditional independence at $Y$.
+This gives a $++$ slab of value $2 B(L)$, proving
+$\mathcal B(L)\le p_\ta$. Conversely, take a maximizing
+$++$ slab with masks $X,Y,Z$. Mix in equal proportions
+the first layer and the reversed and inverted second layer.
+The new exit law is the symmetrization of the law of $Y$.
+Entropy rates are affine under finite mixtures, since the
+entropy of the mixing index is bounded. Hence the new
+$\mathcal B$ is the average of the two layer values, at
+least $p_\ta$ by subadditivity. This proves \eqref{eq:single}.
+
+The layer laws form a compact convex set. The functional
+$\mathcal B$ is affine and upper semicontinuous. Indeed
+$h_2(L)-h_2(Y)$ is the infimum over rectangles of the
+conditional entropy per cell on the rectangle given its
+exit bits there, by conditional subadditivity. The same
+holds for $X$. To impose either constraint in
+\eqref{eq:single}, set the expectations of the indicated
+local differences equal to zero, first in a fixed finite
+window. In finite dimensions the hypograph of the
+maximal value as a function of these moments is closed
+and convex. Separate it strictly from the point at zero
+moments with height $\epsilon$ above the constrained
+optimum. The coefficient of height is positive by feasibility
+at zero, so normalization gives a linear combination
+of the differences with penalized maximum at most that
+height. Increasing the windows gives the full constrained
+maximum by compactness and upper semicontinuity. This proves
+\eqref{eq:dual}. If $g>0$, choose a penalty giving maximum
+strictly below $p_\alt$ and take its negative for the
+observable. The converse follows from \eqref{eq:single}.
+\end{proof}
+
+Thus $g$ measures the cost of inversion symmetry on just
+one face. A strictly separating test remains strict on all
+sufficiently near-maximizing layers. It must involve at
+least three sites, since horizontal stationarity already
+implies inversion symmetry of all one- and two-bit marginals.
+If all maximizing layers have the same exit law, $g=0$
+implies $\Delta=0$. Indeed that law must be inversion
+symmetric, and reversal with inversion makes it the only
+entrance law as well.
+
+\begin{corollary}[Pairs of opposite signs]\label{cor:pairs}
+The following are equivalent, also at fixed $r$.
+\begin{enumerate}
+\item $p_\ta=p_\alt$.
+\item Every concatenation of $+-$ and $-+$ has pressure $p_\alt$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For a maximizing layer with inversion-symmetric exit, its
+reverse followed by itself is a $-+$ slab with both ends
+distributed as that exit. Its horizontal inversion is a $+-$
+slab with the same two marginals. Joining these slabs by
+conditional independence proves the claim. Conversely
+$+--+$ is a cyclic shift of $\ta$.
+\end{proof}

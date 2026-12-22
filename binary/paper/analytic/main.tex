@@ -1,0 +1,229 @@
+\input{layout}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\Large\bfseries Stacking rigidity in tetrahedral networks\par}
+\vspace{5pt}
+{\large From a common surface law to strict pressure inequalities\par}
+\vspace{8pt}
+{\small Research draft\quad$\cdot$\quad 21 December 2026}
+\end{center}
+
+\begin{abstract}
+A tetrahedral network is specified by a sequence of signs,
+one for each honeycomb layer. At each vertex a symmetric
+two-state weight depends only on the number of occupied edges.
+We prove that the alternating stack maximizes the pressure
+and a constant stack minimizes it. The cost of imposing
+planar inversion symmetry on the exit law of one layer is
+exactly the pressure difference between the alternating stack
+and $++--$. A local test for this symmetry gives a criterion
+for strict maximality at every period. A second test, based
+on finite exchanges of the two masks, gives strict minimality.
+Of the 31 nonempty binary degree rules, six give the same
+count on every stack of a given size. For each remaining
+rule, the deficits from the two extrema are comparable to
+the densities of equal and unequal neighbours respectively,
+with constants independent of the period. The result extends
+to aperiodic sequences with limiting block frequencies.
+For ice and dimers we also prove strictness at every interior
+vertical density. No finite table of positive stacking
+frequencies determines the pressure in these models.
+Four binary rules use finite certificates.
+To our knowledge, this is the first complete classification of
+stacking extrema for all 31 nonempty binary degree rules on these
+networks.
+\end{abstract}
+
+\section{Which local rules detect stacking?}\label{sec:intro}
+In a layered tetrahedral network one can reverse entire
+honeycomb layers without changing the coordination of any
+vertex. How much of the resulting geometry can be detected
+by a constraint that only counts occupied edges at a vertex?
+The ice rule is a particular case. Li et al.~\cite{Li}
+constructed the layer transfers for the two ideal ices.
+Xu et al.~\cite{Xu} studied the small difference by tensor
+network methods. Chen and Ran~\cite{Chen} proved maximality
+of alternating stacking for ice by a trace inequality.
+Proving strictness for the limiting pressure requires a
+loss proportional to volume. Strictness of a finite trace
+comparison alone does not provide such a loss.
+
+\input{model}
+
+We use $\log$ to base $e$. The geometric names \emph{hexagonal}
+and \emph{cubic} refer to $\alt$ and $\cub$ respectively.
+Complementing every bit reverses the weight vector and leaves
+each partition sum unchanged.
+
+\begin{theorem}[Density of equal junctions]\label{thm:general}
+For every nonzero nonnegative weight vector the joint limits
+exist and depend continuously on the weights. For every period
+\begin{equation}\label{eq:intro}
+ p_\cub\le p_\sigma\le p_\alt,\qquad
+ g d_\sigma \le p_\alt-p_\sigma\le C(w)d_\sigma.
+\end{equation}
+Also $p_\sigma-p_\cub\le C(w)(1-d_\sigma)$.
+The bounds hold for arbitrary finite words and $P_\sigma$ up
+to a uniform error $O_w(L_1^{-1}+L_2^{-1}+H^{-1})$.
+In particular $g>0$ is equivalent to strict loss on every
+nonalternating period.
+\end{theorem}
+
+\begin{theorem}[Stacking disorder]\label{thm:disorder}
+Let all dimensions grow while the cyclic frequencies of every
+fixed finite sign word converge to the block probabilities of
+a shift invariant law $\nu$. Then $P_\sigma\to p(\nu)$, a
+continuous function of those probabilities. Formula
+\eqref{eq:intro} holds with $d=\nu[++] + \nu[--]$. Frequencies
+through length $l$ determine the limit up to $O_w(1/l)$.
+It is affine in $\nu$ except possibly at exact degrees one
+and three, where it is the maximum over one scalar parameter
+of continuous affine functions.
+\end{theorem}
+
+In particular a sample from any stationary ergodic stacking
+process has this pressure almost surely, by the ergodic theorem.
+The law may also be a deterministic frequency limit.
+
+\begin{theorem}[Binary rules]\label{thm:binary}
+For nonempty binary rules the following conditions are
+equivalent.
+\begin{enumerate}
+\item $p_\cub=p_\alt$.
+\item $p_{\ta}=p_\alt$.
+\item The two-input, two-output matrix $A_{ij,kl}=w_{i+j+k+l}$
+has a nonnegative product eigenvector $u\otimes u$ at its
+operator norm.
+\item All periodic counts are independent of the signs at
+every size.
+\item The allowed degrees are one of the following six sets,
+written as strings.
+\begin{equation}\label{eq:six}
+    \word{0},\quad\word{4},\quad\word{04},\quad
+    \word{024},\quad\word{13},\quad\word{01234}.
+\end{equation}
+\end{enumerate}
+For all other 25 rules $g>0$ and for a constant $c(w)>0$
+\begin{equation}\label{eq:doubletight}
+              p_\cub+c(w)(1-d)\le p(\nu)\le p_\alt-gd .
+\end{equation}
+Thus on periodic words equality at the bottom requires
+constant signs and equality at the top requires alternation. In arbitrary growing boxes convergence to $p_\alt$ or $p_\cub$
+is equivalent to $d\to0$ or $d\to1$, respectively, with no
+assumption on the other frequencies.
+\end{theorem}
+
+\paragraph{How much of the sequence is needed?}
+For the three exact degrees, even a complete, strictly
+positive frequency table of length $l$ leaves a nondegenerate
+interval of possible pressures. The upper error in
+Theorem~\ref{thm:disorder} cannot in general be replaced
+by exact recovery at a finite $l$. Section~\ref{sec:alltables}
+quantifies this statement using the long-run reflection
+estimate of \cite{Fixed}.
+
+\paragraph{How the two questions are related.}
+Section~\ref{sec:frame} establishes Theorem~\ref{thm:general}
+by computing the pressure from a single slab law. The
+same expression gives the pressure of the reflected period
+when one drops the requirement that the two outer masks
+have equal distributions. For a single layer it also gives a third pressure by
+requiring inversion symmetry on one face alone
+(Theorem~\ref{thm:inversion}). Its dual form explains why
+a three-site test is the first possible witness of strictness.
+Section~\ref{sec:read} shows how the same gap controls the
+probability of misidentifying a layer's orientation from a
+single observed mask.
+The reflection bound is related
+to the block estimates in \cite{Biskup}. The seam estimate in
+Appendix~\ref{sec:close} gives Theorem~\ref{thm:disorder}.
+The product eigenvector
+condition is sufficient for \emph{all} nonnegative weights.
+Its necessity is a conclusion of the binary classification.
+The weighted problem is open in general. The separate study
+of nonbinary weights in \cite{Weight} is independent of the
+binary classification proved here.
+
+\paragraph{Proof of the strict statements.}
+Theorem~\ref{thm:root} gives a common conditional law on the
+two sides of a maximizing junction. This law can be tested by
+changing finitely many entrance prices, even when the two
+outer boundaries differ. The table describes the tests and
+the alternative strip estimate. The entries include bit complements
+in the counts only.
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Representatives & Rules & Argument for strict loss\\
+\midrule
+$\word{01},\word{0123}$&4& Incident edges, Section~\ref{sec:stars}\\
+$\word{012},\word{0124},\word{013},\word{023}$&8& Three-site moments, Section~\ref{sec:shell}\\
+$\word{014}$&2& Signed three-site moments, Section~\ref{sec:signed}\\
+$\word{12}$&2& Real stability, Section~\ref{sec:stable}\\
+$\word{123},\word{0134}$&2& Four-site moments, Section~\ref{sec:four}\\
+$\word{1},\word{2}$&3& Exchange of entrance laws, Sections~\ref{sec:trails}--\ref{sec:rigid}\\
+$\word{02}$&2& Two-layer moments, Section~\ref{sec:finite}\\
+$\word{03}$&2& A reflected strip, Section~\ref{sec:finite}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All rows through the fixed degrees are proved by hand.
+For the sixth row, $\Delta>0$ at unit activity follows from
+\cite{Dimer,Ice} and complementation. For the comparisons at
+prescribed flux and the lower extremum in the fixed-degree
+case, we use the sector results of \cite{Fixed}.
+For fixed degrees, exchanging returning
+disagreement paths incurs a relative entropy cost bounded by
+the entropy of the missed entrance bits. The factor $1/2$ in
+the surface law is decisive. A pointwise bound on the
+probability of each filling (Lemma~\ref{lem:component}),
+also used at the lower extremum, transfers optimality across
+the exchange (Theorem~\ref{thm:rigid}).
+The last two rows use finite checks specified in the
+supplement \cite{Supplement}. The one-layer principle and
+the common-law theorem are independent of those checks and
+of the fixed-degree comparison.
+
+\paragraph{Equality at the other end.}
+Section~\ref{sec:minimum} starts with a cubic optimizer and
+asks whether either way of reversing it can increase the
+value for two layers. Failure of both improvements forces
+the same conditional formula at \emph{both} ends of one
+layer. In its graph of feasible pairs of masks, a connected
+component large enough to reproduce the unconstrained
+pressure would then imply $p_\alt=p_\cub$. We find such
+components by local moves, a matroid exchange lemma and
+a packing of triangles for four rules.
+This proves the lower bound in \eqref{eq:doubletight} from
+the endpoint comparisons alone.
+
+\input{frame}
+\input{root}
+\input{stars}
+\input{shell}
+\input{signed}
+\input{stable}
+\input{paired}
+\input{trails}
+\input{rigidity}
+\input{finite}
+\input{minimum}%
+\input{triangle}
+\input{detection}
+\appendix
+\input{limits}
+\input{patch}
+
+\section*{Data and proof status}
+All numerical endpoints used as bounds are rationals.
+The supplementary source archive includes the finite checks,
+the saved search record and the replay instructions. Separate scripts
+audit the hand inequalities, small boxes and exchange constructions.
+The new arguments and their combination have not been formally
+verified. OpenAI Codex contributed to the mathematical
+development, computations, verification and drafting under
+the researcher's direction.
+\input{references}
+\end{document}

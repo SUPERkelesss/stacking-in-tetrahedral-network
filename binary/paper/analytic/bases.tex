@@ -1,0 +1,156 @@
+\subsection{A slice of a basis graph}\label{sec:bases}
+
+For exact degrees the vertical masks cannot be changed
+arbitrarily. A useful finite fact is that a prescribed
+cardinality on each side still allows all the exchanges we
+need. Colour the elements of a matroid red or blue.
+At a base $B$ its fundamental graph has parts $B,B^c$ and
+an edge $ax$ whenever $B-a+x$ is a base. Recall that the
+matroid is connected if this graph is connected. The
+following question concerns exchanges \emph{within} colours.
+For the graph using exchanges between different colours
+see \cite{BiMat}.
+
+\begin{lemma}[Fixed colour counts]\label{lem:slice}
+In a connected matroid, bases having a specified number of
+red elements are connected by single exchanges preserving
+that number.
+\end{lemma}
+\begin{proof}
+We use two elementary rules. For disjoint edges $ax,by$
+of the fundamental graph, exchanging both is feasible if
+at least one cross edge $ay,bx$ is missing. Indeed apply
+basis exchange to $B-a+x$ and $B-b+y$, removing $b$ in
+the first if $bx$ is missing, or $a$ in the second if
+$ay$ is missing. Also, after pivoting on $ax$, edges incident
+to $a,x$ exchange their endpoints $a,x$. Between two other
+vertices an edge cannot disappear unless both cross edges
+were present, and a missing edge appears if both were
+present. The latter follows by the double-exchange rule
+for the two cross edges. These rules also show that
+connectivity of the fundamental graph is independent of
+the base: any lost edge can be bypassed via the pivot.
+
+Choose bases $B,B'$ in distinct components of the slice
+minimizing $|B\setminus B'|$. No exchange from $B\setminus B'$
+to $B'\setminus B$ preserves colour. By basis exchange and
+the equal counts there are two edges $e,f$ making opposite
+colour changes. Neither cross edge exists, so both exchanges
+can be made together. Minimality forces their result to be
+$B'$: otherwise it is closer to each of the two bases.
+
+Over all such bad doubles choose one minimizing the distance
+between $e$ and $f$ in the fundamental graph of $B$. Let
+$v_0,\ldots,v_l$ be a shortest path from an endpoint of $e$
+to an endpoint of $f$. We have $l\ge2$. If $l=2$ one of
+the path edges is monochromatic, say the first by reversal.
+Pivot on it. The missing edge between the other endpoint of
+$e$ and $v_2$ appears. Pivot on this edge too. These are
+both same-colour exchanges and the result differs from $B'$
+by just one same-colour exchange, a contradiction.
+
+Let $l\ge3$. If $v_0v_1$ is bichromatic, substitute it for
+$e$. The two new edges still make a feasible double, with
+result differing from $B'$ by one same-colour exchange,
+decreasing the distance. Otherwise pivot on $v_0v_1$.
+The edge $e$ now joins $v_1$ to its former other endpoint,
+and $f$ persists. The corresponding double still gives $B'$.
+The former other endpoint of $e$ is now adjacent to $v_2$
+by the pivot rule. All edges of the path from $v_2$ onwards
+persist by shortestness. This again decreases the distance.
+\end{proof}
+
+\begin{lemma}[Room in every interior sector]\label{lem:room}
+For $k=1,2,3$ take the common window of
+Section~\ref{sec:components}. On \emph{every} sequence
+of legal components with entrance
+fraction tending to $0<r<1$,
+\begin{equation}\label{eq:room}
+ \liminf_n q^{-1}\log Z_{\mathcal C}
+                           \ge 2p_\alt(r)+\lambda r .
+\end{equation}
+There is also a uniform lower bound $-O_t(q)$ on the log
+norm of every component.
+\end{lemma}
+
+\begin{proof}
+Set the field to zero during the construction. Both mask
+counts are constant on each component by conservation with
+the stubs fixed. They differ by $O(n)$, giving the displayed
+field term when restored. Invert the layer or complement if
+necessary to work with a positive layer and degree one or two.
+
+Recode the pins
+as $x$ on $U$ and $1-y$ on $V$. For fixed lateral bits the
+feasible sets of ones are bases of a matroid. They have
+constant size by conservation. Overlay two fillings, pair
+opposite differences and follow a path between two pins.
+The ends have opposite recoded differences. Switching gives
+basis exchange from any specified differing pin. Colour by
+sublattice. A same-colour exchange fixes the entire other
+mask, so stays in the component of Lemma~\ref{lem:component}.
+
+For dimers remove the vertices already matched to exterior
+stubs. The large connected component includes the entire
+square inset by two cells. Use only this component and
+keep the rest as sampled. With no internal matching edges
+its fundamental graph is the horizontal graph itself, since
+a single edge exchanges its endpoints' pins. Thus every
+matching of the required size in that component is reachable.
+
+For ice keep all vertices. At the internal perfect matching
+described above, orient its edges from $V$ to $U$ and all
+others oppositely. This orientation is strongly connected.
+Indeed every horizontal edge belongs to some perfect matching:
+the rerouting path from the lower left to the upper right
+may be any monotone lattice path, so can contain any specified
+directed step or avoid any prescribed intermediate cell.
+Thus each nonmatching edge lies on a directed alternating
+cycle. Each matching edge does too, since each vertex has
+internal degree at least two. At this filling the vertical
+bit is one minus the occupied exterior contribution.
+A simple directed path from any recoded one to any recoded
+zero exchanges those two pins. Consequently the fundamental
+graph is connected (a one-base matroid needs no exchange).
+All fillings of the required internal edge count communicate
+by Lemma~\ref{lem:slice}.
+
+Here are the details for inserting a torus of the required
+size. Let $M$ be the sampled number of occupied horizontal edges in
+the large component for dimers, or in the window for ice.
+Put $M_0=0$ for dimers and $M_0=q-1$ for ice, the size of
+the background matching. We have
+\[
+                 M-M_0=(1-r)q+o(q)
+\]
+by conservation, including the $O(n)$ boundary terms. Use an inner
+square inset by 20 cells with
+$q'$ sites and select the sector $m'$ by
+\[
+               q'-m'=M-M_0-3n.
+\]
+It is admissible for large $n$ and
+$m'/q'\to r$. Insert any filling of that torus sector in
+the empty or matched background. Keep each wrap bit at
+both ends as an edge to the buffer. This uses
+$M_0+q'-m'+l$ edges, where $0\le l\le 2n$ is the number
+of occupied wrap bonds. Each buffer vertex acquires at
+most one extra edge. Add $3n-l$ disjoint displaced edges
+on spare rows of the buffer, off the path of the background
+matching and away from all affected sites. For example
+use four horizontal rows of length $n-10$ starting five
+cells in from the bottom and five from the left.
+Complete all outer pins by the degree equations. The
+result is legal and in the sampled component.
+
+Use the two leading nonnegative unit singular vectors in
+sector $m'$ on the inner masks, tensored with constant unit
+vectors on the spare bits. The resulting bilinear form
+bounds $Z_{\mathcal C}$ from below by the sector norm
+times $\exp(-O(n))$. Indeed only the buffer and the cut
+wrap edges can cost multiplicity or weight, and the two
+constant factors have log cost $O(n)$. The log torus norm
+per inner cell tends to $2p_\alt(r)$ by \eqref{reflect}
+restricted to the sector and \eqref{eq:sector}. Even one
+legal edge gives the uniform lower bound.
+\end{proof}

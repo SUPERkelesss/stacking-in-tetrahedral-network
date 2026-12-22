@@ -1,0 +1,125 @@
+\section{Reading a direction from one face}\label{sec:read}
+
+The same gap controls a statistical question. One observes an
+exit mask or its planar inversion. How well can the two be
+distinguished without knowing which maximizing law was used?
+
+On an $n$ by $n$ torus put $q=n^2$, $K=K_+$, and write $J$
+for inversion about the centre of the observed square. This
+is inversion at the origin followed by a translation. For a nonnegative
+unit entrance vector $f$ let
+\[
+ b_f=\norm{K^{\mathsf T}f}_2>0,\qquad
+ \pi_f(y)=(K^{\mathsf T}f)_y^2/b_f^2.
+\]
+Since $JKJ=K^{\mathsf T}$, the matrix $K^2J$ is symmetric
+and entrywise nonnegative. The Rayleigh principle gives
+the exact identity
+\begin{equation}\label{eq:affinity}
+ \frac{\norm{K^2}_2}{\norm K_2^2}
+ =\max_f \frac{b_f^2}{\norm K_2^2}
+                \sum_y\sqrt{\pi_f(y)\pi_f(Jy)} .
+\end{equation}
+By reflection the log of the left side divided by $q$
+tends to $-4g$. Thus nearly optimal inputs have exponentially
+small affinity with the inverted output whenever $g>0$.
+A single local statistic suffices at this rate.
+
+\begin{theorem}\label{thm:read}
+For $g>0$ and every $\epsilon>0$ there is an inversion-odd
+function $\psi$ of finitely many bits and a sequence of
+inversion-invariant events $G_n$ read from the mask with
+\begin{equation}\label{eq:read}
+  \Pr(G_n)\longrightarrow1,\qquad
+  \limsup_n q^{-1}\log\Pr\{G_n,\ \bar\psi_n(Y)\le0\}
+                       \le -4g+\epsilon .
+\end{equation}
+Here $\bar\psi_n$ averages translates in the square, omitting
+a fixed symmetric margin to fit the test. The bound holds
+in the following settings.
+\begin{enumerate}
+\item For arbitrary nonnegative weights take $Y\sim\pi_f$
+with any sequence of inputs satisfying
+$\log(\norm K_2/b_f)=o(q)$. One takes $G_n$ certain.
+\item Take the exit of a stationary maximizing positive layer,
+even one varying with $n$. Again $G_n$ is certain for the
+supports in Theorem~\ref{thm:minimality}. For the supports
+in Theorem~\ref{thm:modmin}, require that all but a fraction
+$\delta$ of the $l$-squares contain a mark as defined there,
+with bits reversed for complements.
+\item At an exact degree and $0<r<1$ take a stationary
+layer maximizing at $r$, with $g(r)$ and a test chosen at $r$.
+Require that the observed density of ones be within $\delta$
+of $r$.
+\end{enumerate}
+The constants $\delta>0$ and $l<\infty$ may depend on the
+weights, the sector and $\epsilon$.
+\end{theorem}
+
+\begin{proof}
+Choose $\psi$ by \eqref{eq:dual} so that
+$\mathcal B(L)-\E_L\psi(Y)\le p_\ta+\epsilon/8$
+for all stationary positive layers. In the first case put
+\[
+            P(\ell)=w(\ell)f(x)\sqrt{\pi_f(y)}/b_f
+\]
+on torus fillings. Its exit has law $\pi_f$. For stationary
+layers take the window of Section~\ref{sec:components},
+measuring the statistics inside a symmetric inset of one
+cell to avoid the omitted corners. Condition on the event
+$A$ in \eqref{eq:read} of positive probability. This gives
+$Q_n$ of relative entropy $-\log P(A)$, already paid in
+full by the exit marginal. Consequently
+\begin{equation}\label{eq:readcost}
+ \E_{Q_n}\log Z\le B_W(Q_n)+\tfrac12\log(1/P(A)),
+\end{equation}
+where $B_W$ is the sum of the first three terms on the
+right of \eqref{eq:robust-finite}. For the torus use $Z=b_f$
+and take logs directly, dropping minus half the relative
+entropy of the entrance with respect to $f^2$. Otherwise
+use $Z=Z_{\mathcal C}$ and \eqref{eq:robust-finite}.
+
+In the first two cases $\log Z\ge(2p_\alt-\epsilon/8-o(1))q$
+on $G_n$, by reflection, \eqref{eq:lift} or \eqref{eq:pack}
+with $\delta$ small. Along any convergent subsequence of
+rooted averages the limit $Q$ satisfies $\E_Q\psi(Y)\le0$.
+Thus $\limsup B_W(Q_n)/q\le B(Q)\le 2p_\ta+\epsilon/4$
+as in Lemma~\ref{lem:component}. This proves the error bound.
+
+At fixed $r$ use a supporting activity and the dual test
+at $r$. First let the tolerance tend to zero. In every
+component the counts are fixed, so the split activity
+cancels from \eqref{eq:pointwise}. Lemma~\ref{lem:room}
+now gives $\log Z\ge(2p_\alt(r)-o(1))q$ at zero field.
+The limiting law has mean $r$ and the same proof applies.
+The slack in $\epsilon$ gives a fixed positive tolerance
+by contradiction along a diagonal sequence.
+
+It remains to check the probabilities of $G_n$.
+For the four supports using marks every maximizing layer
+is active almost surely. Indeed, by ergodic decomposition
+each component maximizes, and the absence of anchors
+would imply $B\le2p_\cub$ by Lemma~\ref{lem:inactive} or
+by full occupation. Each face therefore has a mark almost
+surely. Compactness gives a fixed $l$ for which the chance
+of no mark in an $l$-square is below $\delta/2$ uniformly,
+by monotone convergence of continuous probabilities.
+
+In either case, if failure had probability bounded away
+from zero along a subsequence, condition on that failure
+and average over roots. For the density test take just one
+side of the deviation. Any limiting law is dominated by
+a fixed multiple of a limiting maximizing law by stationarity.
+It is stationary and hence maximizing too, by affinity
+(at a supporting activity for the fixed degree).
+Its expected frequency of squares without a mark, or its
+mean occupation, contradicts respectively the choice of
+$l$ or uniqueness of the mean.
+\end{proof}
+
+Inversion changes the sign of the statistic. Thus the
+estimate controls errors in both directions, including ties.
+For all 25 strict binary rules the torus bound is
+unconditional. On infinite planes 18 require no restriction,
+four use marks and three use the density. No exponential
+bound on the probability of declining to decide is asserted.

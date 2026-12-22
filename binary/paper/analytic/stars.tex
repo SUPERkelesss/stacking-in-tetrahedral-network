@@ -1,0 +1,109 @@
+\section{A three-site test by inclusion and exclusion}\label{sec:stars}
+
+We illustrate the surface theorem with a short test using only
+positive probabilities. It treats a matching and a covering
+constraint in the same way.
+
+\begin{proposition}\label{prop:rankone}
+For $\word{01}$ and $\word{0123}$ and their complements,
+$p_{\tau}<p_{\alt}$.
+\end{proposition}
+
+\begin{proof}
+Assume equality. Use Theorem~\ref{thm:root} at the middle of
+$++$ with a large window and an extra lateral collar. We may
+vary the entrance only in the window, keeping the rest fixed.
+In rule $\word{01}$ take the reference entrance identically one
+there, and in $\word{0123}$ take it identically zero. Each is
+feasible whenever the original data are, by clearing incident
+horizontal edges if needed. The collar lets us clear them
+without touching the wall. For either side the relative weight
+of flipping the reference bits on $S$ is the same number
+$\sqrt{p_z(x^S)/p_z(x^\varnothing)}$.
+
+In the first model a flip permits the site to use one horizontal
+edge. In the second it forbids the three horizontal edges from
+being simultaneously occupied. Taking the subset difference
+over $S\subseteq T$ isolates, respectively, the contribution
+where every site in $T$ uses a horizontal edge and, up to
+$(-1)^{|T|}$, the reference probability that every site in $T$
+uses all three. These quantities must agree in the two readings.
+For the three roots $T=D$, the positive reading has one shared
+neighbour and six private ones. The negative reading has three
+pairwise shared neighbours and three private ones. All tests
+below are made well inside the window. See Figure~\ref{fig:triangles}.
+
+\input{incidence}
+
+\paragraph{Matchings.}
+In the reference law every relevant $V$ is a leaf on a vertical
+edge. Write $C(J)$ for the probability that the leaves indexed
+by $J$ are all unmatched. The isolated contribution is
+$\sum_f C(f(T))$, summed over injective choices $f$ of a
+neighbour for each root. This follows by removing the chosen
+edges. There are $27-9+2=20$ choices in the first geometry
+and $27-9=18$ in the second. We use the following bounds,
+valid also when other leaves have been required unmatched:
+\begin{equation}\label{eq:leaf}
+ 19/28\ \le\ \Pr(\text{a specified leaf is unmatched})
+ \ \le\ 1046/1465 .
+\end{equation}
+Here and below a bound for each feasible wall persists under
+mixing, including after conditioning on earlier leaves.
+
+To check \eqref{eq:leaf}, delete leaves required unmatched.
+The monomer recursion $m_G(v)=(1+\sum_{u\sim v}m_{G-v}(u))^{-1}$
+is exact. Start at the queried leaf at depth zero.
+The other end at depth one has three children. Each depth-two
+vertex has two children with optional leaf and one ordinary
+child. Every non-leaf child at depth four has three children
+at depth five, each of which has at least two non-leaf children.
+These statements follow by alternating the two sublattices.
+Girth at least six ensures that no deleted ancestor removes
+a required child through depth five. Every non-leaf message
+after a parent deletion lies in $[1/4,1]$, so depth five gives
+$[1/4,2/3]$ and depth four gives $[1/3,4/7]$. Putting the two
+optional leaves both absent or both present, depth two lies
+between the values
+\[
+ z(x,i)=\left(1+\frac{2}{1+i+2x}+\frac1{1+3x}\right)^{-1},
+ \qquad (x,i)=(1/3,0),\ (4/7,1).
+\]
+Applying $z\mapsto(1+1/(1+3z))^{-1}$ gives \eqref{eq:leaf}.
+
+Average translated singleton tests over an increasing inner
+square. The two mean unmatched probabilities agree up to $o(1)$,
+since each site is counted three times away from the boundary.
+Call the common subsequential limit $c>0$. In each triple
+choose the first image, then condition twice. Averaging the
+translated triple tests gives a lower bound $20c(19/28)^2$
+on one side and an upper bound $18c(1046/1465)^2$ on the
+other. The first is strictly larger.
+
+\paragraph{Forbidding four occupied edges.}
+In the reference law the roots impose no horizontal constraint.
+Given the next vertical mask $y$, the three incident horizontal
+bits at each relevant $V$ are independent fair bits conditioned
+only to avoid $111$ if $y_j=1$. Different stars are independent.
+Thus the probability that all nine queried edges occur equals
+\[
+ 2^{-9}\E\prod_{j:k_j>0}
+       \left(1-\frac{2^{k_j}-1}{7}y_j\right),
+\]
+where $k_j$ is the number queried at $j$. Conditional on the
+other vertical bits the odds of $y_j=1$ lie in $[49/64,7/8]$.
+Indeed the lower star contributes $7/8$. At the upper endpoint
+the additional constraint costs a factor between $7/8$ and one,
+since deleting an occupied edge is always legal. Equivalently
+each of its three other bits is at most fair even given the
+others. Use a prism at least two layers deep.
+Thus the conditional probability lies in $[49/113,7/15]$.
+Successively conditioning the nonnegative factors, the first
+geometry gives at most
+\[
+ (1-49/113)(1-7/113)^6
+ < (1-3/15)^3(1-1/15)^3 ,
+\]
+the lower bound for the second, after dropping $2^{-9}$.
+This is again impossible.
+\end{proof}

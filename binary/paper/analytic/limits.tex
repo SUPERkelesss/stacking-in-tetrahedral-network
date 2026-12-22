@@ -1,0 +1,72 @@
+\section{Closing boxes}\label{sec:close}
+We supply the boundary estimates used in Section~\ref{sec:frame}.
+They hold for all nonzero nonnegative weights.
+
+\subsection{Free boxes and changes near the boundary}
+In a free box give the two halves of every cut edge independent bits and unit prices. For a fixed word of period \(b\), the normalized log sum over rectangles of height divisible by \(b\) converges to its infimum. Indeed, cutting can only increase the sum. Tile by translates of any one rectangle, leaving a vanishing fraction of cells with bounded log cost. A lower bound linear in volume follows by occupying any \(i\) of the four labelled perfect matchings with \(w_i>0\). The periodic sum is at most the free sum.
+
+If \eqref{consecutive} holds, complement all bits if necessary so \(k=0\) or \(1\). In cells on the outer frame (at least one extreme coordinate), set the same-cell edge to \(k\). Set wrap edges to zero. Of the other edges along each coordinate retain those whose two transverse coordinates are interior, setting the rest to zero. Interior vertices are unchanged. At a frame vertex at most one edge besides the same-cell edge can remain occupied. The map to periodic configurations changes at most \(O(q+H(L_1+L_2))\) bits. Both its multiplicity and the weight ratio are bounded by the exponential of a constant times this area. This comparison is uniform in the word. Also every pair of vertical masks can be joined through one layer, by occupying \(k\) whole horizontal matchings.
+
+On support contained in \(\word{04}\) each connected piece has constant bits. The free box is connected, so the limit is the logarithm of the largest weight present, independently of the word.
+
+\subsection{Closing with a conserved residue}\label{residue}
+The remaining supports of size at least two are
+\[
+ \word{02},\word{24},\word{024},\word{13}\quad (m=2),\qquad
+ \word{03},\word{14}\quad (m=3).
+\]
+The charge of a vertical mask is its population modulo \(m\). For a cut normal to a horizontal axis, weight each row population by the sign \(\sigma_j\) before summing. A strip with periodic transverse coordinates can connect only equal charges, by subtracting the sums of the \(U,V\) degrees.
+
+\begin{lemma}\label{cap}
+For each of these supports there is a \(B<\infty\) such that through any strip of thickness at least \(B\) every two equal-charge faces can be joined. The transverse periods must be sufficiently large. The bound is uniform over layer signs.
+\end{lemma}
+\begin{proof}
+For parity use a single plane. Its three tangential directions give a path visiting every vertex once. Visit a row by alternating the same-cell direction with the row direction, starting at \(U\) and ending at \(V\), then move along the third direction into the next row. Row orientation may vary with height. Set off-path tangential edges to zero and determine the path bits successively by the vertex parities. The last vertex works by the charge condition. At most three bits can be occupied at a vertex, which suffices for \(\word{02},\word{024},\word{13}\). Use complementation for \(\word{24}\).
+
+For modulus three it suffices to treat \(\word{03}\). Call a zero tangential edge a hole. A normal bit zero requires zero or three holes at its vertex, a bit one exactly one hole. Putting holes only on same-cell edges copies a mask. We extend the construction of \cite{Seven} to arbitrary signs.
+
+In each plane choose rows along a horizontal coordinate. Call the two types of endpoints in a row inlet and outlet according to which normal face they meet. From inlet to outlet the two within-row displacements are zero and a common unit step. For a horizontal normal this step is \(-1\) even in a negative row, since inlet and outlet then exchange types. For a vertical normal it is \(-\sigma_j\). In the latter case, for any required number \(N\) of active planes choose \(N\) planes of a common sign among the first \(2N\). Use identity transmission elsewhere.
+
+With no holes between rows a particle (a bit one) may stay or take the unit step provided destinations are distinct. Thus disjoint neighbouring swaps within rows take two planes up to a common translation. First perform forward moves into vacancies, then translate every particle by one step except those making a backward move in the translated coordinates. This realizes all disjoint swaps in either direction. Use a fixed number of such rounds to permute any row segment of bounded length, padding with empty swaps. All translations are prescribed in advance and the target can be shifted back accordingly.
+
+Consider next two adjacent row segments of length \(L\) between 3 and 10. Make just one hole on a bond between them at an interior column. At an inlet endpoint this changes its row population by \(-1\) or \(+2\). For the first move place a one there. For the second place zeros there and at the other destination of the two within-row holes. All other particles use zero displacement. Both moves are possible whenever the final population is in range. At an outlet endpoint read the construction backwards, giving \(+1\) or \(-2\). The row preparations are independent. Replace the count \(k\) by \(L-k\) on each row having an outlet endpoint. In the two transformed coordinates the moves are independently \(-1,+2\), and their difference modulo three is the signed charge up to sign and a constant. Indeed, equal endpoint types occur precisely for opposite signs of neighbouring rows in a lateral strip.
+
+The walk on \([0,L]\cap\Z\) with steps \(-1,+2\) is strongly connected, and each state lies on a three-step loop (use three consecutive states). Durations between specified endpoints are fixed modulo three. The two walks can therefore be synchronized for any equal-charge pair of populations. Row permutations finish the operation. In a rectangle of side lengths 3 to 10, adjust rows successively in adjacent pairs, leaving the residue in the next row and finishing with the last pair. Only boundedly many operations are required.
+
+Partition each transverse coordinate into intervals of length 3 to 5 and order the rectangles along a serpentine path. If input and target charges are \(a_i,b_i\), put \(t_0=0,\ t_i-t_{i-1}=a_i-b_i\) modulo three. The last \(t_i\) is zero. In each rectangle use three disjoint pairs of cells to store \(-t_{i-1},t_i,b_i\) with all other cells empty. Two cells of any signs realize every residue. Cancel neighbouring opposite contributions by rewriting the corresponding two-rectangle unions, first on odd path edges and then on even ones. Each union is a rectangle of side lengths at most 10. Finally rewrite each block to its target. Each pass has bounded duration with common swap periods and separate periods for cross-row holes. Unused periods copy the bits in the moving coordinates. This proves the uniform bound.
+\end{proof}
+
+Embed a slightly smaller free box in the desired torus. Close the axes in order \(z_1,z_2,j\), reserving bounded collar widths at least \(B\) and using a multiple of \(b\) vertically. At the first two steps extend still free transverse coordinates temporarily to tori with extra rows. Use the given signs and enough extra positions to balance the two charges, fill the strip and cut away the auxiliary rows. At the last step charge balance is automatic by the degree sum. All old bits are retained. The weight cost is at most exponential in the boundary area, proving equality of the free and periodic limits.
+
+\subsection{Exact degrees and matching of means}\label{exact}
+For support \(\{i\}\), \(1\le i\le3\), divide out the factor \(w_i\) at every vertex. The following argument works with any set of edges cut into pairs of slots. For each pair \(X_e,Y_e\) give its two bits the joint price \(\exp(\lambda_e(X_e-Y_e))\). Write \(Z_{\rm cut}(\lambda)\) for the resulting sum before joining \(r\) pairs.
+\begin{lemma}\label{glue}
+For exact degrees on a bipartite graph,
+\[
+ Z_{\rm joined}\ge 2^{-r}\inf_{\lambda\in\R^r} Z_{\rm cut}(\lambda).
+\]
+Given any law $\nu$ before joining with $\E_\nu X_e=\E_\nu Y_e$ for each pair, there is a joined law with all individual edge and slot means unchanged and entropy at least $\HH(\nu)-r\log2$.
+\end{lemma}
+\begin{proof}
+Keep arbitrary positive individual prices on the other slots and edges. In two independent samples condition on the sums of their bits at every edge and slot. At each vertex the disagreements split equally between the two colours indicating which sample occupies the edge. Pair opposite colours uniformly there. The number of pairings is the factorial of half the disagreement degree, independent of the colouring. Given the resulting paths and cycles their alternating colourings are independent fair choices, since the product of prices is fixed.
+
+Complement the bits at free \(U\)-ends. Differences of the two samples at distinct recoded slots now have nonpositive expected product. It is zero on different paths and nonpositive on the same path by alternation and bipartiteness. Hence the two recoded indicators have nonpositive covariance. For the four weights \(A,B,C,D\) in order \(00,01,10,11\) this means \(AD\le BC\). Joining retains \(B+C\), while minimizing over the price of this pair gives \(B+C+2\sqrt{AD}\le2(B+C)\). Iteration proves the first assertion, with arbitrary additional log prices $t$ on all joined and unjoined bits (charge one copy of a bit to be joined). Write $p$ for the prescribed vector of means. The entropy bound for the cut sum gives
+\[
+ \log Z_{\rm joined}(t)-t\cdot p\ \ge\ \HH(\nu)-r\log 2 .
+\]
+Its infimum in $t$ is the maximum joined entropy with means $p$. Indeed that maximum, extended by $-\infty$ outside the feasible polytope, is closed and concave by compactness and mixing. The log sum is its dual by the finite entropy variational principle. Biconjugation proves the claim, including feasibility on the boundary.
+\end{proof}
+
+For a fixed word call a law stationary if invariant under horizontal translations and translations by a period in height. Its entropy per vertex is computed from the four bits issued by each \(V\), divided by two per cell. The free limit is the maximum stationary entropy per vertex. Here are details also useful for constrained limits. Restriction gives one inequality by entropy subadditivity and tiling. Conversely take uniform free fillings and average their origins over horizontal cells and period starts. Extract a local limit, ignoring the vanishing fraction of origins near the boundary. The limit is stationary and legal. For a fixed test rectangle made of whole periods, tile the large box and average over offsets aligned to the period. Subadditivity and concavity bound the limiting normalized entropy from above by the entropy of the limit on that rectangle divided by its vertex count. Omitted boundary slots and partial rectangles cost a vanishing fraction for each fixed test size. Taking the infimum over test rectangles proves the claim. The same upper bound works for laws on tori or slabs with diverging dimensions.
+
+Restrict a maximizing stationary law to a rectangle made of whole periods. Each pair of opposite slots to be joined has equal means. Lemma~\ref{glue} yields equality of periodic and free limits. Restore \(\log w_i\) per vertex.
+
+The variational formula also holds with arbitrary nonnegative
+weights. Take the free law proportional to weight in the rooting
+argument and add the linear term for the expected log vertex
+weight, which is bounded on legal patterns. For all supports
+the free infimum gives upper semicontinuity in the weights.
+The reverse bound follows from $w'\ge(1-\varepsilon)w$ near
+$w$. This proves continuity, even at every support change.
+
+\input{blocks}
