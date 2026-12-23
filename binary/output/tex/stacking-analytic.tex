@@ -56,7 +56,7 @@
 \vspace{5pt}
 {\large From a common surface law to strict pressure inequalities\par}
 \vspace{8pt}
-{\small Research draft\quad$\cdot$\quad 21 December 2026}
+{\small Research draft\quad$\cdot$\quad 23 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -3062,7 +3062,7 @@ start the pairs with the next sign.
 \section{The remaining binary rules}\label{sec:finite}
 
 We state the exact uses of the supplementary estimates
-\cite{Supplement}. Apart from the final strip argument they
+\cite{Supplement}. Apart from the six-layer argument they
 are applications of the same surface theorem. Bounds on
 moments and odds below are local. They are not numerical
 lower bounds on $g$.
@@ -3121,8 +3121,8 @@ The paired honeycomb estimate in \cite{Supplement} gives,
 for some $\eta>0$ uniform in the far mask, under small
 product perturbations,
 \[
-         \widehat m(D)\ge \eta,\qquad
-         \widehat m(-D)\le -\eta
+         \widehat m(D)\ge36\cdot10^{-6}+\eta,\qquad
+         \widehat m(-D)\le36\cdot10^{-6}-\eta
 \]
 with fixed positive lateral prices.
 
@@ -3182,18 +3182,24 @@ powers and joint limits, gives
 The six signs in the trace are $++-+--$. The supplementary
 estimates give
 \[
-  p_\alt>p_0+5.229\cdot10^{-6},\qquad
+  p_\alt>p_0+5.2296\cdot10^{-6},\qquad
     U_C<p_0+5.222\cdot10^{-6}.
 \]
 The first uses a trial tensor on each side of a single
-layer. The same honeycomb norm estimate used for $\word{02}$
-bounds the error after keeping 95 graphs up to translation.
+layer. Compress chains of degree two and sum the possible
+interiors by the exposed-site estimate as for $\word{02}$.
+Counting outside polygons by their total turning then
+bounds the error after keeping four types of graphs.
 The second uses the residue modulo three on a six-layer strip.
-At a site with at most one neighbour in the deviation set,
-the other three incident dual edges already connect all
-four dual vertices. Summing the label there preserves
-the contour support and bounds all such contours at once.
-Thus $g\ge p_\alt-U_C>7\cdot10^{-9}$
+Here too one sums the interior first. Choose the two
+boundary vectors at a fixed point, so a cell with three
+exposed sides contributes zero. After a local estimate
+only the outside polygon remains. The four headings form
+a cycle, and its net flow is one across each link. This
+turning constraint reduces the infinite polygon estimate
+to a trace of four two-by-two matrices, with a separate
+contraction for a short list of shapes.
+Thus $g\ge p_\alt-U_C>7.6\cdot10^{-9}$
 for $\word{03}$ and $\word{14}$.
 
 \paragraph{Conclusion.}
@@ -4150,8 +4156,12 @@ Orient edges from $V$ to $U$ and use an entire word period as one
 vertical cell. We need only a connected, finite-range periodic
 graph over $\Z^d$, $d\ge2$, with finitely many vertex and edge types. Write
 $z_a$ for the cell displacement of edge type $a$.
-A flow has the prescribed divergence at every vertex, with values
-between zero and its capacity.
+An edge carries a number between zero and its capacity.
+Divergence is outflow less inflow. Throughout this appendix the
+prescribed divergence is fixed under translations of the chosen
+cell, independently of the scale. If necessary choose a common
+period cell \emph{before} defining the edge types and testing
+their weak limits.
 
 \begin{lemma}[Interior replacement]\label{lem:patch}
 Let $f$ be an integral flow of capacity two and divergence $2b$,
@@ -4161,16 +4171,39 @@ to constants $h_a\in(0,2)$. For any two nested rectangular boxes
 with positive separation, at all sufficiently large scales $N$
 one can change $f$ inside the larger scaled box so that all edges
 touching the smaller one are even. Divergences and capacities
-are preserved. More generally two sequences of flows of the same
-capacity one or two and the same prescribed divergences, with a
-common constant strictly interior weak limit in the intervening
-shell, can be joined there, keeping the outer one outside and
-the inner one inside. In the latter assertion fractional flows
-and fractional fillings are allowed.
+are preserved.
+
+More generally let $f^O_N,f^I_N$ have the same capacity, one or
+two, and the same fixed divergence $b_*(v)$ at every translate
+of vertex type $v$. Suppose that, in the open shell between the
+boxes, they converge weakly by edge type to a common constant
+vector $h$ strictly inside the capacity bounds. For large $N$
+they can be joined in the shell, keeping the outer flow outside
+and the inner flow inside. The filling can be integral for
+integral data. Fractional data admit a fractional filling.
+For this local statement it suffices that the flows be feasible
+on the larger box with its incident edges.
 \end{lemma}
 
 \begin{proof}
-First choose periodic binary flows $U_N$ of divergence $b$, of
+We first explain the role of the divergence hypothesis.
+Test the equation for a fixed vertex type against a smooth
+function compactly supported in the open shell. Translating
+an incoming edge by its fixed displacement changes the rescaled
+test by $O(N^{-1})$. In the limit, for each type $v$,
+\[
+ \sum_{a:\,\mathrm{tail}(a)=v}h_a
+ -\sum_{a:\,\mathrm{head}(a)=v}h_a=b_*(v).
+\]
+Consequently the periodic extension of $h$ has exactly the
+prescribed divergence. In particular $f^i_N-h$ is divergence
+free at every vertex, for $i=I,O$. Equality of two arbitrary
+divergence fields alone would only give this for their difference.
+In the degree-$k$ application the two types have demands $k,-k$,
+doubled when two configurations are superposed.
+
+To deduce the first assertion from the second, choose periodic
+binary flows $U_N$ of divergence $b$, of
 period $o(N)$ and with type means tending to $h/2$. Indeed $h/2$
 is a flow in the one-cell polytope by averaging the divergence
 equations. This polytope is integral by the incidence matrix
@@ -4272,7 +4305,7 @@ boundary. This contradicts negativity and proves the lemma.
 \section*{Data and proof status}
 All numerical endpoints used as bounds are rationals.
 The supplementary source archive includes the finite checks,
-the saved search record and the replay instructions. Separate scripts
+the local prices and the replay instructions. Separate scripts
 audit the hand inequalities, small boxes and exchange constructions.
 The new arguments and their combination have not been formally
 verified. OpenAI Codex contributed to the mathematical

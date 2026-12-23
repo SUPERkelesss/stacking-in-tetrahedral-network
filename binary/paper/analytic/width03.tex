@@ -1,0 +1,286 @@
+\section{An arbitrary opposite mask on a strip of width two}
+
+Take the $2\times n$ rectangle, with both short and long sides
+free. Write $K$ for its positive layer matrix, with rows $X$
+and columns $Y$. The negative matrix is $K^{\mathsf T}=JKJ$,
+where $J$ reverses both coordinates. For a nonempty word $w$
+let $K_w$ denote its ordered product and put
+\[
+ p_w(n)=\frac{\log\rho(K_w)}{4n|w|},\quad
+ p_w^{(2)}=\lim_{n\to\infty}p_w(n),\quad
+ d(w)=\frac{\#\{i:w_i=w_{i+1}\}}{|w|},
+\]
+where the last count is cyclic. Thus $p_w(n)$ takes the
+height limit first and counts per vertex. Each layer matrix
+has diagonal entries at least one. Fill the two non-cell
+horizontal slots at every vertex and give the same-cell edge
+the complement of the common vertical bit. Cutting the long
+direction into two pieces gives entrywise domination by the
+tensor product of the two open matrices. This persists under
+multiplication, so subadditivity proves existence of the limit.
+
+\begin{theorem}\label{thm:width}
+Let $\alt=+-$ and $\ta=++--$. For either binary rule
+$\word{03}$ or $\word{14}$,
+\[
+    p_\alt^{(2)}-p_w^{(2)}\ \ge\
+       d(w)\big(p_\alt^{(2)}-p_\ta^{(2)}\big),
+           \qquad p_\alt^{(2)}>p_\ta^{(2)} .
+\]
+In particular the only periodic maximizers on this strip
+are the alternating words. The opposite mask in the local
+test below can be chosen separately in every row.
+\end{theorem}
+
+The proof is for $\word{03}$. Complementing all bits
+including the free stubs proves the other case. We first
+give the separation at one row, then explain how to use
+it in an operator norm. A separation for a freely summed
+entrance alone would not give a norm estimate.
+
+\subsection{Two matrices on the positive subspace}
+
+Number the two sites of a row $0,1$ from left to right.
+Encode the entrance by $x=X_0+2X_1$ and the exit by
+$y=i+2j=Y_0+2Y_1$. A row takes a pair of incoming longitudinal
+bits $b=(b_0,b_1)$ to outgoing bits $o=(o_0,o_1)$. Encode
+these states by $2b_0+b_1$ and $2o_0+o_1$. With
+$w(k)=\ind_{\{0,3\}}(k)$ its four-by-four matrix is
+\[
+ T_{x,y}(b,o)=
+ \sum_{a_0,a_1,l_0,l_1,l_2}
+ \prod_{k=0,1} w(X_k+b_k+l_k+a_k)
+               w(Y_k+o_k+l_{k+1}+a_k).
+\]
+Here $a_k$ is the same-cell bit and $l_0,l_2$ are free
+lateral bits. Let $M_y=\sum_x T_{x,y}$ and
+$H_y=T_{1,y}-T_{2,y}$. These give the denominator and
+the insertion $X_0-X_1$, respectively.
+
+Set $\phi=(1+\sqrt5)/2$, and for $t=\phi,1-\phi$ write
+$J_t=I_2\otimes(1,t)^{\mathsf T}$. Direct contraction gives
+\begin{align}
+ M_yJ_t&=J_t\,t^j L_i(t),&
+ J_t^{\mathsf T}H_yJ_t&=t^j N_i(t),\label{eq:goldstrip}\\
+ L_0(t)&=\begin{pmatrix}1&t\\1&2t\end{pmatrix},&
+ L_1(t)&=\begin{pmatrix}t&t^2\\2t&t+2\end{pmatrix},\notag\\
+ N_0(t)&=\begin{pmatrix}-t^2&t^2\\1&1-t\end{pmatrix},&
+ N_1(t)&=\begin{pmatrix}t^2&1-2t\\1-t&1\end{pmatrix}.\notag
+\end{align}
+For instance summing the right stub at $V(1)$ leaves
+$I_2$ or $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$
+according to $j$. Its action on $(1,t)$ gives $t^j(1,t)$.
+At $U(1)$ the entrance sum gives the three-slot tensor
+$(1,0,1,1)$ indexed by the number of ones. Contracting one
+leg against $(1,t)$ leaves $(1,t)^{\mathsf T}(1,t)$, since
+$t^2=1+t$. The remaining column gives the displayed matrices.
+The two subspaces in \eqref{eq:goldstrip} are orthogonal.
+
+\begin{lemma}\label{lem:widthrow}
+Use 129 successive rows, with both longitudinal end states and
+every exit bit prescribed. Under the uniform law on fillings,
+summing all entrance bits,
+\[
+           \E(X_0-X_1)_{\rm middle}\ \ge\ c,\qquad c=3/10000 .
+\]
+For the negative layer the expectation is at most $-c$.
+\end{lemma}
+\begin{proof}
+First keep just $J_\phi$ on both sides of the middle row.
+Write $(1,r)$ and $(1,s)^{\mathsf T}$ for the resulting left
+and right vectors in two dimensions, up to positive factors.
+The endpoint vectors project to positive multiples of
+coordinate vectors. Multiplication by $L_i=L_i(\phi)$ updates
+the ratios by
+\[
+\begin{array}{c|cc}
+ i&r\ \text{from the left}&s\ \text{from the right}\\ \hline
+ 0&\phi(1+2r)/(1+r)&(1+2\phi s)/(1+\phi s)\\[2pt]
+ 1&(\phi^2+(\phi+2)r)/(\phi+2\phi r)&
+       (2\phi+(\phi+2)s)/(\phi+\phi^2s).
+\end{array}
+\]
+Starting at $[0,\infty]$, the first two left intervals are
+$[\sqrt5/2,2\phi]$ and a subinterval of $[1.18,2.86]$.
+On the right they are $[1,2]$ and a subinterval of
+$[1.52,1.77]$. A third step enters the invariant rectangle
+\[
+                 7/6\le r\le17/6,\qquad 3/2\le s\le7/4 .
+\]
+These bounds follow by substitution at the endpoints.
+The ratio for the middle row in the positive subspace is
+\[
+ \frac{(1,r)N_i(\phi)(1,s)^{\mathsf T}}
+      {(1+\phi^2)(1,r)L_i(\phi)(1,s)^{\mathsf T}}>\frac4{10000}.
+\]
+Indeed the numerator minus the proposed multiple of the
+denominator is bilinear. The four corner ratios in increasing
+lexicographic order of $(r,s)$ exceed respectively
+$.037,.044,.020,.021$ for $i=0$ and
+$.005,.00040,.016,.015$ for $i=1$. One can use
+$1.61803398<\phi<1.61803400$ throughout.
+
+To control arbitrary end states, normalize each $J_t$ by
+$\sqrt{1+t^2}$. Entrywise the absolute values of the negative
+root matrices are at most their positive counterparts. In
+column two the ratio is at most $\phi^{-2}$, and the same
+holds throughout $L_1$. For two successive rows the ratio
+is at most $(1+\phi^{-2})/2<.7$ in every entry. Indeed the
+second intermediate index contributes at least half the
+positive product, since column two dominates column one
+in the first matrix and row two dominates row one in the
+second. The scalars $t^j$ preserve this bound.
+The ratios of absolute coordinates of the two normalized
+basis vectors are at most $\phi$. Thus in the original
+four coordinates each vector reaching the middle row
+differs from its positive projection by a relative error
+at most $3(.7)^{32}<.00004$. The two endpoint factors
+together change each nonnegative contribution by a
+relative error less than $.000081$. Since $|H_y|\le M_y$
+entrywise, the resulting ratio is at least
+$(.0004-.000081)/(1+.000081)>c$. Reflection gives the
+negative-layer assertion.
+\end{proof}
+
+\subsection{From a signed mean to a norm gap}
+
+We need a support check for two independent fillings whose
+entrances agree. Fix the two exit words on a block of
+$B=7+129+7=143$ rows, and fix both end states for each
+filling. Call the middle 129 rows the core.
+
+\begin{lemma}\label{lem:widthsupport}
+If the entrances can be made equal on both seven-row ends
+of the block, they can be made equal throughout the block.
+This holds in either direction of the layer.
+\end{lemma}
+\begin{proof}
+For a positive layer, six consecutive rows with $x=3$
+reach all three states $1,2,3$ from any starting state,
+whatever the exits. To check this, the four entries in
+a row of the next table list the successor sets from
+states $0,1,2,3$. Strings denote sets.
+\[
+\begin{array}{c|cccc}
+ y&0&1&2&3\\\hline
+ 0&3&2&3&12\\
+ 1&1&03&13&023\\
+ 2&23&3&23&013\\
+ 3&01&123&0123&123
+\end{array}
+\]
+Taking unions and discarding supersets, the successive
+lists of minimal reachable sets are
+\[
+ (1,2,3),\quad(2,3),\quad(3,12),\quad
+ (013,23,12),\quad(013,23),\quad(123).
+\]
+In particular, one may keep $x=3$ up to the last row.
+There the possible $x$ from a predecessor in $123$ to a
+given final state are as follows.
+\[
+\begin{array}{c|cccc}
+ y&0&1&2&3\\\hline
+ 0&1&23&23&0123\\
+ 1&23&0123&0123&0123\\
+ 2&23&123&0123&0123\\
+ 3&0123&0123&0123&0123
+\end{array}
+\]
+Allowing predecessor zero adds only the digit zero to
+the entries $1$ and $123$. Thus two entries intersect
+whenever their enlarged sets do. Use the common last
+entrance and the two required predecessors. This proves
+the claim. Reversing both coordinates interchanges the
+ends and proves it for the negative layer.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+The following change of metric works for any pair of
+opposite local tests with the support property of
+Lemma~\ref{lem:widthsupport}. On the $m=4^{129}$ core
+entrances let $f$ be the difference of the two bits in
+the middle row. Put
+\[
+ G=f\mathbf1^{\mathsf T}+\mathbf1 f^{\mathsf T},\qquad
+ A=I-\epsilon G .
+\]
+Take $\epsilon>0$ sufficiently small, independently of
+$n$. Then $A$ is positive definite and
+$A^{-1}=I+\epsilon G+E$ with $|E_{ij}|\le8m\epsilon^2$
+for $2m\epsilon\le1/2$, by the geometric series.
+
+For the fixed data of Lemma~\ref{lem:widthsupport} let
+$U$ count pairs with identical entrances and $V$ count
+pairs agreeing just on the two ends, with no restriction
+in the core. Replace the identity pairing on the core
+by $A$ for the positive layer. For fixed states at the
+ends of the core the inserted $G$ contributes the sum of
+the two signed means times the product of the two counts.
+This is at least $2c$ times that product by
+Lemma~\ref{lem:widthrow}. For two negative layers use
+$A^{-1}$, with the reversed bound on the signed means.
+After summing the common end bits and states, in either
+case the changed count $U'$ satisfies
+\[
+          U-3\epsilon V\le U'\le U-c\epsilon V
+                           \le(1-c\epsilon)U
+\]
+if $8m\epsilon\le c$. If $U=0$ then $V=0$ by the support
+lemma. Otherwise $U\ge1$, and $V\le2^{20B}$ by counting
+at most ten bits per row per copy. Thus $U'\ge0$, for
+example with $\epsilon=2^{-20B-10}$. This sign check
+allows the changes in disjoint blocks to be multiplied.
+
+Use $a=\lfloor n/B\rfloor$ disjoint blocks. Let $W$ be
+the tensor product of $A$ on their cores and identities
+elsewhere. For fixed exit words, first sum over the
+common entrances in each block with its four longitudinal
+states fixed. The remaining contractions are nonnegative.
+We obtain entrywise
+\[
+ 0\le K^{\mathsf T}WK\le(1-c\epsilon)^a K^{\mathsf T}K,\qquad
+ 0\le KW^{-1}K^{\mathsf T}\le(1-c\epsilon)^a KK^{\mathsf T}.
+\]
+Monotonicity of the Euclidean operator norm on nonnegative
+matrices and insertion of $W^{-1/2}W^{1/2}$ give
+\[
+ \|K^2\|\le \|KW^{-1/2}\|\,\|W^{1/2}K\|
+                         \le(1-c\epsilon)^a\|K\|^2.
+\]
+Since $p_\alt(n)=\log\|K\|/(4n)$ and
+$p_\ta(n)=\log\|K^2\|/(8n)$, the limiting gap is at least
+$-\log(1-c\epsilon)/(8B)>0$.
+
+In a long repetition of $w$ select disjoint equal-sign
+pairs greedily in each run. This gives at least half as
+many pairs as repeat junctions, up to an end correction.
+Each costs $\|K^2\|$ and each remaining letter costs
+$\|K\|$. Take the spectral radius by the norm of large
+powers and then let $n$ grow. This proves the quantitative
+inequality.
+\end{proof}
+
+\paragraph{Scope.}
+The free lateral slots enter the diagonalization in
+\eqref{eq:goldstrip}. They have positive density at width
+two. The argument gives no width-independent bound for
+a planar base.
+
+A second caution concerns hard pins in a small square.
+Use two layers $+-$ on $[0,4)^2$ with all stubs free,
+and prescribe entrance one except at the three sites
+$(1,1)+D$ or their images under inversion about the centre.
+The counts for the first and second choices are
+\[
+\begin{array}{c|rr}
+\text{far mask}&(1,1)+D&\text{inverse}\\\hline
+\text{all zero}&16\,014\,450&20\,945\,779\\
+\text{all one}&23\,447\,673\,682&23\,304\,070\,918
+\end{array}
+\]
+They can be reproduced by summing over the intermediate
+mask, using the row formula with four columns and reversing
+coordinates on the second layer. In particular the sign
+can change as the far mask changes. This example concerns
+a single finite square.

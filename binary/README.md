@@ -2,7 +2,7 @@
 
 *From a common surface law to strict pressure inequalities*
 
-Research draft · 21 December 2026 · [Main paper](output/pdf/stacking-analytic.pdf) · [Supplement](output/pdf/stacking-certificates.pdf)
+Research draft · 23 December 2026 · [Main paper](output/pdf/stacking-analytic.pdf) · [Supplement](output/pdf/stacking-certificates.pdf)
 
 Which local constraints can detect the stacking of a tetrahedral network?
 **Theorem 3 on page 2** gives a complete answer for the 31 nonempty binary
@@ -43,7 +43,7 @@ also have matching upper bounds up to rule-dependent factors.
 | 12, 23 | 2 | [Real stability](paper/analytic/stable.tex) |
 | 123, 0134 | 2 | [Four-site tests](paper/analytic/paired.tex) |
 | 1, 2, 3 | 3 | [Exchange of entrance laws](paper/analytic/rigidity.tex) |
-| 02, 24 | 2 | [Two-layer rational certificate](paper/analytic/strips.tex) |
+| 02, 24 | 2 | [Two-layer rational tables](paper/analytic/strips.tex) |
 | 03, 14 | 2 | [One-layer lower bound](paper/analytic/honey.tex) and [six-layer upper bound](paper/analytic/upper.tex) |
 
 The [single-layer variational principle](paper/analytic/frame.tex) and
@@ -53,10 +53,20 @@ The [minimum argument](paper/analytic/minimum.tex) uses
 
 ## Proof status and dependencies
 
-The six equalities and 21 strict cases have written arguments by hand.
-The remaining four strict cases use the finite certificates above.
-The paper and supplement are research drafts. The full classification
-has not been independently reviewed or formalized in Lean.
+The six equalities and 21 strict cases have proofs by hand. The two
+remaining arguments each cover a rule and its complement.
+
+* **02, 24.** Explicit rational tables reduce the two-layer test to
+  matrices of order at most eight. The proof supplies the entries and
+  intermediate bounds for checking the arithmetic by hand.
+* **03, 14.** The lower bound keeps four small honeycomb graphs.
+  Summing over the turning of the boundary replaces a search over
+  contours in the upper bound. The latter still uses computer-assisted
+  local matrix estimates and direct contractions for 64 short polygons.
+  Together the bounds give $g>7.6\times10^{-9}$.
+
+These texts are research drafts. The full classification awaits
+independent review and has no complete Lean formalization.
 
 The unit-activity comparisons for degrees one and two are available in
 the [diamond](https://github.com/SUPERkelesss/stacking-in-tetrahedral-network/tree/pub/diamond)
@@ -68,50 +78,77 @@ manuscript cited as *On The Strict Residual Entropy Gap between Hexagonal
 and Cubic Ice*. That draft is separate from this snapshot. The finite
 checks below cover the stated calculations only.
 
+## Two further results for 03
+
+[Opening a surface](output/pdf/stacking-surface03.pdf) gives a necessary
+comparison under equality of the pressures for alternating stacking and
+the double period. It allows a change of entrance prices with free
+lateral edges. Its last section studies a six-site test through cubic
+order about the balanced weight. The [supplement](output/pdf/stacking-certificates.pdf)
+also derives a one-sided pressure expansion at that weight. These
+expansions have their own ranges of validity.
+
+[Detecting the direction of a layer](output/pdf/stacking-probes03.pdf)
+proves two comparisons directly at the binary weight.
+
+* On a **two-column strip** with free sides, the expected difference
+  of the two entrance bits in the middle of 129 rows has magnitude
+  at least $3/10000$. Its sign detects the layer direction for every
+  prescribed exit and all longitudinal end states. A change of inner
+  product converts the test into a strict pressure gap proportional
+  to the repeat density. [Proof](paper/analytic/width03.tex) ·
+  [Exact checks](scripts/check_width03.py)
+* In a **plane**, prescribe all exit bits to be one except for three
+  zeros. For product entrance price $t^{|X|}$ with
+  $2^{1/3}\le t\le r$, where $1<r<2$ solves $r^3-3r+1=0$,
+  the limiting log ratio between the two orientations exceeds
+  $0.00095$. Each well-separated triple retains a log gain of at
+  least $0.0009$, with arbitrary orientations of the other groups.
+  [Proof](paper/analytic/hard03.tex) ·
+  [Exact checks](scripts/check_hard_triads03.py)
+
+The first proof uses the fixed width. The second sums over the other
+face with a product price. The full three-dimensional result still uses
+the six-layer argument in the supplement.
+
 ## Check the calculations
 
-Run the commands from this directory or the root of the extracted
-archive. Use Linux or WSL with Python 3.11 or later, NumPy and a C++17
-compiler with OpenMP and signed 128-bit integers. Leave Python assertions
-enabled. The checks need no network access.
+Use the directory containing this guide or the root of the extracted
+archive. The checks run offline on Linux or WSL with Python 3.11 or later,
+NumPy and a C++17 compiler supporting OpenMP and signed 128-bit integers.
+Leave Python assertions enabled.
 
 ~~~sh
 sha256sum -c SHA256SUMS
 bash scripts/check_analytic.sh --tables
-bash scripts/check_analytic.sh --certificates
+OMP_NUM_THREADS=6 bash scripts/check_analytic.sh
 ~~~
 
-The second command checks auxiliary arithmetic. The third also replays
-the two certificate arguments using the [saved search record](output/analytic03/pc41.txt).
-To regenerate the record and compare it with the saved file, run
-
-~~~sh
-OMP_NUM_THREADS=4 bash scripts/check_analytic.sh
-~~~
-
-See [Section 4 of the supplement](paper/analytic/replay.tex) and the
-[recorded binary checks](output/stacking-analytic-check.txt). The record
-contains the binary sections of the original combined run. The search
-for rule 03 visited 29,262,114 nodes. The calculation for rule 02 uses
-rational inequalities and requires no saved search.
+The full command checks both finite certificates, including the local
+prices, closed walks and short polygon contractions. The option
+`--certificates` runs the same tests. Use `--quick` to omit the six-layer
+upper bound. See the [replay instructions](paper/analytic/replay.tex)
+and the [recorded run](output/stacking-analytic-check.txt).
 
 ## Typeset the papers
 
 | Document | Modular source | Single-file LaTeX |
 | --- | --- | --- |
-| Main paper | [main.tex](paper/analytic/main.tex) | [stacking-analytic.tex](output/tex/stacking-analytic.tex) |
-| Supplement | [supplement.tex](paper/analytic/supplement.tex) | [stacking-certificates.tex](output/tex/stacking-certificates.tex) |
+| [Main paper](output/pdf/stacking-analytic.pdf) | [main.tex](paper/analytic/main.tex) | [stacking-analytic.tex](output/tex/stacking-analytic.tex) |
+| [Supplement](output/pdf/stacking-certificates.pdf) | [supplement.tex](paper/analytic/supplement.tex) | [stacking-certificates.tex](output/tex/stacking-certificates.tex) |
+| [Opening a surface](output/pdf/stacking-surface03.pdf) | [surface03.tex](paper/analytic/surface03.tex) | [stacking-surface03.tex](output/tex/stacking-surface03.tex) |
+| [Detecting the direction of a layer](output/pdf/stacking-probes03.pdf) | [probes03.tex](paper/analytic/probes03.tex) | [stacking-probes03.tex](output/tex/stacking-probes03.tex) |
 
-With Python and pdfLaTeX installed, run the following commands from this
-directory. Figures are drawn in LaTeX. The build uses AMS packages,
-geometry, booktabs, TikZ, graphicx, xcolor, fancyhdr and hyperref.
+With Python and pdfLaTeX installed, use the following commands.
+The sources use AMS packages, geometry, booktabs, TikZ, graphicx,
+xcolor, fancyhdr and hyperref.
 
 ~~~sh
 python3 -B scripts/flatten_analytic.py
 python3 -B scripts/build_analytic.py
 ~~~
 
-Verify the original checksums before rebuilding. PDF timestamps can
-change on compilation. The [downloadable bundle](https://github.com/SUPERkelesss/stacking-in-tetrahedral-network/raw/refs/heads/pub/binary/stacking-binary-replay.zip)
-contains these documents, sources, scripts, recorded checks and the
-checksum list.
+Verify the checksums before rebuilding because PDF timestamps can change.
+The [downloadable archive](https://github.com/SUPERkelesss/stacking-in-tetrahedral-network/raw/refs/heads/pub/binary/stacking-binary-replay.zip)
+contains the four documents, source files, scripts, recorded checks
+and checksum list.

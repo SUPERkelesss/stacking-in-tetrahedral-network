@@ -1,0 +1,562 @@
+\section{An exact calculation at the balanced weight}\label{sec:balanced}
+
+Here is a hand calculation for $\word{03}$ which locates
+the first term sensitive to stacking in a long open prism.
+It also gives a sharp contraction estimate at the expansion
+point. We first extract the coefficient on each finite base. A row
+recursion classifies all of its sources and gives a summable
+bound as the base grows.
+
+\subsection{A layer with priced sides}
+
+Take a finite square $\Omega=\{1,\ldots,n\}^2$, $q=n^2$,
+using both vertices of each cell. Put
+\[
+ r^2=2+3a,\quad w_0=3r-r^3,\quad w_3=1,\quad
+ z=\frac{3r}{1+r^2},\quad
+ u=\frac{(1,r)}{\sqrt{1+r^2}},\quad
+ v=\frac{(-r,1)}{\sqrt{1+r^2}},
+\]
+with $r>0$ and all other weights zero. Price each cut
+horizontal leg by $u$. Divide each vertex by $z$, and write
+$B(a)_{S,T}$ for a positive layer with $v$ on the entrance
+set $S\subseteq\Omega$ and exit set $T\subseteq\Omega$,
+and $u$ on all other vertical legs. A negative layer gives
+$B(a)^{\mathsf T}$. Direct contraction in this basis gives
+the five entries
+\begin{equation}\label{eq:03balance}
+ (1,0,-a,-b,-3a^2),\qquad b=\frac{1-3a^2}{r}.
+\end{equation}
+We call a leg in state $v$ marked, and a vertex incident
+to such a leg active. At $a=0$ the weight of an active
+vertex is $-\lambda$, $\lambda=1/\sqrt2$, and its marked
+degree is three.
+
+\begin{lemma}[Sharp contraction]\label{lem:03sharp}
+In the splitting into the empty and nonempty masks,
+\[
+       B(0)=1\oplus M,\qquad \norm{M}_{2\to2}\le \eta:=1/8 .
+\]
+Each pair of masks
+\[
+       P=i-e_1-e_2+D,\qquad N=i-D
+       \qquad(P\cup N\subseteq\Omega)
+\]
+spans a reducing subspace. In order $P,N$ the block of $M$
+is $\left(\begin{smallmatrix}0&0\\ \eta&0\end{smallmatrix}\right)$.
+In particular the bound is sharp for $n\ge2$.
+\end{lemma}
+
+\begin{proof}
+Give $U(x,y)$ the three coordinates $(x,y,-x-y)$ and $V(x,y)$
+the coordinates $(x,y,-1-x-y)$. Edges from $V$ to $U$ add
+one of the three unit vectors. Every active vertex uses at
+least two horizontal edges. Thus the lower and upper bounds
+of each coordinate are the same on both active parts.
+Indeed, on at least one used edge at a given vertex the
+coordinate in question does not change.
+
+All extreme points of the active $U$ set belong to $S$.
+Maximize a generic linear form there, and subtract the unit
+vector on which the form is smallest. The resulting $V$
+could have only one active neighbour, so this edge is unused.
+The maximizing vertex must use its vertical leg. The same
+argument applies on the other part. Thus the active $U,V$
+sets lie in the respective convex hulls of $S,T$. This proves
+the empty block assertion. In particular all coordinate
+bounds above can be read from $S$ alone.
+
+For entrance $P$ or $N$ the only possible active $U$ sites
+are the three given ones. For $P$ the three pairs have the
+same common neighbour, which leaves too few edges. For $N$
+the pairs have three different common neighbours, exactly
+$P$ on the other part. The unique graph is a hexagon with
+weight $\lambda^6=\eta$. Reading backwards proves the column
+assertions as well.
+
+For the norm, ignore the sign for a moment. Orient the
+vertical edges upwards, the same-cell edge from $V$ to $U$
+and the other two from $U$ to $V$. Process cells in decreasing
+order of $x+y$, taking $V$ before $U$. Each vertex has two
+inputs and two outputs. Multiply its absolute entry by
+$(\sqrt2)^{\#\text{ marked outputs}-\#\text{ marked inputs}}$.
+The resulting update, with 1 denoting a mark, is
+\[
+       00\mapsto00,\qquad 01,10\mapsto11,\qquad
+       11\mapsto01\ \text{or}\ 10\ \text{with equal probability}.
+\]
+Start with mask $S\ne\varnothing$ and with no marks entering
+from the sides. Kill a history if it sends a mark out through
+a side. The probability to survive and end at $T$ is
+$|M_{S,T}|(\sqrt2)^{|T|-|S|}$. In fact the parity of the
+number of active vertices is $|S|+|T|\bmod 2$, so there is
+no cancellation.
+
+Choose a site of $S$ minimizing $x$ and one minimizing $y$.
+Each of the two corresponding $U$ gates must avoid the output
+decreasing the respective coordinate. If the sites coincide,
+survival is impossible. Otherwise each test costs at least
+one fair choice, conditionally on the past. Finally put
+$s=\min_S(x+y)$. The $V$ row $x+y=s-1$ must be active by
+the third coordinate bound. At its first active gate the
+output to the same-cell $U$ must be zero. This costs another
+fair choice, after both previous tests. Survival therefore
+has probability at most $1/8$. Reversing the layer and
+inverting addresses gives the same weighted row estimate
+for the transpose. The Schur test with weights
+$(\sqrt2)^{|S|}$ proves the norm bound.
+\end{proof}
+
+\subsection{All terms that start at order three}
+
+\begin{lemma}\label{lem:03source}
+On nonempty masks there are vectors $d,f$ such that
+\[
+ B(a)=\begin{pmatrix}
+  c(a)&a^3 f^{\mathsf T}+O(a^4)\\
+  a^3 d+O(a^4)&M+O(a)
+ \end{pmatrix},\qquad c(a)=1+O(a^6).
+\]
+Up to translation, every term of $d$ is obtained by the
+following growth rule. Set $T_k=\{(i,j)\in\Z_{\ge0}^2:i+j\le k\}$.
+\begin{enumerate}
+\item Start with a one at $(0,0)$. Grow rows $i+j=1,\ldots,k-1$
+of bits $b_{ij}$ on $T_{k-1}$, taking bits off the triangle
+to be zero. The parents are $b_{i-1,j},b_{i,j-1}$. Two zeros
+give zero, unequal bits give one, and two ones give a fair
+bit, independently at the different sites in a row.
+Keep only histories whose last row is all ones.
+Write $p$ for the probability of the individual history
+before this restriction.
+\item Put $h_{ij}=b_{ij}+b_{i-1,j}+b_{i,j-1}$. Take the
+mask $S$ to consist of the sites with $h_{ij}=2$ and any
+subset of the three corners of $T_k$. For $k=1$ take at
+least two corners.
+\end{enumerate}
+The representations are unique. The coefficients are
+\begin{equation}\label{eq:sourceweight}
+ d_S=(-1)^{|S|+1}\,2^{2-k}p\,\lambda^{|S|},\qquad
+                 f_S=d_{\iota S},
+\end{equation}
+where $\iota$ is inversion of the square. Take only
+translations with $S\subseteq\Omega$.
+\end{lemma}
+
+\begin{proof}
+Consider any nonempty marked component with empty exit.
+Each active $V$ has two or three marked horizontal edges.
+For a generic linear functional on the three coordinates,
+choose its unique maximizer $v$ among the active $V$ sites.
+If coordinate $i$ has the largest coefficient, $v+e_i$
+has no other active $V$ neighbour. If this edge is absent,
+$v$ has degree two and costs one power of $a$. If present,
+$v+e_i$ must use its vertical edge and costs one power too.
+The three choices of $i$ give distinct payments. Indeed a
+paying $V$ omits a unique edge and a paying $U$ uses a
+unique horizontal edge. With the entrance empty as well,
+the reverse argument gives three more payments at $U$.
+This gives the asserted orders.
+
+At order three all the payments have been used. In particular
+for each $i$ the same $v_i$ maximizes every generic functional
+whose largest coefficient is the $i$th. Their convex hull
+is a translate of $T_{k-1}$ for some $k\ge1$. To see this,
+on the common wall of two such cones $v_i-v_j$ is orthogonal
+to the wall, hence is a nonnegative multiple of $e_i-e_j$.
+The three differences sum to zero so the multipliers agree.
+Every exposed point is among the $v_i$.
+
+Let $b_{ij}$ be the indicator of the active $V$ sites after
+translation. Each of the three corners of $T_k$ has just
+one possible incident edge. These are the three payments
+above. No other site can have $h_{ij}=1$, and every possible
+edge except those three must be present. A missing edge
+would cost a further power at $V$. Conversely all noncorner
+$U$ sites are now determined. If $h_{ij}=2$ the vertical
+edge must be marked and if $h_{ij}=3$ it must be unmarked.
+This uses the absence of any further power, including
+a degree-four cost. At a corner choose either to omit
+the horizontal edge or to use it together with the vertical
+one. For a single $V$ the three choices must leave at
+least two edges.
+
+Avoiding $h_{ij}=1$ away from the corners gives exactly
+the stated row recursion. Its two outer sites in each
+row are ones. On $i+j=k$ all successive pairs of the
+preceding row must be equal, giving the last-row restriction.
+Every noncorner site on the three sides of $T_k$ has
+$h_{ij}=2$. Thus the coordinate minima of $S$ determine the
+three sides, also for $k=1$ with at least two corners.
+All $V$ sites fit inside the smallest address rectangle
+containing $S$. An omitted corner may be outside the square.
+Knowing $S$ fixes the chosen corners, and in row order
+$h_{ij}\bmod 3$ determines $b_{ij}$ from its parents.
+This proves uniqueness and deals with the sides.
+
+There are three degree-two payments. The parity of the
+number of degree-three vertices is $|S|\bmod2$, giving
+the sign in \eqref{eq:sourceweight}. After multiplication by
+$\lambda^{-|S|}$ the absolute coefficient is
+\[
+ \lambda^{-3}\prod_{(i,j)\in T_k}
+                  \lambda^{b_{ij}+\ind_{\{h_{ij}=3\}}}.
+\]
+Indeed each chosen corner moves a payment from $V$ to $U$
+and adds one marked vertical edge. Multiply every factor
+by $2^{b_{ij}-(b_{i-1,j}+b_{i,j-1})/2}$, whose product
+is one. Away from the corners the result is precisely the
+transition probability, including $k-1$ final choices of
+zero with probability $1/2$ each. The corner factors multiply
+to $\sqrt2\,\lambda^2=\lambda$. This proves
+\eqref{eq:sourceweight}. Reversing the layer and inverting
+addresses gives the exit formula.
+\end{proof}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.66cm,y=.66cm,line cap=round,font=\small]
+\foreach \offset/\missing/\prob in {0/0/8,11/1/2}{
+ \begin{scope}[shift={(\offset,0)}]
+ \foreach \k/\start/\top in {3/0/-.43,4/5.4/0}{
+   \begin{scope}[shift={(\start,\top)}]
+   \foreach \row in {0,...,\k}{
+     \foreach \i in {0,...,\row}{
+       \pgfmathtruncatemacro{\j}{\row-\i}
+       \coordinate (point) at ({.5*(\i-\j)},{-.866*\row});
+       \ifnum\row<\k
+          \draw[ink!22,thin] (point) -- ++(-.5,-.866);
+          \draw[ink!22,thin] (point) -- ++(.5,-.866);
+       \fi
+       \ifnum\i<\row
+          \draw[ink!22,thin] (point) -- ++(1,0);
+       \fi
+     }
+   }
+   \foreach \row in {0,...,\k}{
+     \foreach \i in {0,...,\row}{
+       \pgfmathtruncatemacro{\j}{\row-\i}
+       \coordinate (point) at ({.5*(\i-\j)},{-.866*\row});
+       \ifnum\k=3
+         \pgfmathtruncatemacro{\bit}{1-\missing*(\i==1)*(\j==1)}
+         \ifnum\bit=1
+           \fill[ink] (point) circle (2.15pt);
+         \else
+           \draw[ink,fill=white] (point) circle (2.15pt);
+         \fi
+       \else
+         \pgfmathtruncatemacro{\sides}{(\i==0)+(\j==0)+(\row==4)}
+         \ifnum\sides=2
+           \draw[ink,fill=white] (point) ++(-2.2pt,-2.2pt)
+                   rectangle ++(4.4pt,4.4pt);
+         \else
+           \ifnum\sides<\missing
+              \fill[teal] (point) circle (2.4pt);
+           \else
+             \ifnum\sides=1
+               \fill[teal] (point) circle (2.4pt);
+             \else
+               \fill[ink!38] (point) circle (1.35pt);
+             \fi
+           \fi
+         \fi
+       \fi
+     }
+   }
+   \end{scope}
+ }
+ \draw[->,ink] (1.6,-1.85) -- (3.5,-1.85);
+ \node[ink] at (0,-4.1) {$p=1/\prob$};
+ \node[teal] at (5.4,-4.1) {$h_{ij}=2$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The two retained histories at $k=4$. On each left
+triangle the filled dots give $b=1$. The adjacent triangle shows
+mandatory marks in teal and optional marks as squares. Omitting
+one interior site in the history forces three more marks.}
+\label{fig:03histories}
+\end{figure}
+
+For $k\ge2$, one history with probability $p$ contributes
+to the sum of squares of the translation classes at most
+\begin{equation}\label{eq:dclasses}
+  2^{4-2k}p^2\,2^{-3(k-1)}(1+1/2)^3
+                 =27\cdot2^{4-5k}p^2 .
+\end{equation}
+Here the three sides supply $3(k-1)$ mandatory marks.
+The sum of $p^2$ is at most one, and for $k=3$ is $1/4$.
+Thus the large triangles have a summable bound without
+any count of their possible interiors.
+
+On the pair $P,N$ from Lemma~\ref{lem:03sharp} we find
+$d=(\lambda,\lambda^3)$, $f=(\lambda^3,\lambda)$.
+For example, let $m(S)$ be the expectation of
+$\prod_{i\in S} v_{x_i}/u_{x_i}$ on the entrance of a
+nonempty slab when all free legs are priced by $u$.
+For first sign $+$,
+\[
+   [a^3]m(P)=\lambda,\qquad
+   [a^3]m(N)=\lambda^3+\eta\,[a^3]m_{\rm tail}(P).
+\]
+The empty tail has zero response. A negative first sign
+interchanges $P,N$. This follows by multiplying the blocks
+since the constant term of the denominator is one. For $h$
+alternating layers the second coefficient is
+$\lambda^3(1-\eta^h)/(1-\eta)$. For any tail it is at most
+$\lambda^3+\eta\lambda=5\lambda/8$.
+
+\subsection{Cost at each repeated sign}
+
+For a periodic word $\sigma$ of length $H$ let
+\[
+ \pi_{\sigma,n}(a)=\log z+
+ \frac{1}{2qH}\log\rho(B_{\sigma_1}(a)\cdots B_{\sigma_H}(a)),
+ \qquad B_+=B,\quad B_-=B^{\mathsf T}.
+\]
+This is the infinite-height pressure with the lateral prices
+above. Call $j$ a repeat if $\sigma_j=\sigma_{j+1}$ and
+write $l_j$ for the distance back to the previous repeat on
+the periodically extended word. A sum over repeats is empty
+for an alternating word.
+
+\begin{theorem}\label{thm:03six}
+For $n\ge2$ the difference $\pi_{\alt,n}-\pi_{\sigma,n}$
+vanishes through order five at zero. Its sixth coefficient
+$L_{\sigma,n}$ satisfies
+\begin{align}
+ R_{\sigma,n}
+  &= \frac1{2n^2H}\sum_{j\ \mathrm{repeat}}
+    \left[\frac{9(n-1)^2}{98}(1-8^{-l_j})\right.\notag\\
+  &\hspace{39mm}\left.+
+     \frac{(n-2)(3n-4)}{32}(1-32^{-l_j})\right],\notag\\
+ .00745(1-2/n)^2d_\sigma
+  &\le L_{\sigma,n}-R_{\sigma,n}\le .01037d_\sigma .
+                                                        \label{eq:03remainder}
+\end{align}
+In particular $L_\sigma=\lim_{n\to\infty}L_{\sigma,n}$ exists
+and
+\[
+                  .093d_\sigma\le L_\sigma\le .104d_\sigma .
+\]
+The limit here is taken after coefficient extraction.
+\end{theorem}
+
+\begin{proof}
+In this proof only, put $M_+=M,\ M_-=M^{\mathsf T}$,
+$(d_+,f_+)=(d,f)$ and $(d_-,f_-)=(f,d)$.
+The leading eigenvalue of the period product at zero is
+simple and isolated by Lemma~\ref{lem:03sharp}. Hence it
+and its eigenvector are analytic near zero. Propagate a left
+eigenvector, normalizing the empty component to one before
+every layer. The nonempty component just before layer $j$,
+written as a column, is $a^3 t_j+O(a^4)$, where
+\[
+       t_{j+1}= f_{\sigma_j}+M_{\sigma_j}^{\mathsf T} t_j .
+\]
+Indeed at orders one and two the recurrence is homogeneous
+and strictly contractive. At order three it has the indicated
+unique periodic solution. The log factor in step $j$ is
+$\log c(a)+a^6 d_{\sigma_j}^{\mathsf T}t_j+O(a^7)$.
+
+Add the telescoping correction
+$(\norm{t_{j+1}}^2-\norm{t_j}^2)/2$ to the last coefficient.
+For sign $s$ the corrected function of $t_j=t$ is
+\[
+  Q_s(t)=d_s^{\mathsf T}t+
+   \tfrac12\big(\norm{f_s+M_s^{\mathsf T}t}^2-\norm{t}^2\big).
+\]
+Its maximum occurs at $x_s$, where
+$x_+=d+Mx_-$ and $x_-=f+M^{\mathsf T}x_+$.
+Both maxima equal $(d^{\mathsf T}x_++f^{\mathsf T}x_-)/2$.
+An alternating word realizes both. Thus the sixth-order loss
+before division by $2qH$ is
+\begin{equation}\label{eq:03energy}
+ \tfrac12 \sum_j\left(\norm{h_j}^2-
+      \norm{M_{\sigma_j}^{\mathsf T}h_j}^2\right),
+   \qquad h_j=t_j-x_{\sigma_j}.
+\end{equation}
+Each reducing block contributes a nonnegative amount.
+
+
+\paragraph{Widths and levels.}
+Group masks by the minima of their first two coordinates
+and by their three coordinate widths $w_i=\max x_i-\min x_i$.
+A level is $k=-\sum\min x_i$ for the mask in the $U$ plane.
+After subtracting the minima its sites are the triples
+\[
+    0\le x_i\le w_i,\qquad
+    \textstyle\sum x_i=k,\qquad
+    \max_i w_i\le k\le\sum_i w_i-\max_i w_i .
+\]
+A nonzero entry $M_{S,T}$ stays in one group and goes from
+level $k$ in the row to level $k-1$ in the column. Indeed
+the coordinate extrema coincide in the two parts by
+Lemma~\ref{lem:03sharp}. Returning $V$ to $U$ coordinates
+adds one to the third coordinate. Conversely every group
+whose address rectangle fits in the square has the full
+plane entries. The extrema confine every marked graph
+to that rectangle. The same holds for $d,f$ by the
+growth rule. Inside the group inversion $J$ in the address
+rectangle sends the reduced coordinates $x_i$ to $w_i-x_i$.
+Thus $J M J=M^{\mathsf T}$ and $Jd=f$.
+There are $(n-w_1)_+(n-w_2)_+$ copies for each width triple,
+where $y_+=\max(y,0)$.
+
+\paragraph{Two kinds of pairs.}
+First retain a reducing pair with
+\[
+ M=\begin{pmatrix}0&0\\ \beta&0\end{pmatrix},\qquad
+ d=(D_0,E_0),\qquad f=(E_0,D_0).
+\]
+In the given order before a positive sign and in reversed
+order before a negative sign the optimum is
+$(D_0,E_0/(1-\beta))$. Put $\alpha=D_0-E_0/(1-\beta)$.
+Writing $h_j=(u_j,v_j)$ in this order gives
+\[
+ h_{j+1}=\begin{cases}
+ (0,\beta v_j)&\text{on a change of sign},\\
+ (-\alpha+\beta v_j,\alpha)&\text{on a repeat}.
+ \end{cases}
+\]
+The summand in \eqref{eq:03energy} is
+$(u_j^2+(1-\beta^2)v_j^2)/2$. From the step after the
+previous repeat through repeat $j$ the second coordinates
+are $\alpha,\beta\alpha,\ldots,\beta^{l_j-1}\alpha$.
+Charge $u_{j+1}^2/2$ to this interval as well. It receives
+\[
+  \tfrac12\alpha^2(1-\beta^{2l_j}+(1-\beta^{l_j})^2)
+       =\alpha^2(1-\beta^{l_j}).
+\]
+
+For widths $(1,1,1)$ this is exactly the pair $P,N$.
+We have $\beta=1/8$ and $\alpha^2=9/98$.
+Next take widths $(2,2,1)$ in any order. At the lower
+level the allowed sites are $T_2$ with one corner removed,
+and at the higher level their inverse. The two full
+five-site masks give a second reducing pair. To check it,
+take the third width to be one. In the reduced coordinates
+the two $V$ sites $200,020$ and the two $U$ sites $201,021$
+are forced by the extrema. The graph is a ten-cycle with
+one chord $110$--$111$. In cyclic order it is
+\[
+  200,\ 210,\ 110,\ 120,\ 020,\ 021,\ 011,\ 111,\ 101,\ 201 .
+\]
+The forced vertices have only two available edges, forcing
+the entire cycle. Either full mask forbids the chord.
+The chord case has no source, since the two corners and all
+three middle sites are required in the growth rule. Thus
+$\beta=1/32$, $D_0=\lambda^5$, $E_0=0$.
+The three positions of the small width give
+$(n-2)^2+2(n-1)(n-2)$ copies. These two kinds of pairs give
+exactly $R_{\sigma,n}$. The other widths from $k\le2$ apart
+from $(2,2,2)$ are permutations of $(1,1,0)$ and $(2,1,1)$.
+They have a single level, $M=0$ and $d=f$ by the growth rule,
+so their loss vanishes.
+
+\paragraph{An energy estimate.}
+Within any reducing group with $\norm M\le\gamma<1$, put
+$y=x_+-x_-$. Its contribution to $L_{\sigma,n}$ is between
+\begin{equation}\label{eq:03energybounds}
+ \frac{d_\sigma}{4n^2}\frac{1-\gamma}{1+\gamma}\norm{y}^2
+ \quad\text{and}\quad
+ \frac{d_\sigma}{4n^2}\frac{1+\gamma}{1-\gamma}\norm{y}^2 .
+\end{equation}
+Indeed on the cyclic list let $(Th)_{j+1}=M_{\sigma_j}^{\mathsf T}h_j$.
+The entries of $h-Th$ are zero at changes and $\pm y$
+at repeats. The ratio of $\norm h^2-\norm{Th}^2$ to
+$\norm{h-Th}^2$, when defined, is between the two displayed
+fractions by the triangle inequality and its reverse.
+Divide \eqref{eq:03energy} by $2n^2H$.
+
+\paragraph{Six marks.}
+For widths $(2,2,2)$ the relevant masks are the following.
+On level two take $L=T_2$ and $L'$ consisting of its three
+corners. Write $H_0=JL$, $H'_0=JL'$ for the level-four
+partners. On level three let $R$ consist of the six permutations
+of $210$. The growth rule gives $d_L=-1/8$, $d_R=-1/32$,
+with no other nonzero entries of $d$ in this group.
+In fact the only growth sizes are two with all corners and
+three with none. In the latter case the last row is all ones
+with probability $1/2$.
+
+In order $(L,L'),R,(H_0,H'_0)$, the reducing matrix and
+the source are
+\[
+ M=\begin{pmatrix}
+  0&0&0\\ A^{\mathsf T}&0&0\\0&A&0
+ \end{pmatrix},\qquad
+ A=\frac1{64}\binom{1}{-\lambda},\qquad
+ d=(d_0,-1/32,0),\quad d_0=(-1/8,0).
+\]
+Indeed from level three to two the three $V$ corners
+are forced, each with two edges. The six peripheral $U$
+sites also have just two available edges, forcing the
+twelve-cycle through the three middle sites of $V$.
+The only remaining $U$ site is $111$. It can send zero,
+two or three edges to those middle sites. Zero gives
+$M_{R,L}=\lambda^{12}$, three gives
+$M_{R,L'}=-\lambda^{13}$, and two requires a vertical mark
+at $111$ and exactly one marked middle site on $V$.
+This last case lies outside the five masks. Inversion gives
+the other transition.
+
+It follows that $x_-=Jx_+$ and
+\[
+ x_+=(d_0,z_*,Az_*),\qquad
+ z_*=-\frac1{32(1-A^{\mathsf T}A)},\qquad
+ \norm y^2=2\norm{d_0-Az_*}^2 .
+\]
+Use $\norm M=\sqrt{3/2}/64<1/52$ in
+\eqref{eq:03energybounds}. The $(n-2)^2$ copies together
+contribute between $.00745$ and $.00806$ times
+$(1-2/n)^2d_\sigma$.
+
+\paragraph{All larger widths.}
+Conjugating $M$ by the signs $(-1)^{|S|+1}$ and changing
+the same signs of $d,f$ makes all entries nonnegative
+by the parity calculation. The optimum equations then give
+$\langle x_+,x_-\rangle\ge0$ and
+$\norm{x_\pm}\le\norm d/(1-\eta)$ within each group.
+Thus the upper estimate in \eqref{eq:03energybounds}
+is at most
+\[
+ \frac{d_\sigma}{n^2}
+        \frac{1+\eta}{2(1-\eta)^3}\norm d^2 .
+\]
+For $k=3$, subtract the no-corner contribution $1/1024$
+already counted at $R$ from $27/8192$ in
+\eqref{eq:dclasses}. For $k\ge4$ sum a geometric series.
+The remaining groups together contribute at most
+\[
+ d_\sigma\frac{1+\eta}{2(1-\eta)^3}
+ \left(\frac{19}{8192}+\frac{27}{65536}\frac{32}{31}\right)
+       < .002305d_\sigma .
+\]
+This proves \eqref{eq:03remainder}. The limit exists by
+dominated convergence over width triples, since each fixed
+group's multiplicity divided by $n^2$ tends to one.
+Use $l_j\ge1$ for the lower bound in the theorem and
+drop the two exponential terms for its upper bound.
+\end{proof}
+
+\paragraph{A finite test independent of the tail at leading order.}
+With the same all-$u$ convention as above, any word
+beginning $+--$ gives
+\[
+\begin{array}{c|cc}
+ S& [a^3]m(S)&[a^3]m(JS)\\ \hline
+ T_2\text{ with one corner removed}&\lambda^5&\lambda^5/1024\\
+ T_2&-1/8&-17/32768 .
+\end{array}
+\]
+Here $J$ uses the address rectangle of the mask. Indeed the
+response column is
+$d+Mf+MM^{\mathsf T}f+MM^{\mathsf T}M^{\mathsf T}t$
+where $t$ comes from the tail. The last operator vanishes
+on the indicated rows by the level rule. Substitution of
+the two small matrices gives the table.
+
+These calculations take derivatives at $w_0=\sqrt2$
+before passing to the limit. The next section identifies
+the sixth coefficient of the bulk pressure itself.

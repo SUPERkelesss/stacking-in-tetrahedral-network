@@ -84,14 +84,14 @@ def defects():
     print("Fixed degrees: weighted defect inequalities,", n, "instances")
 
 
-def signed_layers():
-    """A sector of a 3 x 3 torus. Direct enumeration by rows."""
-    L, r = 3, 3
-    sites = range(L*L)
+def signed_layers(rows=3, L=3):
+    """A sector on a rectangular torus. Enumerate outgoing edges at V."""
+    r = 3
+    sites = range(rows*L)
     masks = list(combinations(sites, r))
     index = {m: i for i, m in enumerate(masks)}
     def make(k, sign):
-        neighbors = [[i, ((i//L + sign) % L)*L + i % L,
+        neighbors = [[i, ((i//L + sign) % rows)*L + i % L,
                        i//L*L + (i + sign) % L] for i in sites]
         K = [[0]*len(masks) for _ in masks]
         for j, top in enumerate(masks):
@@ -111,6 +111,19 @@ def signed_layers():
                             h[u] -= 1
             extend(0)
         return K
+    if (rows, L) == (2, 3):
+        # Fixed-degree paper, Section 1. Strict finite gap but equal
+        # exponential rates along this one fixed cross-section.
+        K, J = make(2, 1), make(2, -1)
+        assert len(K) == 20 and min(map(min, K)) > 0
+        assert J == [list(row) for row in zip(*K)] and K != J
+        A, B = multiply(K, K), multiply(K, J)
+        assert B == multiply(J, K)
+        assert (trace(A), trace(B)) == (32824, 34900)
+        assert (trace(multiply(A, A)), trace(multiply(B, B))) == (1032547600, 1035471148)
+        print("2 x 3 ice: normal sector, height 2", trace(A), trace(B))
+        return
+    assert rows == L == 3
     for k in (1, 2):
         K, J = make(k, 1), make(k, -1)
         assert K == [list(row) for row in zip(*J)]
@@ -167,12 +180,14 @@ def collars():
 
 def local_checks():
     # Residual barriers, including both sides of the inserted segment,
-    # scaled by 48. Top slack at x=0 is 3 in both cases.
+    # scaled by 48. With rho=1 the top slack is minimized at
+    # x=-1 for dimers and x=0 for ice, and equals 3 in both cases.
     for k, a, v in ((1, 48, 20), (2, 24, 44)):
         for x in range(-4, 5):
             top = min(48*x, -48) if k == 1 else min(24*x, 0)-48
             plane = a*x//2 - 1 - v
             assert plane - top >= 3
+            assert (plane - top == 3) == (x == (-1 if k == 1 else 0))
             if abs(x) == 4:
                 assert plane >= min(a*x, 0)
         assert (v-16 if k == 1 else v-48+8) == 4
@@ -189,5 +204,6 @@ if __name__ == "__main__":
         raise SystemExit("assertions required")
     collars()
     defects()
+    signed_layers(2, 3)
     signed_layers()
     local_checks()

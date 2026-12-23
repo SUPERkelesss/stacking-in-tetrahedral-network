@@ -1,0 +1,1333 @@
+\section{The bulk expansion at the balanced endpoint}\label{sec:bulk03}
+
+Continue with the weights of Section~\ref{sec:balanced}.
+At $a=0$ the empty configuration alone already gives the
+full pressure. The expansion on the side $a>0$ also has to
+allow regions in this empty state. We will control the error
+even when the two stackings being compared differ at very
+few junctions.
+
+Put $b_i=\ind_{\{\sigma_i=\sigma_{i+1}\}}$. A law of these
+bits determines the pressure, since a two-sided bit sequence
+determines the signs up to simultaneous reversal. In comparing
+two stationary laws $\nu,\nu'$ take any stationary coupling of
+their bit sequences and write
+\[
+ D_+=\Pr(b_0=0,b'_0=1),\qquad D_-=\Pr(b_0=1,b'_0=0),\qquad
+ D=D_++D_- .
+\]
+In particular $D=d_{\nu'}$ if the first word alternates and
+$D=1-d_{\nu'}$ if it is constant.
+
+\begin{theorem}\label{thm:03bulk}
+There exist $a_*>0$ and $C<\infty$ with the following
+properties. For $0\le a\le a_*$ and every integer $k\ge1$,
+\begin{equation}\label{eq:03bulk}
+ p_\nu(a)=\log z(a)+\sum_{j=6}^{k-1}c_j(\nu)a^j+R_k(\nu,a),
+ \quad
+ \begin{cases}
+ |R_k(\nu,a)|\le(Ca)^k\sqrt{k!},\\
+ |R_k(\nu,a)-R_k(\nu',a)|\le D(Ca)^k\sqrt{k!}.
+ \end{cases}
+\end{equation}
+Each $c_j$ is the volume limit of the coefficient of order
+$j$ with all external slots priced by $u(a)$, after subtracting
+$\log z$. The pressure is smooth from the right at zero
+and analytic in $0<a<a_*$. In particular,
+\[
+ p_\alt(a)-p_\nu(a)=L_\nu a^6+O(d_\nu a^7),\qquad
+ .093d_\nu\le L_\nu\le .104d_\nu ,
+\]
+with the coefficient of Theorem~\ref{thm:03six}. For $0<a\le a_*$
+we also have
+\begin{equation}\label{eq:03order}
+ .086D_+-.103D_-\ \le\
+ \frac{p_\nu(a)-p_{\nu'}(a)}{a^6}\
+ \le\ .103D_+-.086D_- .
+\end{equation}
+\end{theorem}
+
+Thus adding repeats in any environment lowers the pressure,
+in the sense of stationary couplings with $D_-=0$.
+Both extremal losses have linear bounds on the scale $a^6$.
+Taking $k$ of order $a^{-2}$ with a sufficiently small
+prefactor gives an error $D\exp(-c/a^2)$ in a pressure
+difference. On the other side of zero the pressure is
+$\log w_0$. Indeed the empty pattern gives the lower bound and
+the two-input norm is $\max\{w_0,\sqrt2\}$.
+
+We use two scales, fixed throughout the proof. A cube at
+zero has four distinguished product vectors and a uniform
+gap on their orthogonal complement. A second grouping of
+the cubes controls changes of label. Keeping the four
+vectors exact in the change of coordinates will allow us
+to sum the interiors with the empty label explicitly.
+We first give the calculation on cubes and a direct
+description of the individual coefficients. We then prove
+the estimates on the full pressure.
+
+\subsection{The four product vectors}\label{sec:03cube}
+
+Use cell coordinates $(x,-y,j)$, with $x,y$ the physical
+horizontal addresses. Direct each of the three intercell
+edge types in the increasing coordinate direction. Direct
+the same-cell edge from $U$ to $V$. For both signs this gives
+two inputs and two outputs at every vertex, as shown in
+Figure~\ref{fig:03gate}. Take cells in
+increasing coordinate sum, $U$ before $V$. The transfer of
+any box is a product of two-wire maps, up to permutations.
+We divide every vertex tensor by $z(a)$. At zero, in the
+physical basis, the two-wire matrix fixes $00$, interchanges
+$11$ with $(01+10)/\sqrt2$ and kills $(01-10)/\sqrt2$.
+Here a bit string denotes the corresponding basis vector.
+
+Put $\omega=e^{2\pi\mathrm i/3}$ and use the four labels
+$\mathcal A=\{*,0,1,2\}$. On an input to $U$ or output from $V$
+take the respective vectors
+\[
+    u_*=(1,0),\qquad u_l=(1,\sqrt2\,\omega^l)/\sqrt3
+                  \quad (l=0,1,2).
+\]
+Use their complex conjugates on inputs to $V$ or outputs
+from $U$. These conventions agree on a shared wire.
+The two-wire map sends a pair with the same label to the
+corresponding output pair. Different labels have overlap
+of modulus $1/\sqrt3$. On a set of $h$ wires, therefore, the
+four constant-label products have off-diagonal Gram entries of
+modulus $3^{-h/2}$, regardless of the signs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.80,>=stealth,line cap=round,
+                     every node/.style={font=\small}]
+\foreach \dx/\labeltext/\p/\q in {0/{+}/x/{-y},6.15/{-}/{-y}/x}{
+ \begin{scope}[shift={(\dx,0)}]
+   \draw[->,ink] (-2,.0)--(-.3,0)
+      node[pos=.12,above] {$j$};
+   \draw[->,ink] (.3,0)--(1.55,0);
+   \draw[->,ink] (-1.15,1.25)--(-.18,.26)
+      node[pos=.08,above] {$\p$};
+   \draw[->,ink] (-.18,-.26)--(-1.15,-1.25)
+      node[pos=.94,below] {$\q$};
+   \draw[->,ink] (.55,1.25)--(1.52,.26)
+      node[pos=.08,above] {$\q$};
+   \draw[->,ink] (1.52,-.26)--(.55,-1.25)
+      node[pos=.94,below] {$\p$};
+   \draw[->,ink] (2.15,0)--(3.5,0)
+      node[pos=.88,above] {$j$};
+   \node[draw=teal,circle,fill=white,inner sep=2pt] at (0,0) {$U$};
+   \node[draw=ink,circle,fill=white,inner sep=2pt] at (1.85,0) {$V$};
+   \node[ink] at (.85,-2.15) {sign $\labeltext$};
+ \end{scope}
+}
+\begin{scope}[shift={(12.5,-.4)}]
+ \foreach \x in {-1.25,1.25}{
+    \fill[teal] (\x,-.52)circle(3pt);
+    \draw[->,teal,thick] (\x,-.47)--(0,1.2);
+    \draw[->,ink!50] (\x,-.47)--(\x,1.2);
+    \draw[->,ink!50] (\x,-.47)--(1.5*\x,1.2);
+ }
+ \fill[ink] (0,1.2)circle(3pt);
+ \node at (0,1.7) {$p+e_1$};
+ \node at (-1.25,-.92) {$p$};
+ \node at (1.25,-.92) {$p+e_1$};
+ \node[ink] at (0,-1.75) {shared successor};
+\end{scope}
+\end{tikzpicture}
+\caption{The three directed cell coordinates. In the two
+left panels the middle arrow joins $U$ to $V$ within the
+cell. On the right two adjacent sites at time $t$ send a
+wire each to the same site at time $t+1$. This forces
+agreement of the two labels whenever both steps preserve
+constant triples.}
+\label{fig:03gate}
+\end{figure}
+
+\begin{lemma}[Uniform gap on cubes]\label{lem:cubegap}
+On a cube of side $m=2^s$, $s\ge1$, the transfer at zero
+is an isometry on the span of the four constant-label products.
+On the orthogonal complement it has norm at most $1-\delta$
+for an absolute $\delta>0$.
+\end{lemma}
+
+\begin{proof}
+First consider one cell. Just after its first gate, equality
+of norms requires symmetry on the two outputs of that gate
+and on the two inputs of the second gate. These pairs have
+one common wire, so the intermediate vector is completely
+symmetric on three wires. This space has dimension four.
+The four products are independent by the Gram bound, hence
+give the entire space of equality.
+
+Join two boxes along a face. In the intermediate space write
+$X,Y,Z$ for the outputs of the first box other than the common
+face, the common face, and the inputs to the second box other
+than the common face. The two isometric spaces there are
+\[
+ \mathcal P=\operatorname{span}\{x_l\otimes y_l\}_{l\in\mathcal A}
+                       \otimes\mathcal H_Z,\qquad
+ \mathcal R=\mathcal H_X\otimes
+              \operatorname{span}\{y_l\otimes z_l\}_{l\in\mathcal A}.
+\]
+Here lower-case letters stand for the products on the indicated
+wires. Assume the families $(x_l)$ and $(z_l)$ are each
+independent. The intersection is the span of
+$x_l\otimes y_l\otimes z_l$. Indeed in the independent
+coordinates on $X,Z$ an off-diagonal coefficient would
+have to be proportional to two different $y_l$.
+Since equality of norms requires membership in both spaces,
+the joined box again has exactly the claimed isometric space.
+
+In forming each successive cube join first along the third
+coordinate, then the first, then the second. In the first join
+of single cells both two-wire families on the unshared parts
+have one vector and its conjugate on the two factors.
+They are independent since the Gram matrix has diagonal one
+and all other entries $1/3$. At every other join both
+unshared parts have at least three wires. The Gram bound
+then gives independence.
+
+We give the quantitative step to avoid a loss at each scale.
+Let $P,R$ be the two orthogonal projections and $P_0$ the
+projection onto the intersection. If the three parts have
+at least $h$ wires each, then
+\[
+                       \|RP-P_0\|\le C3^{-h/2}.
+\]
+For large $h$ replace each of the three families by its
+orthonormalization using the inverse square root of its Gram
+matrix. The four columns change in norm by $O(3^{-h/2})$.
+For the new families the projections commute and their product
+is the intersection projection. For the original families
+all three projections change by $O(3^{-h/2})$, by the formula
+$F(F^*F)^{-1}F^*$ on the four columns, with identities on
+unused factors.
+
+Suppose both boxes lose at least $\gamma$ in squared norm per
+unit squared length off their isometric spaces. Take a unit
+input orthogonal to the joined space and let $v$ be its image
+in the intermediate space. Then $P_0v=0$. Let $x$ be the length
+of the input component off the first isometric space.
+We have $\|Pv\|^2=1-x^2$ and $\|(I-P)v\|\le x$,
+since the isometric and remaining images are orthogonal.
+Writing $s_*=\|RP-P_0\|$ gives
+\[
+ \begin{split}
+  \text{total loss}&\ge\gamma\big(x^2+\|(I-R)v\|^2\big),\\
+  x^2+\|(I-R)v\|^2&\ge1-2s_*-s_*^2,
+ \end{split}
+\]
+by $\|Rv\|\le s_*+\|(I-P)v\|$. At the three joins from
+side $m$ to side $2m$, $h\ge m^2$. The losses in the last
+factor are summable. Start at a fixed scale where the factors
+are positive, using the minimum strictly positive gap among
+the finitely many smaller boxes and sign choices. The infinite
+product is positive.
+\end{proof}
+
+\paragraph{Face coordinates.}
+Use cubes of side $m$. A wire between cubes now carries
+$m^2$ bits. Choose orthonormal coordinates on each such
+face, used for both ends of the connection. Four basis
+vectors can be chosen at distance $O(e^{-c m^2})$ from the
+four products above, by the Gram bound. At zero replace the
+map on each cube by
+\begin{equation}\label{eq:blockgate}
+ G=\Pi+(I-\Pi)K(0)(I-\Pi),\qquad
+ \Pi=\sum_{l\in\mathcal A}|lll\rangle\langle lll|.
+\end{equation}
+Here $K$ denotes the normalized cube map, with the three faces
+on each side identified by their new coordinates. This changes
+it by $O(e^{-c m^2})$ in operator norm. Indeed both the map and
+its adjoint send the four true products to the corresponding
+products. The two projections onto the actual isometric spaces
+are within this error of $\Pi$. Hence the second summand in
+\eqref{eq:blockgate} has norm at most $\beta=1-\delta/2$ for
+large $m$. In the arguments about unperturbed gates we also
+allow $|lll\rangle\langle lll|$ for a prescribed label $l$.
+This simply kills the other three constant products.
+
+Read this lattice of cubes in time $t=i+j+k$, using the first
+two cube coordinates $i,j$ as spatial addresses. The three
+outputs at address $p$ go to $p,p+e_1,p+e_2$ at the next time.
+We record two consequences.
+\begin{enumerate}
+\item Orthogonality on a spatial square of input triples to
+all four constant-label states gives a factor at most $\beta$
+in norm after two steps. Only the gates on the square and
+their successors need to be unperturbed. Disjoint such
+neighbourhoods give a factor each, with the other gates
+bounded by their norms.
+\item After one unperturbed step the same orthogonality holds
+on the square enlarged by one on every side.
+\end{enumerate}
+For the first assertion let $P$ require a constant label in
+each triple at the first slice, independently per triple.
+Let $R$ impose the corresponding conditions on the triples
+at the next slice, in the intermediate wire coordinates.
+These projections are diagonal and commute. On the range
+of $P$ the first gates act as identities or kill basis states.
+On its orthogonal complement their product has norm at most
+$\beta$ and preserves that complement.
+The squared norm operator of the second step is bounded
+by $R+\beta^2(I-R)$. Thus that of both steps is bounded by
+$PR+\beta^2(I-PR)$. The common constraints force the same
+label throughout the square, since neighbouring triples have
+a common successor. Tensoring the estimates gives the assertion
+for disjoint neighbourhoods. For the second assertion work
+backwards. A uniform product on the enlarged square forces
+all three outputs of each predecessor in the smaller square,
+and the adjoint sends that product to itself or zero.
+
+The projections used in this argument are basis
+projections. A restriction of any individual wire to
+one basis value may be inserted as well. It commutes
+with the intermediate diagonal projections. Contractions
+on the other wires of the first slice can be taken before
+the gates on the square, since they are disjoint.
+
+\subsection{Exponential localization of the coefficients}\label{sec:03coefficients}
+
+For this step we can work directly on single vertices.
+In the $u(a),v(a)$ basis with all exterior slots priced by
+$u(a)$, divide by $z(a)$ at each vertex. In a nonempty
+connected graph of marked edges the first vertex in the
+directed order has degree two. Thus the partition sum has
+constant term one. At order zero take absolute values.
+The resulting tensor has entries $(1,0,0,1/\sqrt2,0)$.
+Multiply by $(\sqrt2)^{o-i}$, where $o,i$ are the numbers
+of marked outputs and inputs. The factors cancel on joined
+wires. We have the stochastic update
+\[
+              00\to00,\qquad 01,10\to11,\qquad
+                    11\to01\text{ or }10\quad\text{equally}.
+\]
+
+\begin{lemma}[Transverse slices]\label{lem:03transverse}
+Take a slice one cell thick in any one of the three
+directed coordinates. Give it a nonempty input mask
+in the normal direction. With all tangential inputs
+zero, the probability that all tangential outputs are
+zero is at most $1/4$, for every word of signs.
+\end{lemma}
+
+\begin{proof}
+For a horizontal layer we already have $1/8$ by the
+balanced layer bound. Take the normal to be the first
+coordinate, interchanging the horizontal coordinates
+and the two signs if necessary.
+Read each row in increasing second coordinate, from a
+zero carry to a required zero carry. Consider a row
+whose outputs in the third direction must vanish.
+Let $x,z$ be the normal and third input at a cell.
+Sum out the normal output. In order $xz=00,01,10,11$
+the matrices from incoming to outgoing carry are
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|cccc}
+ +&\begin{pmatrix}1&0\\0&0\end{pmatrix}
+  &\begin{pmatrix}0&0\\0&1/2\end{pmatrix}
+  &\begin{pmatrix}0&0\\0&1/2\end{pmatrix}
+  &\begin{pmatrix}0&1/2\\1/4&0\end{pmatrix}\\[5pt]
+ -&\begin{pmatrix}1&0\\0&0\end{pmatrix}
+  &\begin{pmatrix}0&0\\1/2&0\end{pmatrix}
+  &\begin{pmatrix}0&0\\0&1/2\end{pmatrix}
+  &\begin{pmatrix}0&1/2\\0&1/4\end{pmatrix}.
+\end{array}
+\]
+Indeed $U$ takes $z$ and either $x$ or the carry, then
+$V$ takes the remaining input and the same-cell output of $U$.
+
+If the normal input of the row is zero, the third input
+must also be zero. Applying this backwards from the top
+shows that the last row with nonempty normal input must
+have zero third output. For any third input there, the
+carry must first leave zero and then return. These two
+transitions cost at most $1/2$ each, and each matrix has
+at most one nonzero per row. All earlier rows together
+have mass at most one.
+\end{proof}
+
+In the expansion of a single connected graph $P$ prescribe
+the $k$ distinct vertices taking positive Taylor orders and
+their orders, of sum $n$. Write $w(P)$ for the product of the
+specified coefficients and ordinary factors. Regard these
+choices as part of $P$. Write $D$ for the largest coordinate
+width (maximum minus minimum) of the $k$ vertices.
+Following an edge forwards or backwards through ordinary
+trivalent vertices eventually reaches a prescribed vertex.
+Thus the entire graph is in the same coordinate box.
+
+For fixed prescriptions we have
+\begin{equation}\label{eq:03fixedorders}
+                    \sum_P |w(P)|\le C^n4^{-D}.
+\end{equation}
+Indeed, at order $l>0$ each rescaled absolute row sum is at
+most $C_1^l$ by \eqref{eq:03balance}. Sweep in a direction
+realizing $D$. Each intervening slice with no prescription
+has a nonempty input by connectivity, so costs at most
+$1/4$ by Lemma~\ref{lem:03transverse}. At most $k$ of the
+$D+1$ slices require separate treatment. In particular,
+for fixed sites of degree two or four and all other
+active degrees three, the sum of $2^{-\#\{\deg=3\}/2}$
+is at most $8^k4^{-D}$, since the rescaled degree
+indicators have row sums at most two.
+
+\paragraph{Order dependence and the logarithm.}
+In fact the order-$n$ coefficients of the log per vertex
+are bounded by $C^n(n!)^2$ even if one takes absolute values
+of connected terms and inserts $2^{\rm diameter}$, using the
+maximum coordinate distance. Here and below $C$ can increase
+by absolute factors.
+
+For a fixed vertex $v$ write $|P|$ for the number of vertices
+and $\partial(P)$ for the diameter. For $r\ge0$ we first have
+\begin{equation}\label{eq:03rooted}
+ \sum_{P\ni v,\ \operatorname{ord}P=n}
+    2^{\partial(P)} |w(P)|\frac{|P|^r}{r!}
+          \le C^{n+r}((n+r)!)^2.
+\end{equation}
+For diameter $D$ there are at most $V=2(2D+1)^3$ available
+vertices and at most $V^k/k!$ choices of the prescribed set.
+The orders have at most $2^n$ choices. Use
+\eqref{eq:03fixedorders}, then sum $2^{-D}V^{k+r}/(k!r!)$.
+The geometric moment of order $3m$, $m=k+r$, costs at most
+$C^m(3m)!$. Now $(3m)!\le27^m(m!)^3$ and $m!/(k!r!)\le2^m$.
+
+The partition sum selects vertex-disjoint graphs $P$.
+In the log, an ordered list of $l$ graphs has multiplier
+$1/l!$ times the alternating sum over connected spanning
+subgraphs of its intersection graph, allowing repeated graphs
+in the list. This follows by expanding the incompatibility
+factors $1-\ind_{\{P_i\cap P_j\ne\varnothing\}}$ and grouping
+connected components. The absolute value of that alternating
+sum is bounded by the number of spanning trees. Indeed, fixing
+a total edge order and grouping by the greedy minimum tree
+leaves each extra edge either forbidden or optional, so each
+tree contributes zero or a sign.
+
+Root a tree at a graph meeting $v$. Ordering its children at
+every vertex replaces the labelling factor by
+$\prod_i 1/r_i!$, where $r_i$ counts children. More precisely,
+allow all $l$ choices of the root and all orders of the children,
+then divide by $\prod_i r_i!$ and cancel $l!$ by labelling the
+ordered tree. Each child can be attached at any one of at most
+$|P_i|$ vertices of its parent. The diameter of the union
+is at most the sum of the diameters. Apply \eqref{eq:03rooted}
+from the leaves upwards. With orders $n_i\ge1$ summing to $n$,
+\[
+ \prod_i(n_i+r_i)!\le 2^{n+l-1}(n-1)!,
+       \qquad \sum_i(n_i+r_i-1)=n-1.
+\]
+There are at most $4^l$ ordered tree shapes by their walk
+encodings and at most $2^n$ compositions of $n$. This proves
+the bound for the log. It concerns formal coefficients and
+does not assert convergence of the series.
+
+Allocate each term equally to its vertices. Its contribution
+depends on the signs only within its vertical range. The
+coefficient per vertex in any rectangular box with all
+exterior prices $u(a)$ therefore differs from the mean of
+these infinite-volume local sums by
+\begin{equation}\label{eq:03boundaryco}
+                    O_b(L_1^{-1}+L_2^{-1}+H^{-1}).
+\end{equation}
+Indeed the contribution of a given diameter is lost only
+within that distance plus one lattice spacing from the boundary. This argument works
+for every extension of the signs beyond the box. Averaging
+over a stationary sign law defines continuous affine
+coefficients $c_j$. To obtain $F_j$ take the mean of
+the two infinite-volume sums at the origin. If signs agree
+on $[-l,l]$, differing terms have diameter greater than $l$,
+so the weighted estimate gives variation at most
+$2^{-l} C^j(j!)^2$.
+
+One consequence, for $j\ge6$, is
+\[
+ |c_j(\alt)-c_j(\nu)|\le C^j(j!)^2 d_\nu .
+\]
+Indeed, average $F_j$ with its image under simultaneous
+sign reversal, which preserves every coefficient by reflection.
+Compare a sample with the alternating word agreeing at zero.
+The first failure of agreement in $[-l,l]$ requires a same-sign
+pair there, of probability at most $2l d_\nu$ by the union
+bound. Sum the modulus over the first failing radii.
+We retain this argument for its termwise estimates on the
+original marked graphs. Grouping terms below will improve
+the order dependence and control the remainder.
+
+Lemma~\ref{lem:03source} shows that a finite square prism
+with all exterior slots at $u(a)$ has no terms of orders
+one through five. At order six, sending its height to
+infinity first gives the coefficient in
+Theorem~\ref{thm:03six} for the difference of pressures.
+For a fixed base this follows also by the simple isolated
+eigenvalue at zero, since both end vectors have nonzero
+projection onto its eigenspace. The boundary estimate
+\eqref{eq:03boundaryco} then identifies
+$c_6(\alt)-c_6(\sigma)=L_\sigma$. The bounds extend to
+stationary laws by continuity, for example by periodically
+repeating a long random sample and averaging.
+
+\subsection{A bound on changes of label}\label{sec:03peierls}
+
+Fix a sufficiently large dyadic $m$, put $B=m$ and group
+$B^3$ gates of side $m$ into a coarse cell. Write $R=(mB)^3$
+for the number of original cells it contains. A finite
+rectangular box $\Lambda$ of coarse cells carries arbitrary
+signs, one per original layer. Denote by $Z(a)$ its sum with
+all external slots at $u(a)$, divided by $z(a)^{2R|\Lambda|}$.
+
+\paragraph{Exact coordinates on a face.}
+Let $X$ have the four true products at zero as its first
+columns on a face, completed by an orthonormal basis of their
+orthogonal complement. Its unitary polar factor $O$ is the
+orthonormalization used in \eqref{eq:blockgate}. Both
+$X-O$ and $X^{-1}-O^*$ have norm $O(e^{-cm^2})$.
+Use $X$ on each input, $X^{-1}$ on each output, so the
+changes cancel on joined wires. The choices can be made
+locally for each face type. In these coordinates write the
+gate as
+\[
+                  X_{\rm out}^{-1}K_{\rm phys}(a)X_{\rm in}
+                            = G+E(a),
+\]
+where products over three faces are understood. The reference
+$G$ still uses the orthonormal coordinates $O$ and is exactly
+\eqref{eq:blockgate}. Outside $\Lambda$ use the dummy gate
+$|000\rangle\langle000|$ with no perturbation. Here $0$
+denotes the label for $u(0)$, while $*$ is the empty state.
+
+For each cut input compose the inside gate on the right
+with $I+(p-e_0)e_0^*$, where $p=X^{-1}u(a)^{\otimes m^2}$.
+For each cut output compose on the left with
+$I+e_0(p'-e_0^*)$, where $p'=u(a)^{\mathsf T\otimes m^2}X$.
+Include these changes in $E$. This realizes the prescribed
+prices exactly. The entries are holomorphic near zero.
+Telescoping over $2m^3$ gates, each of norm at most
+$1+C|a|$, and over the external products gives, for
+$m^3|a|\le c_0$,
+\begin{equation}\label{eq:03gateerror}
+             \|E(a)\|\le C(m^3|a|+e^{-cm^2}).
+\end{equation}
+Most importantly, $E(0)|lll\rangle=0$ exactly for every
+label in the bulk and for $l=0$ even at a cut.
+
+In the bulk the labels $0,1,2$ are interchangeable for all
+$a$. Multiply occupied wires by $\omega$ on inputs to $U$
+and outputs from $V$, by $\bar\omega$ on the other wires.
+These input and output unitaries intertwine every physical
+gate since the allowed degrees are multiples of three.
+On the columns of $X$ they permute the three active labels,
+fix $*$ and act unitarily on the complement. The same holds
+for $O$, since the Gram matrix commutes with this action.
+Thus the change of labels also intertwines $G$ and $E$.
+
+For a bulk gate put $e_l(a)=\langle lll|E(a)|lll\rangle$.
+We have
+\begin{align}
+ e_0(a)&=O(m^3e^{-cm^2}|a|+m^6|a|^2),\notag\\
+ E(a)|***\rangle&=e_*(a)|***\rangle,\qquad
+  1+e_*(a)=(w_0(a)/z(a))^{2m^3}.
+                                                 \label{eq:03splitting}
+\end{align}
+For the first derivative of $e_0$ replace the output rows
+of $X^{-1}$ by the true product bras at zero, at cost at
+most $Cm^3e^{-cm^2}$. All other gates pass the product
+in either direction, so the differentiated gate has all
+slots at $u(0)$. Its entry vanishes by $z'(0)=w_0'(0)/9$.
+The second derivative bound follows by telescoping or
+Cauchy's estimate. The second identity follows from the
+unique empty continuation of empty inputs.
+
+Fix for the rest of the proof
+\[
+       r_0=m^{-16},\qquad |a|\le r_0,\qquad
+       s=C(m^3r_0+e^{-cm^2}),\qquad u_0=B^3s=O(m^{-10}).
+\]
+
+\paragraph{Local tests.}
+In the expansion choose $G$ or $E(a)$ at each actual gate.
+Mark a coarse cell if it contains any choice of $E(a)$.
+We make a further decomposition at every time multiple of
+$B$. For a coarse cell $p=(i,j,k)$, at time
+$t_p=B(i+j+k)$ take the square of input triples with
+spatial addresses in
+\[
+        [(i-8)B,(i+9)B)\ \times\ [(j-8)B,(j+9)B).
+\]
+Insert the four orthogonal projections onto the four
+constant-label products on this square, and the remaining
+projection, denoted by $Q$. More precisely, expand the
+identity as their sum. The projections at a given time
+commute even on overlapping squares. Call a cell a centre
+if it was marked or its test is $Q$. All distances between
+coarse cells below use the maximum norm. Let $\mathcal D$ be the
+union of the closed $100$-neighbourhoods of the centres.
+Only a finite set of cells is relevant, since far outside
+the box the dummy gates enforce $0$.
+
+A cell at distance greater than $32$ from all centres is
+forced to a single label, including its input and output
+wires. Indeed it has a constant test, and the gates needed
+to propagate it to the cell are unperturbed. During the next
+$3B$ steps a square shrinks on each side by at most $3B$.
+Thus there is room even for the immediate neighbours of
+the cell. In this propagation all gates preserve the constant
+label or kill the term. Every predecessor used is within
+$32$ coarse cells, using $k_{\rm gate}=t-i_{\rm gate}-j_{\rm gate}$
+in gate coordinates. Cells of this kind that are neighbours
+at distance one must have the same label. For instance the
+later test is at most $3B$ steps later, and its square meets
+the part forced by the earlier one.
+
+The important bound is that specifying $Q$ far from the
+chosen perturbations is expensive. Select any $Q$ cell
+at distance greater than $32$ from every marked cell.
+During the $B$ steps starting at its test there is no other
+test time. On this interval the input square can expand
+by $B$ on each side while staying inside unperturbed gates.
+The two consequences of \eqref{eq:blockgate} give a factor
+$\beta^{B/2}$. At the same time we may use this estimate
+for all such cells whose spatial squares enlarged by $B+2$
+are disjoint. A greedy choice takes a fixed positive fraction
+of the available tests, since at a fixed time their centres
+are spaced on a grid of mesh $B$. Different time intervals
+are disjoint. At the other gates use norm one for $G$ and
+the dummy gates and $s$ for $E(a)$. All these estimates also
+hold with constant labels prescribed on any additional wires,
+using one-wire projections in the coordinate basis. Such
+projections preserve every constant product or give zero.
+In the two-step estimate they commute with the intermediate
+diagonal projections and cannot increase the cost.
+
+\paragraph{Separation into components.}
+Use adjacency at distance one throughout, including diagonals.
+Fix the centres, the perturbation choices and the tests.
+Outside $\mathcal D$ all wires are prescribed by the label of their
+component. A region of only fixed wires has weight one
+if compatible, zero otherwise. After fixing the labels
+on the neighbouring cells outside each component of $\mathcal D$,
+the remaining sums in different components factor.
+Here are details concerning the range of this assertion.
+Insert the forced coordinate projections at every wire
+of cells farther than $32$ from the centres. The only
+remaining variable wires lie within $33$ of a centre.
+Each test uses cells at distance at most $18$ from its own
+cell. Thus every test on variable wires lies strictly
+inside the same $100$-neighbourhood union and cannot involve
+another component. Tests farther away just check agreement
+of the forced labels. The square of each such test
+includes an address in its own cell and is connected in
+the cell adjacency just specified. Thus if it meets only
+fixed cells its label agrees with their common value. In particular separating two components by a single
+layer of fixed cells suffices. Conversely, records in the
+components with matching exterior labels combine by inserting
+these fixed wires. This proves the factorization, including
+the dummy boundary. One can equivalently cut each variable
+network off in the fixed collar between distances $55$ and
+$90$ and contract it with unit coordinate vectors.
+
+For a fixed component of size $n$, summed over internal choices
+with the specified neighbouring labels, the absolute bound is
+\begin{equation}\label{eq:03contour}
+   \left[C\left(B^3s+e^{-cB}\right)^{1/C_0}\right]^n
+          =:\theta^n
+\end{equation}
+for absolute $C,C_0,c>0$, when $B^3s$ is sufficiently small.
+Indeed, let $j$ be the number of marked cells and $l$ the
+number of selected distant $Q$ cells in the greedy choice.
+Every centre lies within $32$ of a marked cell or is one of
+the distant tests, of which a bounded fraction was selected.
+Thus $n\le C_0(j+l)$. The sum of norm prices within a marked
+cell is at most $(1+s)^{B^3}-1\le2B^3s$. A selected test
+costs $\beta^{B/2}$. All remaining choices of cell types,
+tests and fixed labels cost at most $C^n$. For the norm
+estimate within a component, keep the fixed wires as
+projections in the intervening slices. The neighbourhood
+used by each selected test is contained in the component,
+so the same two-step estimate applies. This proves
+\eqref{eq:03contour}.
+
+\subsection{Summing the interiors}\label{sec:03islands}
+
+\paragraph{Geometry.}
+Fill a component $C$ of $\mathcal D$ by adjoining the finite components
+of its complement, to form its hull. The diameter does not
+increase since everything outside the coordinate box reaches
+infinity. The exterior neighbours of a hull are connected.
+For clarity, in the graph with all diagonal edges every
+cycle modulo two is generated by triangles. Resolve diagonals
+into coordinate steps and tile coordinate squares by triangles,
+using the commutation of coordinate steps. Partition the
+edges across the hull boundary into classes by linking those
+on a common triangle. The indicator of any one class sums to
+zero modulo two around every triangle, so is a difference
+of vertex labels obtained by integration along paths.
+These labels are constant on the hull and on its complement
+by connectivity. A nonempty class must therefore contain
+every crossing edge. The exterior endpoints along each link
+coincide or are adjacent. This proves the assertion.
+
+Hulls of distinct components are nested or disjoint and
+nonadjacent. Indeed an unfilled component lies wholly in
+one complementary component of the other, and every edge
+out of a hull starts in the original component. In particular
+if neither surrounds the other, each hull lies in the
+infinite complementary component of the other. The exterior
+neighbours of a hull are outside $\mathcal D$ and thus have a common
+label.
+
+The same proof applied to a bounded complementary component
+$U$ shows that its collar of sites next to $C$ is connected.
+Indeed the complement of $U$ consists of $C$ and all its
+other complementary components, each touching $C$.
+Write
+\[
+ F_U=\{x\in U:\operatorname{dist}(x,C)>1\}.
+\]
+Its complement is connected. For $n=|C|$ we will use
+\begin{equation}\label{eq:03surfacevolume}
+         \sum_U |F_U|^{2/3}\le\sum_U|U|^{2/3}\le n ,
+\end{equation}
+where $U$ runs over the bounded components. In fact $|U|^2$
+is at most the product of its three coordinate projection
+sizes. Bound $\ind_U$ by the product of the three projection
+indicators, sum first in the third coordinate by Cauchy--Schwarz
+and then in the other two together by the same inequality.
+Each projected point gives two boundary edges in the missing
+direction. All these edges end in $C$, which can receive at
+most $6n$ of them. Use the arithmetic--geometric mean inequality.
+
+\paragraph{Contours.}
+A contour $\Gamma$ specifies a support $C$ as above, a label
+$l$ outside and a label $s_U$ on the collar in each $U$.
+Its weight $w_l(\Gamma)$ is the sum over the records giving
+this single component with these prescribed neighbours.
+One may fill the holes uniformly and evaluate the finite
+network in a uniform exterior. All values in the fixed
+collars are then prescribed by the labels. In the presence
+of dummy gates use exterior label $0$ and discard incompatible
+fillings. The number of choices with $|C|=n$ through any
+given site is at most $C_1^n$, by walking twice along a
+spanning tree and prescribing neighbouring labels.
+
+With no perturbation the uniform input propagates, so there
+is no contour. At $a=0$ the same propagation kills every
+term containing a first $E(0)$ by the exact coordinates.
+In particular every contour of active exterior in the bulk
+vanishes at zero. At any $a$, a nonzero contour contains
+a marked cell and hence its entire closed ball of radius
+$100$. With just one $E$ all tests are uniform, by propagation
+from both ends to this gate using $G$ and its adjoint.
+The support is then one such ball. Its one-perturbation
+weight is the sum of $e_l(a)$ over the $B^3$ gates of the
+central cell.
+
+We will use the following bounds for the bulk contours
+with active exterior. There are numbers $b_\Gamma$
+independent of $a$ such that for $|a|\le r_0$,
+\begin{equation}\label{eq:03bulkprice}
+ |w_l(\Gamma)|\le |a| b_\Gamma,\qquad
+ \sup_x\sum_{C\ni x} e^{100|C|} b_\Gamma\le \epsilon_m R,
+               \quad \epsilon_m\longrightarrow0 .
+\end{equation}
+Here and below sums over supports include the contour data.
+Indeed for just one perturbation the bound on the circle
+$|a|=r_0$ is $O(B^3(m^3e^{-cm^2}r_0+m^6r_0^2))=o(Rr_0)$,
+by \eqref{eq:03splitting}. For two or more perturbations
+the proof of \eqref{eq:03contour} gives the bound
+\[
+       C_2^n u_0^{3/2}(u_0+e^{-cB})^{n/(4C_0)} .
+\]
+Reserve one quarter of each small factor for the size bound.
+The other three quarters pay for at least two perturbations.
+If both are in one cell use
+$(1+s)^{B^3}-1-B^3s\le 2u_0^2$ there.
+Since $u_0^{3/2}=o(Rr_0)$, summing with the stated exponential
+weight and dividing by $r_0$ gives \eqref{eq:03bulkprice}
+by the maximum principle applied to $w_l(a)/a$.
+At cut faces the original bound $\theta^n$ will suffice.
+
+\paragraph{Regions with a prescribed exterior.}
+For finite $F$ with connected complement, work first in the
+bulk and write $Z_l(F)$ for the sum with outside label $l$
+and all supports contained in $F$. Put
+$I(F)=\{p:\overline B_{100}(p)\subset F\}$. Cyclic symmetry
+gives $Z_0(F)=Z_1(F)=Z_2(F)$. Moreover,
+\begin{equation}\label{eq:03empty}
+ Z_*(F)=\exp\{2R |I(F)|\log(w_0/z)\}.
+\end{equation}
+Indeed empty inputs propagate through every choice of $G$
+or $E$, with the scalar in \eqref{eq:03splitting} for $E$.
+No test can give $Q$. The perturbations can be chosen
+independently in precisely the cells of $I(F)$.
+Here $w_0/z=(1-3a)(1+a)$.
+
+For active exterior $0$ replace the weight of each contour by
+\begin{equation}\label{eq:03inside}
+ W(\Gamma)=w_0(\Gamma)\prod_U
+                 \frac{Z_{s_U}(F_U)}{Z_0(F_U)} .
+\end{equation}
+Here $w_0(\Gamma)$ denotes the contour weight, distinguished
+by its argument from the original vertex entry. The exact sum
+$Z_0(F)$ is the gas of these contours in $F$, with two
+contours incompatible if their \emph{supports} intersect
+or are adjacent. Indeed group by maximal hulls. Outside
+them the label is $0$, as erasing each and restoring its
+exterior label gives a constant configuration. All holes
+of any selected support are in $F$ by connectedness of the
+complement. The choices strictly inside a hole have their
+supports in $F_U$. In the gas, summing them gives $Z_0(F_U)$
+by induction, cancelling the denominator and leaving the
+correct sum for the prescribed label. This proves the identity
+whenever the smaller denominators are nonzero, starting with
+the empty region.
+
+\paragraph{Control on complex discs.}
+Choose $\delta_0>0$ sufficiently small compared with both
+$r_0$ and $1/R$. For every
+\[
+         |\xi|\le r_0/2,\qquad \Re \xi\ge |\xi|/2
+\]
+we claim that $Z_0(F)$ is zero-free and has a holomorphic
+log satisfying
+\begin{equation}\label{eq:03phase}
+ |\log Z_0(F)|\le \epsilon_m R |a|\,|I(F)|
+ \quad\text{on}\quad
+       |a-\xi|\le\delta_0(1+|F|)^{-1/3}.
+\end{equation}
+Induct on $|F|$. The disc for a smaller region contains this
+disc. For a hole with label $*$ put $H=F_U$, $h=|H|$.
+By \eqref{eq:03empty} and the induction hypothesis, on
+the disc for $H$,
+\[
+ \log\left|\frac{Z_*(H)}{Z_0(H)}\right|
+ \le R|I(H)|\big(-4\Re a+C|a|^2+\epsilon_m|a|\big)
+ \le C R\delta_0 h^{2/3}.
+\]
+Indeed the expression in parentheses is nonpositive at
+$\xi$ for large $m$ and increases by at most $C|a-\xi|$.
+The other ratios equal one. By \eqref{eq:03surfacevolume},
+taking $\delta_0$ small gives
+\begin{equation}\label{eq:03effective}
+               |W(\Gamma)|\le e^{|C|}|w_0(\Gamma)|.
+\end{equation}
+
+For completeness, use the connected expansion of the logarithm
+and the spanning tree bound proved in
+Section~\ref{sec:03coefficients}, now with the new incompatibility.
+For a cluster put $N=\sum_i|C_i|$, counting multiplicity.
+Even after multiplying each term by $e^{10N}$, the absolute sum
+of log terms meeting a specified site is at most
+$\epsilon_m R|a|$. Root a tree there. For fixed root
+$\Gamma$ the sum including all descendants costs at most
+$e^{11|C|}|W(\Gamma)|$ by induction on the height. In fact
+each child can be attached at any of at most $27|C|$ sites,
+and summing with the factors $1/j!$ for $j$ children gives
+at most $\exp(27|C|\epsilon_m R|a|)\le e^{|C|}$.
+The root sum follows from \eqref{eq:03bulkprice}
+and \eqref{eq:03effective}. The argument also works with
+the individual weights replaced by their majorants.
+Absolute convergence gives the log identity by exponentiating
+the formal series, or by first multiplying all weights by a
+common variable of modulus less than one. Every contributing
+cluster meets $I(F)$, so summing over these sites proves
+\eqref{eq:03phase} and completes the induction.
+
+\paragraph{Cut faces.}
+Enclose $\Lambda$ in a collar of $200$ dummy cells on
+every side. No centre is more than $20$ cells outside
+$\Lambda$, since a test farther out sees only dummy gates
+and their predecessors. Use the gas with exterior $0$ on
+this enlarged box. If a bounded complementary component
+$U$ contains a dummy cell, follow a ray of dummy cells away
+from the box until it hits $C$. The last site before $C$
+forces $s_U=0$. In this case use ratio one in
+\eqref{eq:03inside}, even for a hole with cut faces.
+If $s_U\ne0$, then $U$ lies entirely in $\Lambda$.
+Any cell there touching the exterior of $\Lambda$ is in
+the collar next to $C$, since its exterior neighbour must
+be in $C$. Thus all supports in $F_U$ and their variable
+networks are in the bulk. Both sums for this ratio are
+exactly the bulk sums. A cut gate outside the supports
+passes the fixed label by its $G$ term. Only the dummy
+gates enforce label $0$. In particular erasing a maximal
+hull in a region of exterior $0$ is compatible with every
+dummy gate. These observations give the same outermost-hull
+identity for $Z(a)$, also in subregions with exterior $0$.
+For a contour meeting the boundary use
+$|W(\Gamma)|\le e^{|C|}\theta^{|C|}$. The same rooted tree
+bound now gives a uniform constant per site, still with
+weight $e^{10N}$.
+
+
+\subsection{A local formula and the cost of adding repeats}
+
+\paragraph{Regularity.}
+Consider a single log term with total size $N$, in the bulk
+or with cut faces. Its weights are holomorphic and obey
+the preceding bounds throughout
+\[
+                 |a-\xi|\le c_1 N^{-1/2}.
+\]
+Indeed the only denominators in a contour weight are for
+holes of volume at most $|C|^{3/2}$ by
+\eqref{eq:03surfacevolume}. Use \eqref{eq:03phase} on their
+discs and take $c_1\le\delta_0/2$. This argument applies
+term by term, independently of the size of the box. The
+majorants in the tree bound can be used simultaneously for
+these different radii, replacing $|a|$ by $r_0$.
+Consequently the sum through a site of absolute $k$th
+derivatives divided by $k!$, even with weight $e^{5N}$,
+is bounded by
+\[
+             C\sup_{N\ge1} e^{-5N}(2\sqrt N/c_1)^k
+                          \le C^{k+1}\sqrt{k!}.
+\]
+Here we used Cauchy's formula and $x^k\le k!e^x$.
+This is a bound on the grouped terms, which retain
+cancellations inside the contours.
+
+Allocate each log term equally to the sites of the union
+of its supports. This union is connected in the chosen
+adjacency and has diameter at most $N$. The holes used
+in its calculation lie within its coordinate box.
+Divide the bulk sum assigned to the origin by $2R$ and
+denote it by $\Phi(a,\sigma)$, using the sign at index zero
+for the first layer in the origin cell. A term sees only
+signs within $mB(N+3)$ layers of zero. For
+$\xi\in[0,r_0/2]$, therefore,
+\begin{align}
+ \left\|\frac{\partial_a^k\Phi(\xi,\cdot)}{k!}\right\|_\infty
+ &\le C^{k+1}\sqrt{k!}, \notag\\
+ \sup_{\sigma_{[-l,l]}=\sigma'_{[-l,l]}}
+ \frac{|\partial_a^k\Phi(\xi,\sigma)-
+         \partial_a^k\Phi(\xi,\sigma')|}{k!}
+ &\le C^{k+1}\sqrt{k!}\,e^{-c_2 l}.                  \label{eq:03variation}
+\end{align}
+Termwise differentiation up to zero follows by uniform
+convergence at every order. On the interior of the sector
+of centres $\xi$ the sum is holomorphic by local uniform
+convergence there.
+
+In a physical box each bulk contribution is unchanged until
+its range meets a cut. Including the dummy collar, the
+sum of the differences for each fixed derivative is bounded
+by a constant times the surface area, by the exponential
+weight in $N$. Average over a stationary sign law. Every
+coarse cell then gives the same expected bulk sum. Thus
+for real $0\le a\le r_0/2$,
+\begin{equation}\label{eq:03potential}
+                p_\nu(a)=\log z(a)+\int\Phi(a,\sigma)\,d\nu .
+\end{equation}
+Indeed the finite logarithm is the branch real at zero,
+as every nonempty contour with exterior $0$ vanishes there.
+The open boxes with prices $u(a)$ give the pressure by the
+surface estimate of the main article, since the prices are
+bounded above and below by positive constants. In detail,
+the free log sum per vertex for a word $C$ of height $H$
+on a square of side $L$ is $f(C)/(2H)+O(1/L)$.
+Pricing all cut legs adds $O(1/L+1/H)$. The mean of
+$f(C)/(2H)$ is $p_\nu+O(1/H)$ by the bounded joining cost.
+The derivative comparison with the open boxes identifies the
+coefficients in \eqref{eq:03potential} with those of
+Section~\ref{sec:03coefficients}.
+
+Average $\Phi$ with its simultaneous sign reversal, which
+leaves \eqref{eq:03potential} unchanged by reflection.
+It now depends only on $b$. Agreement of the bits from
+$-l$ to $l-1$ gives agreement of the signs on $[-l,l]$
+after at most one simultaneous reversal. Under the coupling
+the probability of failure is at most $2lD$. Sum
+\eqref{eq:03variation} at the first failing radii.
+The expected difference of the normalized derivatives is
+bounded in modulus by $D C^{k+1}\sqrt{k!}$, increasing $C$
+if necessary. Taylor's integral remainder gives
+\eqref{eq:03bulk} and the assertion involving $L_\nu$.
+
+\paragraph{A change of one junction.}
+We finish the proof of Theorem~\ref{thm:03bulk}.
+First take periodic bit words of common length $H$. Any such
+word lifts to signs of period dividing $2H$. Add a single
+repeat by changing one bit from zero to one, leaving the
+others unchanged. We claim that $H$ times the increase of
+$L$ belongs to $[.0862,.1028]$.
+
+In the two explicit pairs of Theorem~\ref{thm:03six},
+splitting an interval of length $i+j$ into lengths $i,j$
+increases the sum of the factors $1-\beta^l$ by
+$(1-\beta^i)(1-\beta^j)$. If this is the first repeat,
+the increase is $1-\beta^H$. Thus the two contributions
+in the limit are between
+\[
+      A=\frac9{196}(7/8)^2+\frac3{64}(31/32)^2
+                \quad\text{and}\quad
+      B'=\frac9{196}+\frac3{64}.
+\]
+
+For every other group use the convergent series obtained
+by iterating the recurrence for $t_j$ in the proof of
+Theorem~\ref{thm:03six}. Its contribution to the pressure
+coefficient is the mean over $i$ of
+\[
+ \frac12 \sum_{t\ge0} f_{\sigma_i}^{\mathsf T}
+    M_{\sigma_{i+1}}\cdots M_{\sigma_{i+t}}
+                              d_{\sigma_{i+t+1}}
+\]
+per translation class. Conjugation by inversion shows
+each summand depends only on the $t+1$ intervening bits.
+After the parity sign change all entries are nonnegative.
+For $\norm M\le\gamma$ the summand, with its half, lies in
+$[0,\|d\|^2\gamma^t/2]$. At most $t+1$ starting positions
+modulo $H$ can be affected. For $t=0$ the increase of
+the loss is $(\|d\|^2-\langle f,d\rangle)/2$ after
+multiplication by $H$.
+
+For the five masks of widths $(2,2,2)$ this last number
+is $1/128$, and $\|d\|^2=17/1024$, $\gamma=1/52$ suffices.
+For the remaining groups that can contribute, the sum of
+$\|d\|^2$ is at most
+$T=19/8192+(27/65536)(32/31)$ and $\gamma=1/8$ suffices.
+The combined uncertainty from $t\ge1$ is at most
+\[
+ E_1=\frac{17}{2048}\big((52/51)^2-1\big)
+          +\frac{T}{2}\big((8/7)^2-1\big)<.000749.
+\]
+The claimed interval follows from
+$A+1/128-E_1>.0862$ and
+$B'+1/128+T/2+E_1<.1028$.
+
+Telescope the changes in either direction. Periodically
+repeat long samples of a stationary coupling and average
+over translations. Continuity of the coefficient gives the
+same estimate for arbitrary coupled stationary laws.
+Equation~\eqref{eq:03bulk} with $k=7$ absorbs an error
+$O(a^7D)$ by reducing $a_*$, giving \eqref{eq:03order}.
+\hfill$\square$
+
+This proof supplies no numerical lower bound on $a_*$.
+The binary value $a=(r^2-2)/3$ with $r^3-3r+1=0$ in $(1,2)$
+is approximately $.115765$. The separate comparison at
+this value remains necessary.
+
+\subsection{The spacing of repeats}\label{sec:03spacing}
+
+We now fix the density $d=\Pr(b_0=1)$ and optimize over
+stationary laws. Write $p_*(d,a)$ for the minimum, and use
+$[w]$ for the probability of the bit string $w$. Set
+\[
+ \rho=[10],\qquad
+ E_k=[0^{k+1}]+\sum_{l=1}^{k-1}(k-l)[10^{l-1}1].
+\]
+In a cycle with at least one repeat, $E_k$ is the sum of
+the distances of the successive gap lengths from $[k,k+1]$,
+divided by the cycle length.
+
+\begin{theorem}\label{thm:03spacing}
+For all sufficiently small $a>0$,
+\begin{equation}\label{eq:03chord}
+ .0056\rho\ \le\
+ \frac{(1-d)p_\alt(a)+dp_\cub(a)-p_\nu(a)}{a^6}
+ \ \le\ .008\rho .
+\end{equation}
+There is a constant $c>0$ such that, for
+$1\le k\le c\sqrt{\log(1/a)/a}$ and $1/(k+1)\le d\le 1/k$,
+\begin{equation}\label{eq:03equalgaps}
+             p_\nu(a)-p_*(d,a)\ge .02\,a^6\,8^{-k}E_k .
+\end{equation}
+Thus the unique maximizing bit law is the mixture of the
+two constant sequences. Every minimizing bit law in the
+stated range has only gaps $k,k+1$. At $d=1/k$ it is the
+uniform translate of the sequence with a one every $k$
+steps. At order six alone both estimates hold for all $k$,
+with pressures divided by $a^6$ replaced by $c_6$ and its
+constrained minimum.
+\end{theorem}
+
+Every stationary bit law lifts by a fair initial sign.
+The pressure is a continuous affine functional of the bit
+law by \eqref{eq:03potential}, so both optima exist.
+The assertion for $E_k=0$ follows by forbidding the listed
+finite strings. In particular there can be no component
+supported on the all-zero sequence.
+
+\paragraph{The chord.}
+Write
+\[
+                 A_0=9/196,\qquad B_0=3/64,\qquad
+                 V_l=A_0\,8^{-l}+B_0\,32^{-l}.
+\]
+Up to an affine function of $d$, $c_6$ is the sum of
+$V_l$ over consecutive repeats a distance $l$ apart, per
+unit length, plus expectations of functions $F_t$ on
+$t+1$ bits. As in the proof of \eqref{eq:03order},
+\[
+             \op{osc}F_t\le u_t=
+               \frac{17}{2048}\,52^{-t}+\frac{T}{2}\,8^{-t}.
+\]
+The explicit part of the chord deficit lies between
+$(V_1-V_2)\rho$ and $V_1\rho$. Indeed a gap longer than
+one begins with $10$. For the other terms replace each
+interval by the constant word given by its first bit.
+The probability of changing anything is at most $2t\rho$,
+since $[10]=[01]$. Thus the uncertainty is at most
+\[
+                 2\rho\sum_{t\ge1}tu_t < .000781\rho .
+\]
+The remainder after division by $a^6$ costs $O(a\rho)$ by
+the same comparison in \eqref{eq:03variation}. More explicitly,
+telescope the Taylor remainder of the symmetrized local
+function on increasing bit intervals, filling the exterior by
+zeros. The terms of interval length $t+1$ are bounded by
+$Ca e^{-c_3t}$. This gives \eqref{eq:03chord}.
+
+\paragraph{A bound with the sharp rate in height.}
+For $j\ge6$ we can write $c_j$ as a constant plus expectations
+of functions $F_{jt}$ on $t+1$ bits with
+\begin{equation}\label{eq:03sharprange}
+       \|F_{jt}\|_\infty\le
+                C^j j!\,(t+j)^{j-6}\,8^{-t},\qquad t\ge0 .
+\end{equation}
+We give details because exponential decay at an unspecified
+rate would give a much shorter range in \eqref{eq:03equalgaps}.
+
+Take a graph $P$ as in \eqref{eq:03fixedorders} of order $n$,
+height $H$ in layers and larger horizontal width $W$.
+Both ranges are determined by the prescribed sites. For
+fixed prescriptions we claim
+\begin{equation}\label{eq:03joint}
+                      \sum_P |w(P)|\le C^n 8^{-H} 2^{-W}.
+\end{equation}
+Use the sweep of Lemma~\ref{lem:03sharp} layer by layer,
+taking the wider horizontal coordinate to be $x$. In a
+positive layer read columns in decreasing $x$ and sites
+within them in decreasing $y$, with $V$ before $U$.
+Invert addresses for a negative layer. The rescaling still
+cancels along each wire. Remember all physical columns
+visited so far and include every column of a prescription
+from the outset.
+
+In a fresh column there is no incoming vertical mark.
+The $U$ gate therefore copies its input to both horizontal
+outputs. The $V$ gate updates the carry down the column.
+A zero arriving across the column boundary leaves the carry
+unchanged. A one sends zero to one and one to a fair bit.
+With $s\ge1$ arriving ones the probability to finish at zero
+is $(1+2(-1/2)^s)/3\le1/2$. All arrivals are known before
+the column is read. Multiply by two at this first visit,
+so its conditional mass is still at most one. Without
+arrivals it stays empty. Connectivity requires a visit to
+every column between the two extremes.
+
+The three factors of two for surviving an ordinary active
+layer can be charged at the same time. The two extreme
+$U$ tests of Lemma~\ref{lem:03sharp} are in columns of the
+incoming mask $S$, already visited. Put $h=\min_S(x+y)$
+in the current coordinates. Every active $V(x,y)$ on
+$x+y=h-1$ must use both edges from the row above. In
+particular $U(x,y+1)$ is in $S$, by extremality. Thus the
+third test can be made at the first gate on that row in
+an old column with a nonzero input. On surviving histories
+such a gate exists and it must suppress the same-cell
+output. Each of the three tests is decided upon before
+sampling that gate and requires a fair choice. They use
+distinct gates in old columns. Hence all charged row sums
+remain at most one. Every ordinary layer in the span has
+nonempty $S$ by connectivity. At most $n$ layers and $n$
+columns were exempted, proving \eqref{eq:03joint}.
+
+Sum graphs modulo translation with one chosen prescribed
+site in the bottom layer anchored. The prescriptions include
+three distinct sites at each end, by the proof of
+Lemma~\ref{lem:03source}. For $H=1$ the six payments are
+also distinct. If $s$ sites are prescribed, choose the six
+first and the others as an unordered set. There are at most
+\[
+               C^n H^{s-6}(W+1)^{2s}/(s-6)!
+\]
+choices, including their orders. To bound the logarithm
+use the ordered trees of Section~\ref{sec:03coefficients}.
+A nonroot graph has a choice of a vertex for its attachment
+to its parent, and a graph with $r$ children has at most
+$|P|^r$ choices of their attachment sites. For a fixed height
+the resulting bound for one graph, allowing the extra vertex
+even at the root, is
+\[
+ \begin{split}
+   C^{n+r}8^{-H}H^{n-6+r+1}
+    \sum_{s=6}^n\sum_{W\ge0}
+    \frac{2^{-W}(W+1)^{2(s+r+1)}}{(s-6)!\,r!}
+       \ \le\ C_1^{n+r}8^{-H}H^{n-6+r+1}(n+r)! .
+ \end{split}
+\]
+Indeed $|P|\le 2H(W+1)^2$. Use the geometric moment,
+$(2m)!\le4^m(m!)^2$ and the binomial bound. At the root
+omit the extra factor $H$ since the density counts one
+translate per cell. This counting works for nonconstant
+signs by fixing relative positions of the prescriptions
+and summing with the given signs. Equivalently one may
+choose the relative translations along the tree from the
+bounding rectangles before summing any graphs.
+
+For $m$ graphs of total order $j$ and total height $L$
+there are at most $L^{m-1}$ choices of heights. The total
+power of $L$ including these choices is at most
+$j-6m+2(m-1)+m-1\le j-6$.
+The factorials multiply to at most $C^j j!$ as in
+\eqref{eq:03rooted}. Group by the actual vertical span
+$t+2$ of the union, translating its bottom to zero.
+The span is determined by the translated prescriptions.
+One layer alone gives a constant. Symmetrize in the signs
+and take expectations. Since
+\[
+     \sum_{L\ge t+2}8^{-L} L^{j-6}
+           \le C^j 8^{-t}(t+j)^{j-6},
+\]
+this proves \eqref{eq:03sharprange}.
+
+\paragraph{Intervals with two specified ends.}
+On an interval of bits, write a function $F$ as its value
+at the empty set, its one-site differences, and a term for
+every pair of ones $i<j$. For this term take
+\[
+      F(S)-F(S\setminus\{i\})-F(S\setminus\{j\})
+                                  +F(S\setminus\{i,j\}),
+\]
+where $S$ contains just the ones from $i$ through $j$.
+This identity follows by telescoping in the two endpoints.
+Each difference is bounded by twice the oscillation.
+
+Apply this to the part of $p_\nu/a^6$ left after removing
+the consecutive-gap terms $V_l$. Ignore affine functions
+of $d$. The result is a sum per unit length over
+\emph{all} pairs of ones. Write $r_l(w)$ for the contribution
+of endpoints a distance $l$ apart, with intervening bits $w$.
+The part from $c_6$ satisfies
+\[
+           |r_l^{(6)}(w)|\le 2\sum_{t\ge l}(t-l+1)u_t
+                                        < .00625\,8^{-l}.
+\]
+Here $t-l+1$ counts placements. At higher orders we use
+\eqref{eq:03sharprange} through order $M$. The same summation
+over placements gives the bound
+\begin{equation}\label{eq:03pairtail}
+ |r_l-r_l^{(6)}|
+ \le 8^{-l}\sum_{j=7}^{M}C^jj!(l+j)^{j-6}a^{j-6}
+       +C^{M+1}a^{M-5}\sqrt{(M+1)!}\,e^{-c_4l}.
+\end{equation}
+For the first sum use $(t+j)/(l+j)\le e^{(t-l)/j}$.
+For the second telescope the local Taylor remainder as
+for the chord and apply \eqref{eq:03variation}.
+
+Put $X=\log(1/a)$, $M=\lfloor\epsilon/\sqrt{aX}\rfloor$
+and $K=\lfloor\epsilon\sqrt{X/a}/10\rfloor$, with
+$\epsilon>0$ small. Uniformly for $1\le h\le K$ and $l\ge h$,
+\begin{equation}\label{eq:03pairsmall}
+        |r_l-r_l^{(6)}|\le o(1)\,8^{-h}\theta^{\,l-h}
+\end{equation}
+for some $\theta<1$. Indeed use the same exponential
+bound for $(l+j)/(h+j)$ and $j!\le 6!\,j^{j-6}$.
+The series is dominated by a geometric sum since
+$CaM(K+M)$ is small, and each fixed term tends to zero
+since $aK\to0$. The last prefactor in \eqref{eq:03pairtail}
+is at most $e^{-MX/2}=o(8^{-K})$ for small $a$.
+
+Consider two periodically extended lists of gaps with the
+same number of gaps per period. Compare their pair sums
+over starting ones in one period. At the $j$th following
+one the terms agree if the intervening $j$ gaps agree.
+A changed gap of old length $l$ occurs $j$ times, with
+multiplicity, at distances at least $l+j-1$. Thus the
+change of the pair sums is bounded by a charge per changed
+gap $l\to l'$ of
+\begin{equation}\label{eq:03gapcharge}
+          .0083\big(8^{-\min(l,K)}+8^{-\min(l',K)}\big).
+\end{equation}
+Indeed $.00625\sum_{j\ge1}j8^{1-j}<.0082$ and the error
+costs $o(1)\sum_{j\ge1}j\theta^{j-1}$ by
+\eqref{eq:03pairsmall}. At order six alone take $K=\infty$.
+
+\paragraph{Redistributing length.}
+First take a periodic bit word with at least one repeat
+and $k+1\le K$. Clip every gap into $[k,k+1]$.
+Restore the total length by changing some clipped gaps by
+one within this interval. The mean lies there, so this is
+possible. Charge at most one such final change to each unit
+clipped. Compare $V_l$ with the affine line through its
+values at $k,k+1$. Only gaps outside the interval pay
+an excess. Both exponentials are convex, and the first
+one alone gives, for $s\ge1$,
+\[
+ \begin{array}{c|c}
+ \text{original gap}&\text{lower bound on excess}\\ \hline
+ k-s&A_0(7/8)^2\,8^{-(k-s)}\\
+ k+1+s&A_0(7/8)^2\,s8^{-k}.
+ \end{array}
+\]
+Indeed $1-(1+7s/8)8^{-s}\ge(7/8)^2$ for short gaps.
+For long ones use the first difference of successive
+slopes and convexity.
+
+In units of $8^{-(k-s)}$ for a short gap and $s8^{-k}$
+for a long one, \eqref{eq:03gapcharge} costs at most
+\[
+ .0083
+ \begin{cases}
+   1+8^{-s}+(9/8)s8^{-s},\\
+   1/(4s)+9/8 ,
+ \end{cases}
+ \qquad\text{respectively}.
+\]
+We used the triangle inequality if a gap was changed twice.
+Both costs are less than $.012$, whereas
+$A_0(7/8)^2>.035$. The gain exceeds $.02s8^{-k}$ per
+modified original gap outside the interval. Divide by the
+period and restore $a^6$.
+
+For a stationary law, approximate its finite word frequencies
+by periodic ones, for example by concatenating independent
+long samples and closing the cycle. Changing a vanishing
+fraction of bits keeps the densities in the prescribed
+closed interval, including at its endpoints. Pass to a
+subsequential limit of the modified cycles. It has the
+required density, the pressures converge by continuity,
+and $E_k$ uses only finitely many frequencies. This proves
+\eqref{eq:03equalgaps} with a smaller absolute $c$.
+\hfill$\square$
+
+\begin{corollary}\label{cor:03plateau}
+Let $p_k$ be the pressure at regular gaps $k$ and let
+\[
+              s=\alpha A_0\,8^{-k}+2B_0\,32^{-k},
+                            \qquad 2\le\alpha\le3.
+\]
+Throughout the range of $k$ in Theorem~\ref{thm:03spacing},
+\[
+          p_\nu\ge p_\alt+kd(p_k-p_\alt)+a^6s(kd-1)
+\]
+at \emph{every} density. Equality holds only for the regular
+gap law. Thus minimizing $p_\nu-\lambda d$ selects density
+$1/k$ on an interval of $\lambda$ of length at least
+$a^6 k A_0\,8^{-k}$.
+\end{corollary}
+
+\begin{proof}
+Compare a cycle of $N>0$ gaps to $N$ gaps all of length $k$,
+subtracting the empty-word contribution $p_\alt$ per step
+before taking sums. All one-site terms then cancel.
+For $l\ne k$,
+\[
+     V_l-V_k+s(l-k)\ \ge\ \tfrac12 A_0\,8^{-\min(l,k)} .
+\]
+For $l=k-m$ use $1-(1+3m)8^{-m}\ge1/2$, and for $l>k$
+use $\alpha\ge2$. The second exponential contributes a
+nonnegative amount by the same calculation.
+The cost \eqref{eq:03gapcharge} leaves at least
+$.006\,8^{-\min(l,k)}$ per unequal gap. Sum and divide
+by the original length. The inequality passes to stationary
+laws, also directly holding strictly for the all-zero
+sequence. Every finite unequal gap of positive probability
+gives strict inequality. By recurrence, any law with no
+such gap is a mixture of the regular and all-zero laws.
+\end{proof}

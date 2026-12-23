@@ -1,0 +1,197 @@
+\section{Two rings at the binary weight}\label{sec:freelayer}
+
+We can continue the three-point test to $w_0=w_3=1$ for a
+single layer with \emph{both} faces priced by $u$. Use
+\eqref{eq:03balance} with $1.5320888862379560704<r<
+1.5320888862379560705$ and $r^3-3r+1=0$. Put $p_0=\log z$.
+All comparisons below reduce to quadratic roots and
+matrix products of order at most eight.
+
+\begin{proposition}\label{prop:free03}
+For a positive layer, sufficiently far from the sides,
+\[
+  10^6 m(D)>826,\qquad 10^6 m(-D)<46.
+\]
+The product trial state gives $p_\alt>p_0+1.09\cdot10^{-6}$.
+The two moment bounds also hold on sufficiently large
+horizontal tori.
+\end{proposition}
+
+The stronger trial estimate in Section~\ref{sec:trial} still
+matters. In the common surface law one of the faces can have
+an unknown distribution and the two displayed moments are
+for known prices on both.
+
+\subsection{A small bound on the outside}
+
+Use symmetric three-leg arrays, specified by their four
+entries. Put
+\[
+ T=(1,0,-a,-b),\quad V=(0,-a,-b,-3a^2),\quad
+ U=(1,0,A,B),\quad A=.115767,\quad B=.62647.
+\]
+Here $T$ is ordinary and $V$ is tested. $U$ dominates
+$|T|$ with a factor $\beta=1.00001$ on active sites.
+Use the component argument of Section~\ref{sec:pair02}.
+The prices for the words $1,01,11$ are $x=.65,y=.12,w=.64$.
+Indeed take
+\[
+   J=\begin{pmatrix}1&x\\y/x&w/x\end{pmatrix},
+   \qquad
+   L=\begin{pmatrix}1&x\\ y/x&w/x\\0&A/y\\A/w&B/w\end{pmatrix}.
+\]
+With $U_i=U(i,\cdot,\cdot)$ the inequalities for a
+marked site with the most severed legs are just
+$J U_1 J^{\mathsf T}<x$ entrywise, and the two columns
+of $L U_1$ are bounded by $y,w$ respectively.
+To use this bound on ratios we will verify
+\eqref{eq:twodel} with the new $\beta$ by induction below.
+
+Start with one hexagon or the three faces meeting at one
+vertex. In cyclic order write $M$ for a cut bond whose base
+is one step from the next base and $N$ if it is two steps
+away. The initial words are $M^6,(MMN)^3$. Adding all
+abutting faces gives a ring with one inward site for each
+letter, followed by two outward sites at $M$, one at $N$.
+The word of outward bonds is obtained by $M\mapsto MN$,
+$N\mapsto N$. Indeed one fills in the missing part of a
+hexagon between each two successive cuts. Consecutive outward
+sites in one group are adjacent and the last is two steps
+from the next group. These rings are simple, as is also
+seen by expanding the six sides on the triangular lattice
+of face centres. In particular the outward bonds lead to
+distinct sites at the next stage.
+
+Take five rings, with price $x$ on each final mark.
+In the three outer ones we can reduce the price to $.20$
+at a joint cost less than $1.15$. To see this, suppose the
+current price is $s$ and put $C=U_0+sU_1$. With $m$ inward
+marks or blanks there are $m+6$ copies of $C$. For given
+inward indices $i$ the sum is a trace of $m$ matrices
+$C^{1/2}U_i C^{1/2}$ interspersed with six more copies of
+$C$. Here are bounds for the largest eigenvalues of $C$
+and the two matrices respectively.
+\[
+ \begin{array}{c|c|ccc}
+    m\ \text{at most}&s&\rho&c_0&c_1\\\hline
+    33&.65&1.012&1.0007&.365\\
+    27&.365&1.003&1.00022&.245\\
+    21&.245&1.0012&1.0001&.20
+ \end{array}
+\]
+Each row follows by the quadratic formula applied to
+$C,CU_0,CU_1$. In the last two cases the other eigenvalue
+has absolute value less than $.11$ times the larger.
+By the trace H\"older inequality with exponent $m$ on
+the inward factors and $\infty$ on the six others,
+the trace is bounded by
+$(1+.11^m)\rho^6 c_0^m$ times $c_1$ per inward mark.
+Here $m\ge18$, so multiplication proves the assertion.
+This argument is used only for an upper sum, allowing
+extra components in the exposed rings.
+
+\subsection{Two exact rings}
+
+For a three-leg array $H$ and a pair of square matrices
+$M=(M_0,M_1)$ write $[H,M]=\sum_i H_i\otimes M_i$.
+The following operation adds one ring:
+\begin{equation}\label{eq:03ring}
+ \begin{split}
+  R=[H,M],\quad S=[H,N],\quad
+  M'_i=(H_i\otimes I)RS,\quad N'_i=(H_i\otimes I)S .
+ \end{split}
+\end{equation}
+Indeed the first matrix inserts the inward site and the
+following ones implement the substitution above.
+Start with $M=N=(1,.20)$ as scalars and perform the
+operation twice with $H=U$. Call the result $(M,N)$.
+
+\paragraph{Deletion and the product lower bound.}
+Delete a site with a missing leg. For a nonempty component
+through that site it must have two remaining legs, both
+used. Take the hexagon containing them, and let $R_*$ be
+zero except for entry $011$ of value $A$, where the first
+index is transverse to the hexagon. Direct multiplication gives
+\[
+ I_*=\tr\big([R_*,M][U,M]^5\big)<2.500\cdot10^{-6}.
+\]
+By induction on the graph size the ratio of untouched sums
+costs at most $\beta$ for each other site in the component.
+Thus the absolute change in the deletion ratio from one is
+bounded by $1.15 I_*<1-\beta^{-1}$, proving \eqref{eq:twodel}.
+Missing sites or bonds in this argument can be filled in for
+the upper estimate, keeping unused edges at index zero.
+
+In fact, when the hexagon is intact, its contribution to the
+deletion ratio is at least
+$a^6/(2-\beta^{-1})^5>2.406\cdot10^{-6}$. Whether intact
+or not, all other terms cost at most
+$1.15(I_*-A^6)$, since the upper sum already contains this
+single hexagon with the two rings blank. In an open plane
+square remove sites successively from an exposed boundary.
+Every intact elementary hexagon is counted once, and the
+number per site tends to $1/2$. By $\log(1+t)\ge t-t^2$ for $|t|\le10^{-5}$ the limiting normalized
+log sum per vertex is at least
+\[
+  1.203\cdot10^{-6}-1.15(I_*-A^6)-10^{-10}
+       >1.09\cdot10^{-6}.
+\]
+The open square gives the same product trial lower bound on
+the alternating pressure by projecting the end masks of
+each layer onto the unit vector $u^{\otimes q}$ and reflecting.
+Indeed the norm of the open layer is at least its element
+between these vectors. The reflected open stack with
+both external masks at price $u^{\otimes q}$ has through
+height $2h$ an element at least the $2h$-th power of the
+one-layer element, by convexity applied to the squared
+singular values. All outer prices cost only boundary order.
+
+\paragraph{Moment calculation.}
+For use with any pair $M,N$ and ordinary and root tensors
+$E,F$ define
+\[
+ \begin{split}
+  \mathcal H_-(E,F;M,N)&=\tr\big(([F,M][E,M])^3\big),\\
+  B_i&=(F_i\otimes I)[E,M]^2[E,N],\\
+  \mathcal H_+(E,F;M,N)&=\sum_{i,j,k=0}^1 E(i,j,k)
+                    \tr(B_iB_jB_k).
+ \end{split}
+\]
+The first formula goes round the six sites of the hexagon.
+The second goes round the outer twelve sites of three
+hexagons with the three inner indices attached to their
+common neighbour. Fix $F=T$ or $V$ at the three roots.
+
+For the signed central term $Y$ take $\mathcal H_\pm(T,F)$
+with just one ring of $T$, starting from $(1,0)$ in
+\eqref{eq:03ring}. Divide the full sum by the unmarked
+partition sum outside this first ring. The absolute
+error is at most $1.15 E_*$, with $E_*$ given by
+$\mathcal H_\pm(|T|,|F|;M,N)$ for the two rings of $U$
+above, retaining only terms with a mark between the rings.
+Indeed the exterior ratio with specified marks is bounded
+by expanding just the components touching them, as in
+Section~\ref{sec:pair02}. The first ring is explicitly
+summed and may use $U$ in the error estimate. To omit
+the blank interface subtract the same expression with
+the sums in $R,S$ at the \emph{second} application of
+\eqref{eq:03ring} restricted to $i=0$.
+
+Here are outward bounds by multiplication. All entries
+are in millionths.
+\[
+ \begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{F=T}&\multicolumn{2}{c}{F=V}\\
+       &Y-1& E_* & Y & E_*\\\hline
+  -D &(17,18)&<129 &(40.46,40.47)&<4.59\\
+   D &(29,30)&<149 &(829.27,829.29)&<2.12
+ \end{array}
+\]
+In the first column we subtract one before scaling.
+For example all roundings can be checked by bounding
+$a,b,3a^2$ between multiples of $10^{-18}$. The variation
+of a signed sum from the lower-magnitude endpoint is at most
+the difference of its two unsigned sums. For $E_*$ use the
+upper magnitudes on both terms before subtracting.
+The denominator lies between $.99979$ and $1.00021$.
+Division proves Proposition~\ref{prop:free03}.

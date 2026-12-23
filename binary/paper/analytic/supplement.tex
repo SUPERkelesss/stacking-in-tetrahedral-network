@@ -8,7 +8,7 @@
 \vspace{6pt}
 {\large Supplement to \emph{Stacking rigidity in tetrahedral networks}\par}
 \vspace{6pt}
-{\small Research draft\quad$\cdot$\quad 21 December 2026}
+{\small Research draft\quad$\cdot$\quad 23 December 2026}
 \end{center}
 
 \input{model}%
@@ -17,22 +17,31 @@ transfers from the lower to the upper mask. Write $K=K_+$
 and $K_-=K^{\mathsf T}$. The article proves that $p_{\alt}$
 is the limiting log operator norm of $K$ divided by $2q$.
 
-\paragraph{What is certified.}
-For $\word{02}$ the article uses a strict three-point test in
-two layers with arbitrary top pins. Section~\ref{sec:pair02}
-reduces the check to six straight strips on a honeycomb and
-two signed
-contractions, all over the rationals. For $\word{03}$ the
-article uses a one-layer lower bound and a six-layer upper
-bound. Sections~\ref{sec:trial} and \ref{sec:upper} give the
-proofs, including the truncation estimates. The calculations
-do not extrapolate finite-size data.
-The numerical conventions and replay commands are in
-Section~\ref{replay}.
+\paragraph{Scope.}
+The three-point test for $\word{02}$ has arbitrary top pins.
+Section~\ref{sec:pair02} reduces it to six strips and two
+traces of order eight, with rational bounds throughout.
+For $\word{03}$, Sections~\ref{sec:trial} and~\ref{sec:upper}
+give the one-layer lower and six-layer upper bounds.
+Both sum over the turning of a boundary. The lower bound
+keeps four small graphs. The upper bound uses computer-assisted
+local matrix estimates and 64 direct contractions.
+
+Sections~\ref{sec:packing03}--\ref{sec:freelayer} are independent
+comparisons for the same support. They treat a pinned entrance,
+the first stacking-dependent coefficient near balance, a
+one-sided bulk expansion and its consequences for the spacing
+of repeats, and a binary layer with two free faces.
+Section~\ref{replay} gives the numerical conventions and replay
+commands.
 
 {\small\tableofcontents}
 \clearpage
 \input{strips}
+\input{packing03}
+\input{balanced03}
+\input{critical03}
+\input{free03}
 \input{honey}
 \input{upper}
 \input{replay}

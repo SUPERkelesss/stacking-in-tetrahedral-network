@@ -80,18 +80,18 @@ def check(star):
     assert len(cuts)==6
     base = core | set(rim)
     assert set(tails)==exterior(base)
-    # For each of the six triples follow the opposite edge of the first
-    # hexagon, then the next two hexagons along the same straight line.
     rays = []
-    for a,b in cuts:
+    shoulders = {}
+    long_tips = set()
+    for r,(a,b) in enumerate(cuts):
         paths = []
         seen = base.copy()
-        for j in range(3):
+        for k in range(3):
             t, = (neighbours(a)&neighbours(b))-seen
-            assert a[2]==b[2] and a not in seen and b not in seen
+            assert a[2]==b[2]==r%2 and a not in seen and b not in seen
             paths.append((a,t,b))
             seen.update(paths[-1])
-            if j==2:
+            if k==2:
                 break
             u, = neighbours(t)-seen
             x,y = sorted(neighbours(u)-seen)
@@ -101,23 +101,61 @@ def check(star):
                       if (neighbours(p)&neighbours(q))-seen]
         ray = {p for tri in paths for p in tri}
         assert len(ray)==15 and not (ray & base)
-        # No two side exits can coincide for any initial set of triples.
-        prefix = set()
-        for k,tri in enumerate(paths,1):
-            prefix.update(tri)
-            overlap = [(p,q) for p in prefix for q in neighbours(p)&base]
-            assert len(overlap)==2
-            exits = [q for p in prefix for q in neighbours(p)-base-prefix]
-            assert len(exits)==2*k+(1 if k%2 else 2)
-            assert len(set(exits))==len(exits)
-        rays.append(ray | exterior(ray))
-    # Check all independent stopping choices at once by disjointness
-    # of the closed neighbourhoods (including the three extra exits).
-    for A,B in combinations(rays,2):
-        assert A.isdisjoint(B)
-    assert all(A.isdisjoint(extra) for A in rays)
-    print('02',code,'core and rim',len(core),len(rim),
-          'straight strips',len(rays),'extra',len(extra))
+        rays.append(ray)
+        for k in (0,1):
+            U,V = paths[2*k:2*k+2]
+            ends = [next(iter(neighbours(p)-ray-base)) for p in (U[0],U[2])]
+            far = {next(iter(neighbours(p)-ray-base)) for p in (V[0],V[2])}
+            for j,A in enumerate(ends):
+                B, = neighbours(A)&far
+                assert A[2]==1-r%2 and B[2]==r%2
+                shoulders[r,k,j] = (A,B)
+        tips = [q for p in paths[-1] for q in neighbours(p)-ray-base]
+        assert len(tips)==3 and len(long_tips|set(tips))==len(long_tips)+3
+        long_tips.update(tips)
+        cut = [p for p in ray for q in neighbours(p)-base-ray]
+        assert len(cut)==11
+
+    arms = set().union(*rays)
+    sides = {p for pair in shoulders.values() for p in pair}
+    assert len(arms)==90 and len(sides)==48
+    assert len(base|arms|sides|set(extra))==len(base)+90+48+len(extra)
+    # Links across each sector of the first ring. A two-step detour
+    # through X,Y occurs precisely when the extra pair L intervenes.
+    bridges = []
+    touch = {}
+    for r in range(6):
+        a = shoulders[(r-1)%6,0,1][0]
+        b = shoulders[r,0,0][0]
+        if star and r%2==0:
+            x = extra[r//2]
+            y, = neighbours(x)&neighbours(b)
+            assert x[2]==1 and y[2]==0 and x in neighbours(a)
+            bridges.append((x,y))
+            touch[a],touch[b] = x,y
+        else:
+            assert b in neighbours(a)
+            touch[a],touch[b] = b,a
+    region = base|arms|sides|{p for pair in bridges for p in pair}
+    assert len(region)==len(base)+90+48+2*len(extra)
+    assert exterior(base|arms)==sides|long_tips|set(extra)
+    for (r,k,j),(a,b) in shoulders.items():
+        assert len(neighbours(a)&rays[r])==len(neighbours(b)&rays[r])==1
+        assert len(neighbours(a)&region)==3-k and len(neighbours(b)&region)==2
+        if k==0:
+            assert touch[a] in neighbours(a)
+    for x,y in bridges:
+        assert len(neighbours(x)&base)==1 and len(neighbours(y)&region)==2
+    # All free stubs in the maximal diagram end at different vertices.
+    # In a shorter diagram an omitted side or bridge pair can receive
+    # only corner edges, one per site. Stopped rays have both cuts zero.
+    free = [q for p in region for q in neighbours(p)-region]
+    assert len(free)==len(set(free))==54+len(extra)
+    for q in free:
+        p, = neighbours(q)&region
+        assert p in sides or p in {y for x,y in bridges} or q in long_tips
+    print('02',code,'core and rim',len(core),len(rim),'rays',len(rays),
+          'side pairs',len(shoulders),'bridges',len(bridges),'free ends',len(free))
 
 
 if __name__=='__main__':

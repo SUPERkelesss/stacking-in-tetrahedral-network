@@ -1,7 +1,7 @@
 \section{The remaining binary rules}\label{sec:finite}
 
 We state the exact uses of the supplementary estimates
-\cite{Supplement}. Apart from the final strip argument they
+\cite{Supplement}. Apart from the six-layer argument they
 are applications of the same surface theorem. Bounds on
 moments and odds below are local. They are not numerical
 lower bounds on $g$.
@@ -60,8 +60,8 @@ The paired honeycomb estimate in \cite{Supplement} gives,
 for some $\eta>0$ uniform in the far mask, under small
 product perturbations,
 \[
-         \widehat m(D)\ge \eta,\qquad
-         \widehat m(-D)\le -\eta
+         \widehat m(D)\ge36\cdot10^{-6}+\eta,\qquad
+         \widehat m(-D)\le36\cdot10^{-6}-\eta
 \]
 with fixed positive lateral prices.
 
@@ -121,18 +121,24 @@ powers and joint limits, gives
 The six signs in the trace are $++-+--$. The supplementary
 estimates give
 \[
-  p_\alt>p_0+5.229\cdot10^{-6},\qquad
+  p_\alt>p_0+5.2296\cdot10^{-6},\qquad
     U_C<p_0+5.222\cdot10^{-6}.
 \]
 The first uses a trial tensor on each side of a single
-layer. The same honeycomb norm estimate used for $\word{02}$
-bounds the error after keeping 95 graphs up to translation.
+layer. Compress chains of degree two and sum the possible
+interiors by the exposed-site estimate as for $\word{02}$.
+Counting outside polygons by their total turning then
+bounds the error after keeping four types of graphs.
 The second uses the residue modulo three on a six-layer strip.
-At a site with at most one neighbour in the deviation set,
-the other three incident dual edges already connect all
-four dual vertices. Summing the label there preserves
-the contour support and bounds all such contours at once.
-Thus $g\ge p_\alt-U_C>7\cdot10^{-9}$
+Here too one sums the interior first. Choose the two
+boundary vectors at a fixed point, so a cell with three
+exposed sides contributes zero. After a local estimate
+only the outside polygon remains. The four headings form
+a cycle, and its net flow is one across each link. This
+turning constraint reduces the infinite polygon estimate
+to a trace of four two-by-two matrices, with a separate
+contraction for a short list of shapes.
+Thus $g\ge p_\alt-U_C>7.6\cdot10^{-9}$
 for $\word{03}$ and $\word{14}$.
 
 \paragraph{Conclusion.}

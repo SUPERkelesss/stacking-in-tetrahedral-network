@@ -3,6 +3,8 @@
 \begin{tikzpicture}[x=.332cm,y=.332cm,line cap=round,line join=round,
   graph/.style={draw=ink!72,line width=.47pt},
   rim/.style={draw=teal,line width=1.14pt},
+  arm/.style={draw=purple!65!black,line width=.72pt},
+  side/.style={draw=orange!87!black,line width=1.05pt},
   exit/.style={draw=ink!56,line width=.5pt},
   test/.style={draw=white,line width=.38pt,fill=ink},
   short/.style={draw=orange!82!black,line width=1.8pt}]
@@ -15,10 +17,21 @@
   \foreach \h in {1,4,7}{
     \begin{scope}[shift={(0,\h)}]
       \cell{teal!7}
-      \draw[exit] (-\w,.5)--(-1.32,.76) (\w,.5)--(1.32,.76);
       \ifnum\h>1
-        \draw[exit] (-\w,-.5)--(-1.32,-.76) (\w,-.5)--(1.32,-.76);
         \draw[graph] (0,-2)--(0,-1);
+      \fi
+      \ifnum\h=7
+        \draw[exit] (-\w,.5)--(-1.32,.76) (\w,.5)--(1.32,.76);
+      \else
+        \foreach \s in {-1,1}{
+          \begin{scope}[xscale=\s]
+            \draw[graph] (\w,.5)--(1.73205,1) (1.73205,2)--(\w,2.5);
+            \draw[arm] (1.73205,1)--(1.73205,2);
+            \draw[exit] (1.73205,2)--(2.19,2.264);
+            \ifnum\h>1
+              \draw[exit] (1.73205,1)--(2.19,.736);
+            \fi
+          \end{scope}}
       \fi
     \end{scope}}
   \draw[exit] (0,8)--(0,8.55);
@@ -28,6 +41,7 @@
   \foreach \i in {0,60,...,300}{
     \begin{scope}[rotate=\i]
       \begin{scope}[shift={(0,2)}]\strip\end{scope}
+      \draw[graph] (-1.73205,4)--(-2.59808,3.5);
       \draw[rim] (-\w,2.5)--(-1.73205,2);
     \end{scope}}
   \foreach \a in {90,210,330}{\filldraw[test] (\a:1) circle (1.7pt);}
@@ -41,7 +55,10 @@
       \begin{scope}[shift={(0,3)}]\strip\end{scope}
       \begin{scope}[shift={(-1.73205,2)},rotate=60]\strip\end{scope}
       \draw[graph] (\w,1.5)--(1.73205,2);
-      \draw[exit] (1.73205,3)--(2.186,3.262);
+      \draw[graph] (1.73205,3)--(2.59808,3.5)--(3.46410,3)
+         (1.73205,5)--(2.59808,4.5) (-1.73205,5)--(-2.59808,4.5);
+      \draw[side] (2.59808,3.5)--(2.59808,4.5);
+      \draw[exit] (2.59808,4.5)--(3.053,4.762);
       \draw[rim] (\w,3.5)--(1.73205,3)
         (-\w,3.5)--(-1.73205,3)
         (-2.59808,1.5)--(-2.59808,.5);
@@ -54,5 +71,6 @@
 \caption{The three tested sites are the dark dots. The thick cycle is
 the first ring. Each pale strip meets it in a path of three sites.
 On the right the three short orange edges give the extra pairs $L$.
-Short free ends take singleton prices.}\label{fig:strips}
+Purple edges give the side pairs. Each $L$ has a further
+pair in orange. The short free ends have distinct destinations.}\label{fig:strips}
 \end{figure}

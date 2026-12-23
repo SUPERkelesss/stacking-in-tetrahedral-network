@@ -1,0 +1,110 @@
+\section{A triangular packing at a pinned face}\label{sec:packing03}
+
+Here is a geometric case of the inversion test for $\word{03}$.
+Take a positive layer with lower mask $X$ and upper mask $Y$.
+Write $h$ for entropy per horizontal cell and put
+\[
+ F_{t,v}(L)=h(L)-\tfrac12 h(X)-\tfrac12 h(Y)
+       +\PP(X_0=1)\log t+\PP(Y_0=1)\log v .
+\]
+At $t=0$ restrict to $X=0$ and omit the corresponding term.
+
+\begin{proposition}\label{prop:packing03}
+For every $v>0$ and all sufficiently small $t\ge0$,
+\[
+ \max_{L:\,Y\ {\rm inversion\ invariant}} F_{t,v}(L)
+                  <\max_L F_{t,v}(L)
+\]
+over horizontally stationary legal layers.
+At $t=0$ a separating event is that the occupied component
+of $Y$ containing the origin is a translate of $-D$.
+\end{proposition}
+
+This compares two one-layer optima with separate face prices.
+It does not reach $t=v=1$. The proof explains why a test
+that looks for an isolated triangle works at a pinned face.
+
+\begin{proof}
+Use triangular adjacency, with nonzero steps in $D-D$.
+Suppose $X=0$. All three horizontal bits at $U(i)$ coincide.
+Write $b_i=1$ when they are all zero, and put
+$n_j=\sum_{i\in j+D} b_i$. Legality and the exit rule are
+\[
+               n_j\ne2,\qquad Y_j=\ind_{\{n_j=1\}}.
+\]
+In particular $Y_j=n_j\bmod3$. Given $Y$, the bits of $b$
+on the top and right of a square determine all the remaining
+ones there by descending diagonals. Consequently
+$h(L)=h(b)=h(Y)$, and the objective is
+$\tfrac12 h(b)+\PP(Y_0=1)\log v$.
+
+\paragraph{The components.}
+Give $U(i)$ the coordinates $(-i_1-i_2,i_1,i_2)$ and
+$V(j)$ the coordinates $(-1-j_1-j_2,j_1,j_2)$.
+The three neighbours of a $V$ are obtained by adding a
+coordinate unit. Any two occupied $b$ sites among them force
+the third. Each finite connected set of occupied sites
+therefore forces all lattice points of
+\[
+      \Delta(m)=\{x:\ \textstyle\sum x_i=0,\quad x_i\ge m_i\},
+\]
+where $m_i$ are its coordinate minima. Indeed, add the sites
+in connected order. If a new site lies outside the old triangle
+it lowers just one minimum by one. From that site the rule
+fills the new row in both directions, using the preceding
+row. Thus finite components are full triangles, and conversely
+any packing of these with no adjacency between triangles is
+legal.
+
+By exhaustion the same description holds for infinite
+components, allowing minima $-\infty$. Two components cannot
+both be unbounded below in the same coordinate, since their
+triangles would intersect. In a stationary law a proper
+infinite component has probability zero. For each choice of
+an unbounded coordinate there is at most one such component,
+and any finite minimum on it would have a translation-invariant
+distribution on the integers. The remaining infinite possibility
+is the full plane.
+
+A triangle with $l=-\sum m_i$ contributes to $Y$ the three
+rows with one coordinate $m_i-1$ and both others at least
+their minima. They have length $l+1$ each, are disjoint and
+form a connected set. In fact the ends at each corner are
+adjacent. Contributions of different components are disjoint
+since two $U$ sites with a common neighbour are adjacent.
+It follows that an isolated occupied component of size three
+in $Y$ must be $i-D$, coming from a singleton $b$ site.
+Its inverse $D-i$ is impossible.
+
+\paragraph{Occurrence at an optimum.}
+The unconstrained maximum at $t=0$ is positive. Use independent
+singletons with small probability $\epsilon$ on $3\Z^2$ with
+a uniform shift, giving entropy $h_{\rm bin}(\epsilon)/9$
+and exit density $\epsilon/3$, where $h_{\rm bin}$ is binary
+entropy. Thus the all-full component, of value zero, has no
+mass at a maximum by affinity.
+
+Almost surely the finitely many $b$ components meeting the
+ball of radius three about zero are finite. With positive
+probability they are contained in a fixed larger ball with
+a one-site margin. Erase these components and insert the
+origin alone. This is a legal modification with fixed exterior
+and creates the isolated $-D$. At a maximum every legal
+refilling of a fixed finite ball has positive conditional
+probability almost surely on exteriors allowing it.
+Indeed its conditional weight is proportional to
+$v^{2\sum Y_j}$ over the affected sites. If the conditional
+law differed, the positive relative entropy gain would persist
+on a sufficiently large finite collar. Resample a sparse
+periodic array of balls with disjoint collars and average the
+offset. Conditional subadditivity bounds the old entropy in
+the balls given the rest by the sum of the collar conditional
+entropies, and the new conditional entropy is additive.
+The gain contradicts maximality. This proves the separation.
+
+Finally both maxima converge to their $t=0$ values as $t$
+decreases to zero. Indeed the entropy expression is upper
+semicontinuous by the two conditional entropy formulas,
+the symmetry constraint is closed and the penalized density
+must tend to zero. The reverse bounds follow by inclusion.
+\end{proof}

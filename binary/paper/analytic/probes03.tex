@@ -1,0 +1,41 @@
+\input{layout}
+\hypersetup{pdftitle={Detecting the direction of a binary 03 layer}}
+\fancyhead[L]{\small\color{ink}Detecting the direction of a binary 03 layer}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\Large\bfseries Detecting the direction of a binary 03 layer\par}
+\vspace{6pt}
+{\large A strip pressure inequality and three prescribed zeros\par}
+\vspace{6pt}
+{\small Research note\quad$\cdot$\quad 23 December 2026}
+\end{center}
+
+Take $D=\{0,e_1,e_2\}$. In a positive layer $V(j)$ is joined
+to $U(j+D)$, in a negative one to $U(j-D)$. The vertical
+edges have bits $X$ at $U$ and $Y$ at $V$. Join an exit $Y$
+to the next entrance $X$ at the same address. A vertex has
+weight one if its four bits sum to zero or three, and weight
+zero otherwise. At a cut, keep one bit at every exposed slot.
+Free bits have both prices one. All logarithms are natural.
+
+In a strip of width two, free lateral edges break the equivalence
+of the two columns. A single site in each column suffices to
+detect the layer direction uniformly in the opposite mask.
+A local change of inner product then gives an exponential
+loss at a repeated sign. On the full plane we instead compare
+three prescribed bits against their inverses, with a product
+price at the opposite face. Neither result assumes a strict
+stacking inequality. For the full three-dimensional binary
+classification the six-layer upper bound in the companion
+supplement is still used.
+
+\input{width03}
+\input{hard03}
+
+\paragraph{Arithmetic.}
+All finite comparisons are given above. The optional checks
+\texttt{check\_width03.py} and \texttt{check\_hard\_triads03.py}
+in \texttt{scripts} reproduce the local tables and numerical
+inequalities by integer or rational arithmetic.
+\end{document}

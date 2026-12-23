@@ -1,0 +1,465 @@
+\section{Three prescribed zeros in a plane}\label{sec:pins}
+
+The two column labels used above disappear on a full
+plane. Here is a comparison using three sites. Keep one
+positive binary layer, with a product entrance price
+$t^{|X|}$. Prescribe $Y$ to be zero on $A$ and one
+elsewhere. Let $r\in(1,2)$ solve $r^3-3r+1=0$, and take
+\[
+             2^{1/3}\le t\le r,\qquad
+             u/(1-u)^2=t^3,\quad 0<u<1,\quad
+             z=u(1-u),\quad\alpha=z^{-1/3},\quad\gamma=u^{-1/3}.
+\]
+Use a finite set $W$ of $U$ sites and all $V$ sites in
+$W-D$. Missing horizontal slots at $V$ have price
+$(1,\alpha)$. Denote the resulting sum by $Z_W(A)$.
+Distance is in the triangular lattice with steps
+$(D-D)\setminus\{0\}$.
+
+\begin{theorem}\label{thm:pin}
+Uniformly in this interval of $t$,
+\[
+             \lim_{W\uparrow\Z^2}\log\frac{Z_W(D)}{Z_W(-D)}
+                         >.00095.
+\]
+There is a finite $L$ with the following property. Take
+centres at pairwise distances at least $L$, all at distance
+at least $L$ from $W^c$. At every centre $j$ choose the
+three zeros $j+D$ or $j-D$. Switching any one group from
+$j-D$ to $j+D$, with all others fixed, increases the log sum
+by at least $.0009$.
+\end{theorem}
+
+In particular the difference can be extensive. On squares,
+changing the positive stub prices, with uniformly bounded
+logarithms, costs only perimeter order for the total
+comparison. The entrance here is summed independently.
+The theorem supplies no uniform inequality for an arbitrary
+fixed mask at the opposite end of a slab.
+
+\subsection{An expansion on the triangular lattice}
+
+The three-slot tensor at $U$, after summing the entrance,
+is
+\[
+ (1,0,t,1)=\frac{u}{1+u}\big[
+        (1,\alpha)^{\otimes3}+
+          \big(\gamma(1,-u\alpha)\big)^{\otimes3}\big].
+\]
+Let $S\subseteq W$ record the second choices and let
+$k_j=|S\cap(j+D)|$. At $V(j)$ extract $3\alpha^2$ for
+$Y_j=1$ and $1+\alpha^3$ for $Y_j=0$. The respective
+remaining factors at $k_j=k$ are $q_k$ and $P_k$, where
+\[
+ q=(1,-s,-p,u),\quad s=(2u-1)\gamma/3,\quad
+ p=u^{1/3}(2-u)/3,\qquad
+ P_k=\gamma^k\frac{z+(-u)^k}{1+z}.
+\]
+Let $\mathcal Z(W)=\sum_{S\subseteq W}\prod_j q_{k_j}$.
+Replacing $q$ by $P$ on $A$ and dividing the result by
+$\mathcal Z(W)$ gives
+\[
+ F_W(A)=\frac{Z_W(A)}{Z_W(\varnothing)}
+                   \left(\frac{3\alpha^2}{1+\alpha^3}\right)^{|A|}.
+\]
+
+Here are the scalar bounds we use. Since $r<1.5321$,
+$1/2\le u\le19/32$. Put $v=(1,.0744,.397,.594)$. Then
+\[
+ |q_k|\le v_k,\quad |P_k-q_k|\le4v_k,\qquad
+ \Delta=q_1-P_1=\frac{\gamma(u+1)(2u^2-2u+1)}{3(1+z)}>.23 .
+\]
+Indeed $s$ increases, $p$ is largest at $1/2$,
+$P_2=u^{1/3}/(1+z)$ and $P_3=(1-u-u^2)/(1+z)$.
+With $x=2u-1\in[0,3/16]$ put
+$\eta_k=s(P_k-q_k)/(\Delta q_k)$, using continuity at $s=0$.
+Then $\eta_0=0$, $\eta_1=1$ and
+\[
+ \eta_2=-\frac{x((3-x)^2+4)}{(3-x)(1+x^2)},\qquad
+ \eta_3=\frac{x(u^2-3u+1)}{u(2u^2-2u+1)}
+\]
+both lie in $[-.77,0]$. For the former, both
+$x(3-x)/(1+x^2)$ and $4x/((3-x)(1+x^2))$ increase on
+the indicated interval. For the latter, bound numerator
+and denominator separately.
+
+\subsection{Two bounds for the positive comparison model}
+
+For a nonempty connected $S$ let $n=|S|$, and let $a,b,c$
+count the triangles with $k_j=1,2,3$, respectively. Put
+$\ell=a+b$, $B=n+\ell+3$ and $w_v(S)=v_1^a v_2^b v_3^c$.
+Then $a+2b+3c=3n$ and $a\ge3$. Indeed one single contact
+occurs just to the left of a leftmost site, one just below
+a lowest site and one at a site of largest coordinate sum.
+There are $b+3c$ internal edges, giving
+$\ell=3n-(b+3c)\le2n+1$.
+
+Write $N(S)=S+D-D$. We will use
+\begin{equation}\label{eq:neighbours19}
+             |N(S)|\le B,\qquad\ell(N(S))\le\ell+6.
+\end{equation}
+Tile by hexagons centred on the sites. The boundary has
+length $2\ell$, as every mixed triangle contributes two
+edges and each edge belongs to one triangle of the chosen
+orientation. With $h_0$ holes, the number of convex turns
+is $\ell+3-3h_0$, by total turning. Record the outside
+cell along each boundary. It changes exactly at convex
+turns, so $b_0=|N(S)\setminus S|\le\ell+3-2h_0$, allowing
+one extra cell for each hole. The outer list gives a closed
+walk around $S$ and hence contains a cycle. Indeed the
+boundary may be pushed through the outside cells to their
+centres without crossing a centre of $S$. Each inner list
+adds at most one component. Thus there are at least
+$b_0-h_0$ edges within the new cells. The increase of
+$\ell$ is at most $3b_0-2\ell-(b_0-h_0)\le6$.
+
+In sums over shapes we count translations once and retain
+orientations. For $h=.0007$ we claim
+\begin{equation}\label{eq:mass19}
+ \sum_{n\ge5} n w_v(S)e^{h B}<.000080,\qquad
+ M=\sum_{n\ge1}n w_v(S)e^{h B}<.00069 .
+\end{equation}
+The factor $n$ counts placements covering a fixed site.
+
+On a large square torus let $f(w)$ be the log sum per
+site over all subsets with positive contact weights $w$,
+where $w_0=1$. Take
+\[
+      U=(1,.078,.43,.667),\qquad v'_i=v_i e^{.08i/3}.
+\]
+Here $U$ in a weight subscript denotes the comparison
+vector. We have $\log(U_i/v_i)>.115i/3$ for $i=1,2,3$.
+Section~\ref{sec:four19} gives $f(U)<.0005925$.
+Let $f_4$ restrict each component to at most four sites.
+The table lists all the needed shapes.
+\[
+\begin{array}{c|l|l}
+ n&(a,b,c)&\text{multiplicities}\\\hline
+ 1&(3,0,0)&1\\
+ 2&(4,1,0)&3\\
+ 3&(5,2,0),(6,0,1),(3,3,0)&9,1,1\\
+ 4&(6,3,0),(7,1,1),(4,4,0),(5,2,1)&29,6,6,3
+\end{array}
+\]
+A path on three sites has six bent and three straight
+placements. On four sites there are two stars and
+$6\cdot3^2/2$ paths by turns of $0,\pm60^\circ$. Each
+orientation of a triangle admits six pendant attachments,
+and there are three rhombi.
+
+Components are compatible when disjoint and nonadjacent.
+Multiply each component weight by $y\in[0,1]$. For a
+specified component the probability that all incompatible
+ones, including itself, are absent is at least
+$1-ym(w)B$, where $w(S)$ denotes its weight and
+$m(w)=\sum_{n\le4}n w(S)$. This follows by the union
+bound over $N(S)$, since an occurrence costs at most its
+weight. Differentiating the log sum and integrating yields
+\[
+ f_4(w)\ge\sum_{n\le4} w(S)(1-m(w)B/2).
+\]
+Substitution gives $f_4(v')>.0005321$, $f_4(U)>.00057255$
+and $m(U)<.000735$.
+
+\paragraph{Cost of clearing a region.}
+For weights $v'$ write $d$ for the occupied fraction in
+expectation and $d_i$ for the probability of $i$ occupied
+sites on a given triangle. Multiplying $v'_i$ by $e^{yi/3}$
+gives derivative $d$ of the pressure at zero. Convexity yields
+\[
+                d\le(f(U)-f_4(v'))/.035<.00173 .
+\]
+For any region $A$, write $a(A),b(A)$ for its single
+and double contacts. Under the positive law $\mu$,
+\[
+ -\log\mu(S\cap A=\varnothing)
+ \le |A|f(v')+a(A)b_1+b(A)b_2,
+\]
+where
+\[
+ b_1=\frac{d_2}3\log\frac{v_2}{v_1^2}
+       +\frac{d_3}3\log\frac{v_3^2}{v_2^3},\qquad
+ b_2=\frac{d_2}3\log\frac{v_2}{v_1^2}
+       +\frac{d_3}3\log\frac{v_3}{v_1^3}.
+\]
+Indeed clear $A$ in a sample from $\mu$. The relative
+entropy of this law with respect to $\mu$ bounds the left
+side from above. It equals the entropy lost plus the drop
+in expected log weight. The lost entropy is at most $|A|$
+times the entropy per site. To see this, expand the entropy
+on the complement by the chain rule, condition each site
+also on the entire preceding part of the torus and average
+over all translations of $A$. In the log weight, first
+charge a triangle meeting $A$ in $k$ sites the fraction
+$k/3$ of its original expectation. This gives the bulk
+term when combined with entropy. The remaining drop
+vanishes for $k=0,3$ and is $b_k$ for $k=1,2$ by symmetry
+of the three sites. The linear tilt cancels in these ratios.
+
+Since $v_3v_1^3<v_2^3$ and $3d=d_1+2d_2+3d_3$,
+$b_1\le b_2\le2.43d<.00422$. For any fixed $S$ in
+a large torus, filling $S$ in the empty $N(S)$ gives
+exactly the event that $S$ is a component, with weight
+ratio $w_{v'}(S)$. By \eqref{eq:neighbours19} its probability
+for $n\ge5$ is at least
+\[
+ w_v(S)\exp\{.08n-.000593 B-.00422(\ell+6)\}
+                      \ge w_v(S)e^{.063n}.
+\]
+Sum first over finitely many shapes, then let the torus
+and the cutoff grow. It follows that
+$\sum_{n\ge5}n w_v(S)e^{.063n}\le.00173$.
+
+\paragraph{Subtracting the small components.}
+Start with the small components at $U$. Add any finite
+selection of the larger shapes at provisional weights
+$w'(S)=w_v(S)e^{.063n}$. The total mass counting placements
+at a site is below $.00247$. During insertion, the probability
+that no object incompatible with $S$ is present is at least
+$e^{-.00247 B}$, since adding each such object multiplies
+the sum by at most one plus its weight. Integrate as before.
+Then raise the provisional weights to those at $U$ along
+a straight line in log weights. The derivative at the start
+is a lower bound by convexity. Each log increment is at
+least $.052n$. Together the two increases give
+\[
+  \sum_{n\ge5}w_v(S)e^{.063n-.00247 B}(1+.052n)
+                       \le .0005925-.00057255 .
+\]
+After division by $n w_v(S)e^{hB}$ the factor is at least
+$e^{-.01268}e^{.053n}(1+.052n)/n>1/4$, since $B\le3n+4$.
+The log derivative changes sign between 11 and 12, so
+only these two integers need checking. This proves the
+first inequality in \eqref{eq:mass19}. The small shapes
+add less than $.000598$, giving the second.
+
+\subsection{A signed comparison}
+
+\paragraph{Deletion.}
+Separate the component containing $i\in W$ to get
+\[
+ \frac{\mathcal Z(W)}{\mathcal Z(W\setminus\{i\})}
+   =1+\sum_{\substack{S\subseteq W\text{ connected}\\i\in S}}
+       w_q(S)\frac{\mathcal Z(W\setminus N(S))}
+                       {\mathcal Z(W\setminus\{i\})}.
+\]
+Induct on $|W|$ using successive deletions in the ratio on
+the right. The sum is bounded in absolute value by
+$M<1-e^{-h}$. Thus the partition sums are positive and
+\begin{equation}\label{eq:del19}
+  e^{-h|A|}\le \mathcal Z(W\setminus A)/\mathcal Z(W)
+                                   \le e^{h|A|}.
+\end{equation}
+
+For later use replace $q$ at site $j$ by
+$(q+\lambda_j P)/(1+\lambda_j)$ and give each active site
+a variable $y$. Take the sum of absolute coefficients of
+a power series at $|y|=1+\epsilon$ and
+$|\lambda_j|=\epsilon$. This norm is submultiplicative.
+A component now costs at most
+\[
+        w_v(S)(1+\epsilon)^n
+               (1+4\epsilon/(1-\epsilon))^{3n}.
+\]
+The exponential moment at $.063$ proved above and
+$B\le3n+4$ allow a fixed $\epsilon>0$ with the new
+majorant in \eqref{eq:mass19} still below $1-e^{-h}$.
+Induct in the same way on the log of a one-site deletion,
+using the exponential series and the majorant $-\log(1-x)$
+for the log series. Its norm stays below $h$.
+
+Only connected supports occur in the log. Indeed one may
+first use a separate variable $y_i$ per site. Set variables
+off the support of a monomial to zero. For disconnected
+support the sum factors, so the log has no such coefficient.
+A one-site deletion retains only terms involving that site.
+Consequently the deletion ratio for any fixed set has a
+translation-covariant limit with error exponentially small
+in the distance to the boundary. Set $y=1$ henceforth.
+
+\paragraph{Marking the prescribed sites.}
+Expand $P=q+(P-q)$ and call sites choosing the difference
+marked. A mark touches exactly one active component in a
+nonzero term. After specifying all components that carry
+marks, the rest contribute the ratio for deleting the
+union of their closed neighbourhoods. For $j$ marks on
+$S$, the factor after dividing out $\Delta^j$ is
+\[
+                  \frac{w_q(S)}{s^j}\prod_{i\text{ marked}}\eta_{k_i}.
+\]
+Since $a\ge3$, this is bounded by $w_v(S)/v_1^j$ for
+$j\le3$, including at $s=0$ by continuity. A fixed mark
+meets at most $3n$ translates. Equations
+\eqref{eq:mass19} and \eqref{eq:del19} give summable
+bounds, hence $F_W(A)\to F(A)$ uniformly in $t$ for any
+fixed $|A|\le3$. We also have
+\begin{equation}\label{eq:range19}
+                  .74<F_W(A)<1.26\qquad(|A|\le3).
+\end{equation}
+Indeed using $|P_k-q_k|\le4v_k$ and $m=3M$, the sums of
+absolute values for one, two or three specified marks cost
+at most $4m$, $4^2(m+m^2)$ and $4^3(m+3m^2+m^3)$ by the
+possible partitions among components. Multiplying by
+$\binom{|A|}j$ and adding gives less than $.26$.
+
+Compare $F(D)$ with $F(-D)$. With fewer than three marks
+the terms cancel, since corresponding points and edges
+differ by translations. After division by $\Delta^3$ the
+terms with marks on two or three components cost at most
+$2(3m^2+m^3)/v_1^3<.063$ for both orientations together.
+
+\paragraph{All three marks in one component.}
+Set $z_j=\eta_{k_j}$ and
+\[
+ T(S)=\sum_i\left(\prod_{j\in i-D}z_j-\prod_{j\in i+D}z_j\right).
+\]
+The translates of $S$ contribute to
+$[F(D)-F(-D)]/\Delta^3$ the amount
+\[
+ -T(S)\frac{w_q(S)}{s^3}
+         \lim_W\frac{\mathcal Z(W\setminus N(S))}{\mathcal Z(W)} .
+\]
+For a singleton $T=1$ and $w_q=-s^3$. Its contribution
+is at least $e^{-7h}>.9951$.
+
+For every shape $|T(S)|\le3n$. To see the saving from
+edge cancellation, randomize the values for $k_j=2,3$
+independently to $0,-.77$ with unchanged means.
+Multilinearity reduces the bound to the resulting
+three values $z(0)=0,z(1)=1,z(2)=-.77$. Put
+\[
+ C=\begin{pmatrix}
+ 0&-1/12&-1/6\\
+ -1/12&1/6&-.15\\
+ -1/6&-.15&.18
+ \end{pmatrix}.
+\]
+The ten unordered triples give
+$|z(i)z(j)z(k)-C_{ij}-C_{jk}-C_{ki}|\le(i+j+k)/6$.
+Each edge occurs once in each orientation. Each site
+occurs in six triangles and its index is at most $k_j$.
+The bound follows by summing.
+
+Thus $n\ge5$ costs less than $3\cdot.000080/v_1^3<.583$.
+For smaller nonsingletons add one at each of $x-D$ for
+each $x\in S$, then read the two orientations. With
+$b_*=\eta_2$ the needed values are
+\[
+\begin{array}{c|l|l}
+ (a,b,c)&\text{shape}&T\text{ or bound}\\\hline
+ (4,1,0)&\text{edge}&b_*\\
+ (5,2,0)&\text{bent or straight path}&b_*,\ b_*^2\\
+ (3,3,0)&-D&3b_*^2-b_*^3\\
+ (4,4,0)&-D\text{ with a pendant}&b_*+b_*^2\\
+ \text{others}& &|T|\le3n
+\end{array}
+\]
+For example $-D$ gives three single and three double
+contacts. In one direction there are three products with
+one single and two doubles, in the other just one with
+three doubles. Use $|b_*|\le.77$ and $|b_*+b_*^2|\le1/4$.
+With the multiplicities above, multiplying the absolute
+bounds by $w_v(S)e^{hB}/v_1^3$ and summing gives less
+than $.250$. Consequently
+\[
+      F(D)-F(-D)>(.9951-.583-.250-.063)\Delta^3
+                  >.099\Delta^3.
+\]
+Since $\Delta>.23$, \eqref{eq:range19} gives the first
+assertion of Theorem~\ref{thm:pin}.
+
+\subsection{Widely separated triples}
+
+The following argument allows the prescribed values to be
+hard even though the expansion used small variables.
+In a finite window put
+\[
+ Q(\lambda)=\sum_A F_W(A)\prod_{i\in A}\lambda_i,\qquad
+ K_E=[\prod_{i\in E}\lambda_i]\log Q,\qquad E\ne\varnothing.
+\]
+The sum $Q$ is $\prod_i(1+\lambda_i)$ times the modified
+partition sum from the deletion argument divided by
+$\mathcal Z(W)$. For $|E|\ge2$ let $m(E)$ be the smallest
+size of a connected set meeting every $j+D$ with $j\in E$.
+For any $i$ the log series bound gives
+\[
+ \sum_{E\ni i,\ |E|\ge2}|K_E|\epsilon^{|E|}
+                   (1+\epsilon)^{m(E)}\le3h .
+\]
+Indeed the single-variable factors give no mixed terms.
+Deleting $i+D$ removes all terms involving $\lambda_i$,
+and costs at most three one-site bounds.
+
+The exponential formula writes $F_W(A)$ as a sum over
+partitions of $A$ with block weights $K_E$. Group the
+sites by their centres as in Theorem~\ref{thm:pin},
+allowing any subset of each triple. If a block meets
+$k\ge2$ groups, traverse a spanning tree of a minimal
+connected set in both directions. Each visit to a new
+group costs distance at least $L-4$, including the
+return to the starting group. Thus $2m(E)\ge k(L-4)$,
+and $|E|\le3k$. The last series bound therefore implies
+\[
+        \delta_L=\sup_i\sum_{\substack{E\ni i\\ E\text{ meets
+                    several groups}}}|K_E|4^{|E|}\longrightarrow0 .
+\]
+Here blocks range over subsets of the union of the groups.
+
+For one selected group $G$ put $A'=A\setminus G$. We claim
+$F_W(A)/F_W(A')=F_W(G)+o_L(1)$ uniformly. Induct on the
+number of nonempty groups with error below $.01$ at all
+smaller sizes. Partitions without a block crossing from
+$G$ give the main term. Otherwise specify all crossing
+blocks touching $G$, between one and three of them.
+Let $H$ be the sites in $A'$ they use. The remaining
+factor after division is the moment of the unused part
+of $G$ times $F_W(A'\setminus H)/F_W(A')$. The former
+is at most $1.26$. Replacing a group by a subset using
+the induction hypothesis and \eqref{eq:range19} costs at
+most $4$, so the latter is at most $4^{|H|}$. The error
+is bounded by $1.26\sum_{j=1}^3(3\delta_L)^j$, closing the
+induction for large $L$. Uniform convergence of the
+single-triple comparison away from the boundary now
+gives the claimed $.0009$ per group.
+
+\subsection{A pressure upper bound using four-by-four products}
+\label{sec:four19}
+
+For cyclic binary rows $a,b$ of length $m$ set
+\[
+ M_{ab}=\prod_i U_{a_i+a_{i+1}+b_i},\qquad
+ D_{aa}=\prod_i G_{a_i+a_{i+1}},\qquad G=(10,3,11).
+\]
+Here $D$ denotes a diagonal matrix. On the square torus
+the sum is $\tr M^m\le2^m\rho(M)^m$. Also
+\[
+ \rho(M)^6\le\|D^{-1/2}M^3D^{1/2}\|_F^2=\tr Y^m.
+\]
+Read the squared sum column by column as two paths of
+length three with common initial and final bits $s,t$.
+Use the two internal bits of each path in order $00,01,10,11$
+as matrix indices. If the next column has endpoints $S,T$,
+\[
+ (YX)_{st}=\sum_{S=0,1}
+ \frac{P_{stS}\big(\sum_{T=0,1}G_{t+T}X_{ST}\big)
+             P_{stS}^{\mathsf T}}{G_{s+S}},
+ \qquad (P_{stS})_{ab,AB}=U_{s+S+a}U_{a+A+b}U_{b+B+t}.
+\]
+Use the following four symmetric blocks.
+{\small
+\[
+ \begin{aligned}
+ X_{00}&=\begin{pmatrix}1000000&7227&7116&3168\\7227&108&103&66\\7116&103&1225&563\\3168&66&563&396\end{pmatrix},
+ &X_{01}&=\begin{pmatrix}2261&1059&44&481\\1059&815&100&461\\44&100&247&736\\481&461&736&2526\end{pmatrix},\\[3pt]
+ X_{10}&=\begin{pmatrix}24729&404&10908&4847\\404&35&193&129\\10908&193&4987&2254\\4847&129&2254&1155\end{pmatrix},
+ &X_{11}&=\begin{pmatrix}74&88&84&765\\88&223&213&880\\84&213&246&970\\765&880&970&9150\end{pmatrix}.
+ \end{aligned}
+\]}
+The entrywise ratios $(YX)_{st}/X_{st}$ are below
+$1.003561,1.003549,1.003533,1.003557$, respectively.
+The positive vector bound gives
+\[
+ f(U)\le\frac{\log2}{m}+\frac{\log64}{6m}
+                      +\frac16\log(1.003561)<.0005925
+\]
+for large $m$, as used in Theorem~\ref{thm:pin}.\par

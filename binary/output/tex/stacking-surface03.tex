@@ -1,0 +1,1867 @@
+% Source: paper/analytic/surface03.tex
+% Source: paper/analytic/layout.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{24,53,79}
+\definecolor{teal}{RGB}{0,103,102}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdfauthor={},pdftitle={Stacking rigidity in tetrahedral networks}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Stacking rigidity in tetrahedral networks}
+\fancyhead[R]{\small\color{ink}Research draft}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\word}[1]{\ensuremath{\mathtt{#1}}}
+\newcommand{\alt}{\mathsf h}
+\newcommand{\cub}{\mathsf c}
+\newcommand{\ta}{\tau}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=3000
+\setcounter{tocdepth}{1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\operatorname}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\hypersetup{bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\hypersetup{pdftitle={Opening a surface for the binary rule 03}}
+\fancyhead[L]{\small\color{ink}Opening a surface for the binary rule 03}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\Large\bfseries Opening a surface for the binary rule 03\par}
+\vspace{6pt}
+{\large A reduction to partition sums with free lateral edges\par}
+\vspace{6pt}
+{\small Research note\quad$\cdot$\quad December 2026}
+\end{center}
+
+% Source: paper/analytic/model.tex
+Here the variable is a set of occupied edges. At a vertex of degree four the weight of \emph{each} pattern with \(i\) occupied edges is \(w_i\ge0\). Thus \(w_i\) does not include the multiplicity \(\binom4i\). A binary rule is written as a string of its allowed degrees, for example \(\word{013}\).
+
+Write \(D=\{0,e_1,e_2\}\subset\Z^2\). Each cell \((z,j)\) has vertices \(U(z,j)\) and \(V(z,j)\). Given a sequence of layer signs \(\sigma_j\in\{+1,-1\}\), join \(V(z,j)\) to
+\[
+ U(z+\sigma_j a,j)\quad (a\in D),\qquad U(z,j+1).
+\]
+On the torus of periods \(L_1,L_2,H\), put \(q=L_1L_2\) and
+\[
+ Z_\sigma=\sum_{F\subseteq E}\prod_x w_{\deg_F(x)},\qquad
+ P_\sigma=\frac{\log Z_\sigma}{2qH},\qquad
+ d_\sigma=\frac1H\sum_{j\bmod H}\ind_{\{\sigma_j=\sigma_{j+1}\}} .
+\]
+Addresses match across every vertical junction. Parallel edges, if any, keep their labels. For a fixed word we repeat it to height \(H\) and take all three dimensions independently to infinity. The limiting pressure is \(p_\sigma\). Use
+\[
+ \alt=+-,\qquad \cub=+,\qquad \ta=++--,\qquad
+ g=p_\alt-p_\ta,\qquad \Delta=p_\alt-p_\cub .
+\]
+We take $w_0=w_3=1$ and the other weights zero.
+All entropy rates in this note are per horizontal cell, in nats.
+They are denoted by $h$. Put $s=2p_\alt$.
+We use the one-layer principle, the common surface law,
+the component lemma and the triangle construction of
+\emph{Stacking rigidity in tetrahedral networks} \cite{Main}.
+None of their proofs uses a strict bound for this rule.
+For the reduction the only numerical comparison needed is
+$s>\log((1+\sqrt5)/2)$, already true for the complements
+of perfect matchings by the bound $\log(27/16)$ in \cite{Main}.
+
+In the last section we allow a change of the two nonzero
+weights and prove an entrance moment formula at the
+balanced point.
+
+\section{A comparison of two entrance prices}
+
+Let $C$ consist of the first $m$ signs of any concatenation
+of the pairs $+-$ and $-+$. Each layer is read from the
+entrance $X$ at $U$ to the exit $Y$ at $V$. For a slab we
+use $X,Y$ again for its two end masks. Let $W_n=[0,n)^2\cap
+\Z^2$ and $q=n^2$. On this square write $Z_C(A\mid y)$
+for the partition sum with entrance price $A(x)>0$,
+prescribed far mask $y$ and free lateral stubs. Fixed positive
+prices on the stubs are also allowed, with bounded log prices.
+Every $y$ is possible by using the same-cell matching of
+holes in every layer.
+
+We allow a different function $A=A_n$ in each square.
+Our only restriction is
+\begin{equation}\label{eq:lips}
+       |\log A(x)-\log A(x')|\le L\,d_H(x,x'),
+\end{equation}
+where $d_H$ counts differing sites and $L$ is independent
+of $n$. In particular the price need not be a product or
+have a finite range. Write $\iota$ for inversion through
+the centre of the square, and $A^\iota(x)=A(\iota x)$.
+
+\begin{theorem}\label{thm:release}
+Suppose $p_\ta=p_\alt$. There are functionals $H_n$ of
+entrance prices, independent of $C$, with $H_n(A^\iota)=H_n(A)$,
+such that for any prices $A,B$ satisfying \eqref{eq:lips},
+\begin{equation}\label{eq:envelope}
+ \min_y \frac1q\log\frac{Z_C(B\mid y)}{Z_C(A\mid y)}-o(1)
+ \le H_n(B)-H_n(A)\le
+ \max_y \frac1q\log\frac{Z_C(B\mid y)}{Z_C(A\mid y)}+o(1).
+\end{equation}
+The errors are uniform at fixed $m,L$ and bounded stub prices.
+\end{theorem}
+
+\begin{corollary}\label{cor:open03}
+For $g>0$ it suffices to exhibit $C,A$ as above and $c>0$
+such that for arbitrarily large squares
+\[
+                 Z_C(A\mid y)\ge e^{cq}Z_C(A^\iota\mid y)
+                      \qquad\text{for every }y .
+\]
+More generally, two words giving disjoint asymptotic
+intervals in \eqref{eq:envelope} for the same $A,B$ suffice.
+\end{corollary}
+
+For example one can take $C=+--$ and use
+\[
+ A(x)=t^{|x|}\exp\left(\theta\sum_j\phi_j(x)\right),
+ \qquad \xi(0)=-t,\quad \xi(1)=1/t ,
+\]
+\[
+ \phi_j(x)=\prod_{i\in j+D}\xi(x_i)-\prod_{i\in j-D}\xi(x_i).
+\]
+Sum over the translates supported in the square. For fixed
+$t>0$ and fixed $\theta$ the condition on the price holds,
+and inversion changes $\theta$ to $-\theta$. One may also
+use a prescribed pattern $a_n$ with the price
+$\exp(-L d_H(x,a_n))$. These are sufficient tests.
+The uniform strict inequality for a particular choice is
+left open. Section~\ref{sec:quadratic} gives a second
+criterion using both inversions of the far mask.
+At present these criteria do not replace the
+six-layer upper bound of \cite{Cert}.
+
+\paragraph{Why the lateral edges matter.}
+With all lateral stubs and the far mask fixed at zero the
+whole slab can be forced empty. The square-root law alone
+compares mixtures over such fixed walls. We first show
+that a price change can cause only a finite total loss of
+one-layer optimality. We then rule out even a single empty
+layer by a compact change through a string of empty layers.
+A packing argument finally compares the two partition sums
+\emph{at the same far mask} without retaining the lateral
+walls.
+
+\section{A bound on loss of entropy}
+
+In this rule the three horizontal edges at a vertex have
+$0,1$ or $3$ holes (unoccupied edges). The vertical bit is
+their number modulo three. A vertex with no holes is called
+an anchor. For a stationary layer put
+\[
+ B(P)=h(P)-\tfrac12h(X)-\tfrac12h(Y)\le s .
+\]
+For finite sets of vertices $\Lambda$ use $B_\Lambda$
+with ordinary block entropies of the filling $\ell$ and
+its masks $x,y$, including the stubs in $\ell$. This is the
+average of the two conditional entropies, hence concave
+in the law, subadditive on disjoint regions and nonnegative.
+For nonrectangular windows we count area as half the number
+of vertices. All sets used below have only boundary order
+many unpaired sites.
+
+Let $P$ be a maximizing layer. For any $Q\ll P$ on the
+whole plane with finite relative entropy put
+\[
+ J(Q,P)=D(Q\Vert P)-\tfrac12D(Q_X\Vert P_X)
+                     -\tfrac12D(Q_Y\Vert P_Y)\ge0.
+\]
+At fixed lateral stubs let $\mathcal C$ be the component
+of the filling in the bipartite multigraph of masks, one
+edge for each legal filling, and $Z_{\mathcal C}$ the
+operator norm of its biadjacency matrix.
+
+\begin{lemma}\label{lem:weighted}
+For every finite window,
+\[
+             \E_Q\log Z_{\mathcal C}\le B_\Lambda(Q)+J(Q,P).
+\]
+\end{lemma}
+\begin{proof}
+Let $u=dQ_X/dP_X$, $v=dQ_Y/dP_Y$ on whole masks.
+Write $dM=\sqrt{u(X)v(Y)}\,dP$. This is a subprobability,
+and $D(Q\Vert M)=J(Q,P)$, using the integral of the log
+density ratio. The pointwise bound of \cite{Main} becomes
+\begin{equation}\label{eq:weighted}
+ M(\ell_0)\, Z_{\mathcal C_0}\le
+                    \sqrt{Q_x(x_0)Q_y(y_0)} .
+\end{equation}
+Indeed write $X=(x,z),Y=(y,z')$ and denote their conditional
+probabilities under $P$ by $p_z,p'_{z'}$. Given the exterior
+including the stubs, the probabilities within a component
+are proportional to $\sqrt{p_z(x)p'_{z'}(y)}$ by the common
+surface law on the two faces. On a used component all these
+probabilities are positive. For leading unit singular
+vectors $f,g$ of $\mathcal C_0$, extended by zero, take
+\[
+ A=f(x)\sqrt{\frac{u(x_0,z)p_z(x_0)}{p_z(x)}},\qquad
+ A'=g(y)\sqrt{\frac{v(y_0,z')p'_{z'}(y_0)}{p'_{z'}(y)}} .
+\]
+Zero terms in the numerator give zero. Conditioning on the
+respective mask exteriors bounds the two second moments
+by $Q_x(x_0)$ and $Q_y(y_0)$. Conditioning on the full
+exterior gives
+$\E_P[AA'\ind_{\mathcal C=\mathcal C_0}]
+ =M(\ell_0) Z_{\mathcal C_0}$ after integration.
+This proves \eqref{eq:weighted}. Take logs, average under
+$Q$, and use $D(Q_\ell\Vert M_\ell)\le D(Q\Vert M)$.
+\end{proof}
+
+Denote uniform rerooting in $W_n$ by
+$\operatorname{av}_n$. The next result needs no assumption
+that a limiting layer has anchors.
+
+\begin{proposition}\label{prop:loss}
+Suppose $\operatorname{av}_n Q_n$ converges locally to $Q$,
+each $D(Q_n\Vert P)$ is finite and, for a fixed $b<\infty$,
+\begin{equation}\label{eq:dom}
+               Q_n(E)\le e^{bn^2}\sqrt{P(E)}
+\end{equation}
+for all events. Then
+\[
+            s-B(Q)\le\liminf_n J(Q_n,P)/n^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+We recall three elementary consequences of the entropy
+and triangle estimates in \cite{Main}.
+\begin{enumerate}
+\item For arbitrary laws $R_n$ with
+$\operatorname{av}_n R_n\to R$, $R$ is stationary and
+\[
+           \limsup_n B_{W_n}(R_n)/n^2\le B(R).
+\]
+Tile at fixed scale,
+average over offsets, use concavity and increase the scale.
+In particular the supremum over all laws on legal squares is
+at most $(s+o(1))n^2$. A remainder bounded by a fixed number
+of straight segments of total length $O(n)$ costs at most
+$s$ times its area plus $o(n^2)$ by tiling at scales tending
+to infinity and $o(n)$.
+\item In a positive layer the three $U$ anchors at
+$a,a+Le_1,a+Le_2$ allow changes keeping one mask fixed
+at each step, in the triangle of these corners. They give
+$\log Z_{\mathcal C}\ge sL^2/2-o(L^2)$ there, and allow
+a $U$ anchor to be planted at any sufficiently deep site.
+For the latter take a background without holes and correct
+the residue modulo three away from that site. The same holds
+for $V$ corners with the axes reversed and with either type
+of planted anchor. Both assertions persist in a larger
+window, by fixing the remaining filling. For a negative
+layer invert all coordinates.
+\item Under a stationary ergodic law with anchors, each
+fixed finite set is almost surely deep inside arbitrarily
+large anchored triangles of some one type. To see this,
+take a type of positive density. The corners theorem
+\cite[Section~4]{Corners} gives triangles of leg at least
+$\kappa n$ in all large $W_n$, for some $\kappa>0$.
+Indeed take an integer $N$ for half that density and use
+interlaced $N$ by $N$ grids of step $\lfloor n/N\rfloor$.
+One grid has the required density. If the sites not covered
+at a prescribed depth and minimum size had positive density,
+they would occur in every square of side $c n$ inside $W_n$
+for large $n$, for each fixed $c>0$. This follows by applying
+the ergodic theorem to a finite grid of smaller squares of
+fixed rational proportions. Taking $c$ small contradicts
+the triangle just found. Increase the depth and minimum
+size through integers.
+\end{enumerate}
+
+Call a site good at range $R$ if the $U$ vertex there
+can be made an anchor by component moves in its $R$-box.
+This is a cylinder event. Put $\delta=1/2000$. For some
+fixed $R$ and $\eta>0$ every stationary law with probability
+at least $\delta/2$ of a bad site has $B\le s-2\eta$.
+Otherwise take a limiting maximizing law as $R\to\infty$,
+using upper semicontinuity of $B$. With probability at
+least $\delta/2$ the origin cannot be made an anchor at
+any range. By the preceding facts this requires an
+ergodic component with no anchors. But on all such components
+$B\le\log((1+\sqrt5)/2)<s$ by the face-colouring bound
+in \cite{Main}. Entropy rates are affine under ergodic
+decomposition, so this is impossible.
+
+Call a square bad if at least a fraction $\delta$ of its
+sites are bad at this fixed range. By the first fact and
+compactness, for all large $n$, every law $R'$ supported
+on bad $W_n$ satisfies
+\begin{equation}\label{eq:bad}
+               B_{W_n}(R')\le(s-\eta)n^2 .
+\end{equation}
+We claim that
+\begin{equation}\label{eq:rare}
+                P(W_n\text{ bad})\le e^{-c n^2}
+\end{equation}
+for some $c>0$ and all large $n$.
+
+Indeed, suppose $W_n$ is bad but its concentric expansion
+of side $17n$ is good. For a positive layer choose
+$a\in[-2n,-n)^2$ such that $a,a+8ne_1,a+8ne_2$ are good
+sites. This is possible since $3\cdot17^2\delta<1$.
+The corresponding three moves have disjoint supports.
+The triangle contains $W_n$ and, enlarged by a fixed
+margin for the moves, gives a window $\Lambda_a$ with
+$\log Z_{\mathcal C}\ge s|\Lambda_a|-o(n^2)$.
+For the event $E_a$ specifying these conditions apply
+Lemma~\ref{lem:weighted} to $P(\cdot\mid E_a)$. Conditional
+subadditivity on $W_n$ and its remainder, and \eqref{eq:bad},
+give
+\[
+     -\log P(E_a)\ge J(P(\cdot\mid E_a),P)
+                           \ge\eta n^2-o(n^2).
+\]
+There are at most $n^2$ choices. The same proof holds on
+inverting the layer. Almost surely all sufficiently large
+concentric expansions are good under $P$, since each
+maximizing ergodic component has bad probability less than
+$\delta/2$. Sum the preceding estimate over the last bad
+scale in $n,17n,17^2n,\ldots$ to obtain \eqref{eq:rare}.
+
+Finally, take an odd fixed $K$ so large that under $Q_n$
+the expansion of side $17Kn$ is good with probability
+tending to one, by \eqref{eq:rare} and \eqref{eq:dom}.
+Select a triangle as above at scale $Kn$, or record failure.
+The selection index $I$ costs $O_K(\log n)$ in entropy.
+For each successful conditional law $Q_i$ the same estimate
+on $\Lambda_a$, now retaining the actual entropy on $W_n$,
+gives
+\[
+           J(Q_i,P)\ge sn^2-B_{W_n}(Q_i)-o_K(n^2).
+\]
+For failure use $J\ge0$. The average of the $J(Q_i,P)$
+is at most $J(Q_n,P)+H(I)$ by the chain rule for relative
+entropy and convexity on the two masks. Concavity of
+$B_{W_n}$ and the first fact prove the proposition.
+\end{proof}
+
+\section{The price change}
+
+Suppose $p_\ta=p_\alt$. By the one-layer principle there
+is a maximizing positive layer with inversion-invariant
+exit law $\lambda$. Reading it backwards and then forwards,
+joining by conditional independence over each whole mask,
+realizes the pair $-+$ from $\lambda$ back to $\lambda$.
+Inverting both layers realizes $+-$ with the same end laws.
+Continue $C$ indefinitely by whole pairs, completing a
+partial pair first. Use the Markov chain just described,
+of law $P^*$, starting with entrance $X$ of law $\lambda$.
+Every finite prefix saturates the slab inequality by
+conditional entropy-rate additivity \cite{Main}.
+
+Write $x=X_{W_n}$, $z=X_{W_n^c}$ and put
+$p_z(x)=\lambda(x\mid z)$. Define
+\[
+ N_z(A)=\sum_x A(x)\sqrt{p_z(x)},\qquad
+ H_n(A)=q^{-1}\E_\lambda\log N_z(A).
+\]
+Stationarity and inversion invariance give
+$H_n(A^\iota)=H_n(A)$ exactly. Keep the law of $z$ and
+change $p_z(x)$ to $A(x)\sqrt{p_z(x)}/N_z(A)$, leaving
+every transition unchanged. Denote this new law by $Q_n^*$.
+The squared density relative to $P^*$ integrates to at
+most $2^q e^{2Lq}$, by \eqref{eq:lips} and
+$N_z(A)\ge\min_x A(x)$. In particular
+\eqref{eq:dom} holds on every projection.
+
+Pass to a subsequence with a joint stationary rerooted
+limit $Q^*$ on the half-stack. Let $d_0$ be the relative
+entropy cost on the entrance and $d_j$ that on the $j$th
+subsequent mask. The relative entropy on the whole $j$th
+layer is $d_{j-1}$, since the conditional transition
+given its entrance is unchanged. Thus $J_j=(d_{j-1}-d_j)/2$.
+Summing Proposition~\ref{prop:loss} first on finite prefixes
+gives, for the layer laws $L_j$ in $Q^*$,
+\begin{equation}\label{eq:joint}
+        \sum_{j\ge1}\big(s-B(L_j)\big)
+        \le \limsup_n d_0/(2q)
+        \le L+\tfrac12\log2 .
+\end{equation}
+The last step uses Jensen's inequality for the density
+under $Q_n^*$. By affinity, almost every horizontally
+ergodic component also has finite total loss.
+
+\paragraph{Local changes.}
+Almost every such component preserves null sets under any
+prescribed legal finite replacement in the half-stack.
+In particular it can change the entrance. Indeed for a
+finite prefix the common surface law gives, under $Q_n^*$,
+conditional weights proportional to $A(x)$ for all legal
+fillings of the square at fixed stubs and far mask, given
+$z$. A replacement supported in a fixed box in its interior
+has probability ratio bounded by $\exp(Ld)$ if at most
+$d$ entrance sites change. One may take a longer prefix to
+retain any finite amount of exterior information. Integrate
+the inequalities against exterior cylinder events, reroot
+and pass to the limit, losing only a boundary fraction.
+They extend to all exterior events. The ergodic components
+are determined by spatial averages of cylinders, unchanged
+by finite edits, hence measurable modulo null sets outside
+each fixed box. Disintegrating the same inequalities proves
+the assertion, since the local tests are countable.
+
+An empty layer has every edge zero and costs $s>0$ in
+\eqref{eq:joint}. We will exclude an initial string, or
+any other finite string, of such layers. We first show how
+to transmit an edit through the nonempty layers that
+precede it.
+
+\section{Producing anchors with one plane fixed}
+
+A layer law is called stable here if changing finitely many
+horizontal edges and $U$ pins legally, keeping every $V$ pin,
+preserves null sets. More precisely the preimage of a null
+set under any prescribed legal finite replacement is null.
+There are only countably many such local replacements.
+
+\begin{lemma}\label{lem:getanchors}
+A nonempty stationary ergodic stable layer has $U$ anchors
+of positive density.
+\end{lemma}
+
+\begin{proof}
+Invert coordinates if necessary. Suppose there are no
+$U$ anchors. Almost surely none can be created by a finite
+replacement either. Call a $U$ live if it has two occupied
+horizontal edges. Every other $U$ has three holes.
+
+\paragraph{Which corners can fail.}
+We use the two-row triangle construction of \cite{Main}.
+At a corner $U$ let $g,h$ be the two lateral hole bits.
+Use the four nearby $V$ pins $p,q,r,z$ in positions
+$00,10,01,11$ in corner coordinates. The next two boundary
+$U$ sites at $10,01$ have lateral bits $s',t'$.
+For any pin $p$ define
+\[
+ T_p(u,v)=\{(a,b)\in\{0,1\}^2:\ \exists l\in\{0,1\},\
+     a+b+l\equiv p\pmod3,\quad u+v+l\ne2\}.
+\]
+Here are the entries written as bit strings.
+\[
+\begin{array}{c|ccc}
+ u+v&0&1&2\\\hline
+ T_0&00,11&00&11\\
+ T_1&00,01,10&01,10&00
+\end{array}
+\]
+The two output pairs of the corner, as numbers in base two, are
+\[
+ (2d+i,2f+j),\quad
+ (a,b)\in T_p(g,h),\ (d,e)\in T_q(a,s'),\
+ (c,f)\in T_r(b,t'),\ (i,j)\in T_z(e,c).
+\]
+It suffices that their set contain a Cartesian product
+of two sets chosen from $A=\{0\}$ and $B=\{1,2,3\}$,
+since the two side bands can then continue independently.
+For $g+h=0$ this always holds by the clearing lemma of
+\cite{Main}. For $g+h=1$ the preceding small table gives
+the following choices, writing $0,1,2$ for
+$A\times A,A\times B,B\times A$. We allow a failure
+at a dash.
+\[
+\begin{array}{cc|cccccccc}
+ s't'&p\backslash qrz&000&001&010&011&100&101&110&111\\\hline
+ 00&0,1&0&0&0&0&0&0&0&0\\
+ 01&0&0&0&0&1&0&0&0&0\\
+ 01&1&0&0&0&0&0&1&0&0\\
+ 10&0&0&0&0&0&0&2&0&0\\
+ 10&1&0&0&0&2&0&0&0&0\\
+ 11&0&0&0&0&1&0&2&-&0\\
+ 11&1&-&-&0&0&0&0&0&1
+\end{array}
+\]
+Thus a live corner can fail only for
+$s'=t'=1$ and $pqrz$ in $\{0110,1000,1001\}$.
+If a positive density of live sites could serve in all
+three orientations, the corners theorem would yield
+arbitrarily large clearable triangles. Their interiors
+would have only same-cell holes. Any deep zero $V$ pin
+would then give a $U$ anchor. If all deep pins are one,
+redirect the holes of the three $V$ neighbours of a deep
+$U$ onto that $U$. Two previous recipients become anchors.
+Both changes keep all $V$ pins. It follows that each live
+$U$ must have at least one failing incidence.
+
+\paragraph{Counting failures.}
+Call the three kinds of $V$ sites $A_0,B_0,E_0$ according
+as they have zero, one or three holes, respectively. Write
+$a,b$ for the first two densities. Write the elements of
+$D$ as $e_1,e_2,e_3$ with $e_3=0$. Around $V(v)$ let
+$U_i=U(v+e_i)$. At each occupied bond to $U_i$ draw an
+arrow $i\to j$ if the other occupied bond at $U_i$
+has direction $j$. These arrows never loop.
+
+A failure at $U_i$ uses the occupied bond from $V(v)$
+as the inward bond, since $g+h=1$. With $j,k$ the other
+directions, the next two $U$ sites are $U_j,U_k$, and
+the next two pins are at $v+e_j-e_i,v+e_k-e_i$.
+The two lateral holes required at these sites are in
+directions $k,j$, respectively.
+\begin{itemize}
+\item At $A_0$, both $j$ and $k$ must point to $i$.
+There is at most one such incidence and none for cyclic
+arrows.
+\item At $B_0$, let $j$ be the other occupied direction.
+Then $j\to i$, and $U_k$ has three holes. As $q=r=0$,
+$v+e_j-e_i$ is of type $A_0$ and $v+e_k-e_i$ is of type
+$E_0$. At the former site we have the path $k\to i\to j$.
+Indeed the $k$th neighbour receives a hole from the latter
+site and so has its second occupied edge in direction $i$.
+This assignment of a failure to a path of three distinct
+labels is injective, since the site and path recover $v,i$.
+\end{itemize}
+If $c$ is the density of noncyclic $A_0$ sites, the density
+of paths is $3a-2c$, as a noncyclic site has just one.
+Counting occupied bonds gives live density $3a/2+b$.
+We conclude by stationarity that
+\[
+ \frac{3a}{2}+b
+       \le c+\min(2b,3a-2c)
+       \le c+\tfrac12(2b+3a-2c)=\frac{3a}{2}+b .
+\]
+Consequently every live site fails exactly once, both
+occupied incidences at each $B_0$ fail, every path is
+used and every noncyclic $A_0$ gives a failure. The last
+case is impossible. Its label of indegree two is the middle
+of its unique path. The corresponding $U$ therefore also
+meets a $B_0$ along its other occupied edge and fails twice.
+All $A_0$ are cyclic and $a>0$, since otherwise $b=0$
+and the layer would be empty.
+
+\paragraph{A seven-site change.}
+Choose one $A_0$ with cycle $1\to2\to3\to1$ and set
+\[
+       \alpha=e_1-e_2,\quad\beta=e_2-e_3,\quad
+       \gamma=e_3-e_1 .
+\]
+For each $d=\alpha,\beta,\gamma$, the site displaced by
+$d$ is $B_0$, by the use of the corresponding path, and
+that displaced by $-d$ is $E_0$ by the same rule applied
+to the three paths. The second failure at this $B_0$
+forces an $A_0$ at displacement $2d$ with reversed cycle.
+For the reversed cycle all displacements are negated.
+
+Take the original $A_0$ as $o+2\alpha$. Iterating around the
+hexagon gives $A_0$ at $o+2d$ with the original cycle and
+at $o-2d$ with its reverse. The six intervening midpoints
+are $B_0$. The six neighbours $o\pm d$ are $E_0$.
+The centre $o$ is also $E_0$, since each of its $U$
+neighbours already receives two holes. Change these seven
+$E_0$ to $A_0$, preserving all $V$ pins. The triples of
+$V$ sites meeting a touched $U$ are unit triangles of a
+single orientation. Within the seven sites they are
+$E_0E_0E_0$, across a side $E_0E_0B_0$, and at a single
+outer site $E_0B_0A_0$. In the second case the old $U$
+necessarily had three holes. The new counts are respectively
+zero, one and zero, all legal, and anchors have been created.
+This contradiction proves the lemma.
+\end{proof}
+
+\section{A finite change across any number of empty layers}
+
+\begin{lemma}\label{lem:prefix}
+In a horizontally ergodic half-stack preserving null sets
+under legal finite changes, every nonempty layer preceding
+the first empty layer has $U$ anchors of positive density.
+If there is no empty layer the same holds throughout.
+\end{lemma}
+\begin{proof}
+The first layer is stable since its entrance is free. If
+nonempty it has $U$ anchors by Lemma~\ref{lem:getanchors}.
+Almost surely each finite set lies deep inside a triangle
+with three such corners. There one can accept arbitrary
+changes of the $V$ pins in the given set. Clear the bands
+as in \cite{Main} and use the same-cell matching of holes
+in the interior for the new pins. Only finitely many $U$
+pins change. Thus every finite replacement in the next
+layer at fixed $V$ pins extends through the first layer.
+The extensions are from a countable list of finite edits,
+so the next layer is stable too. Induction proves the lemma.
+\end{proof}
+
+For this section identify a finite mask with the set of its
+ones. An arrow between masks denotes a filling in an
+otherwise empty layer, up to a common translation.
+Only occupied edges are drawn. Reversing an arrow negates
+the sign of the layer, and inverting all its coordinates
+also negates the sign.
+
+\begin{lemma}\label{lem:pass}
+Consider a consecutive interval of empty layers in a word
+of pairs, numbered from the beginning of the word.
+Its initial mask may be changed freely.
+\begin{enumerate}
+\item At a final even index one can deliver the mask
+\[
+        M_l=lD-D=\{lv-u:\ u,v\in D\}
+\]
+or its inverse, for any $l\ge5$. At a final odd index of
+sign $+$ one can deliver $lD+D$.
+\item Write $S=\{(a,b): a,b\ge0,\ a+b\le4,\
+\min(a,b,4-a-b)=0,\ \max(a,b,4-a-b)<4\}$
+for the nine noncorner boundary sites of the triangle
+of leg four. At a final even index one can deliver $S$ or
+$-S$. At a final odd index of sign $+$ one can deliver $S$.
+\end{enumerate}
+Invert the odd-index assertions for sign $-$.
+\end{lemma}
+
+\begin{proof}
+Any mask that is a possible exit for \emph{both} signs can
+be passed unchanged through a whole pair. Choose a filling
+ending at it in the last layer and use the reverse in the
+preceding layer. If the interval starts at an even index
+use just the last layer of that pair.
+
+\paragraph{Three separated hexagons.}
+An occupied elementary hexagon gives $-D\to D$ up to
+individual translations of the two triangles in a positive
+layer. More precisely the input $-D$ gives output
+$D-e_1-e_2$. Thus three disjoint hexagons give the
+negative-layer exit $M_l$, and take $M_l$ to a translate of
+$lD+D$ in a positive layer.
+
+To realize $M_l$ also as a \emph{positive} exit, write
+$N=l+2$. Use triples of nonnegative coordinates of sum
+$N$ at $V$ and $N+1$ at $U$, with the first two as addresses.
+Draw all three edges at every $V$ except the three corner
+sites, which are omitted. Delete edges to $U$ sites of
+degree one. At each of the three $V$ sites with coordinates
+$(1,1,N-2)$ in some order delete also the edge increasing
+the largest coordinate. The first deletions occur at
+permutations of $(1,0,N-1)$ at $V$. The last three reduce
+a $U$ degree from three to two. All horizontal degrees are
+now zero, two or three. The nine $V$ sites of degree two
+are exactly $(1,1)+M_l$, since at each corner they have
+the two small coordinates $(1,0),(0,1),(1,1)$. This proves
+the first assertion, including any number of preceding
+pairs.
+
+\paragraph{A four by four check.}
+In a positive layer the following arrays of digits at $V$
+give $-S\to S$ and $S\to H$, respectively, up to translation
+of the indicated shapes, where $H=2D+D$. A digit is the
+sum of $1,2,4$ on the occupied bonds in directions
+$0,e_1,e_2$, with $e_1$ rightward and $e_2$ downwards.
+\[
+ \begin{array}{cccc}
+ 0&6&3&5\\ 6&0&0&5\\ 5&0&6&0\\ 3&3&0&0
+ \end{array}
+ \qquad\qquad
+ \begin{array}{cccc}
+ 6&3&3&5\\ 5&0&6&0\\ 5&6&0&0\\ 3&0&0&0
+ \end{array}
+\]
+Indeed each touched site on either side has degree two.
+In a negative layer reversal gives $H\to S$. Thus both
+$S$ and $-S$ can pass through any number of pairs. In a
+last unpaired positive layer use $-S\to S$.
+\end{proof}
+
+\begin{proposition}\label{prop:noempty}
+Almost surely $Q^*$ has no empty layer.
+\end{proposition}
+\begin{proof}
+Work in a typical ergodic component. Suppose there is an
+empty layer. The first consecutive run of empty layers
+has a last index $k$ by \eqref{eq:joint}. Its initial mask
+can be changed freely, using Lemma~\ref{lem:prefix} to
+extend the change backwards. We will change its final mask
+while keeping the exit of layer $k+1$ fixed. This contradicts
+preservation of null sets since in the given component
+that final mask vanishes identically.
+
+Write $\epsilon$ for the sign at $k+1$. Its entrance is
+zero. At each $U$ the three horizontal bits therefore
+coincide. Let $b$ consist of the sites where all three
+are holes. If $b$ is nonempty, almost surely it has
+positive density and consists of finite filled triangles.
+Indeed two sites of $b$ in $j+\epsilon D$ force the third.
+In the three coordinates of the preceding construction
+with axes inverted if needed, each connected set under
+triangular adjacency fills the triangle cut out by its
+coordinate minima. Add sites in connected order, each
+new minimum extending one row, which fills successively
+from the new site. On exhaustion a component unbounded
+below in a coordinate is unique for that coordinate since
+two such triangles intersect. A finite minimum in any
+other coordinate would then have a translation-invariant
+probability distribution on the integers. The entire
+plane is excluded by nonemptiness of layer $k+1$.
+
+There is consequently a positive density of sites $i\in b$
+with $i-\epsilon e_1,i-\epsilon e_2\notin b$, by taking
+the respective corners. To insert $i-\epsilon D$ on the
+entrance, replace the three holes out of $U(i)$ by one
+same-cell hole at each of these three sites including $i$.
+Each $V$ receives exactly its original number of holes.
+By the corners theorem select three such $i$ at the
+vertices of a translate of $\epsilon lD$, $l\ge5$.
+The required mask at index $k$ is $\epsilon M_l$.
+If $k$ is even, Lemma~\ref{lem:pass} applies directly.
+If $k$ is odd its sign is $-\epsilon$, and the three sites
+$i$ must instead be selected on a translate of
+$-\epsilon lD$. The same theorem in the reversed coordinates
+allows this choice. The required mask is then
+$-\epsilon(lD+D)$ as in the odd-index assertion.
+
+It remains to treat $b=\varnothing$. Here all horizontal
+edges of layer $k+1$ are occupied. It accepts the entrance
+mask $-\epsilon S$ at unchanged exit. For $\epsilon=+$
+give three holes to each $V$ in the negative of the filled
+triangle of leg two. Its $U$ neighbours have three holes
+at the three internal sites and one hole on a translate
+of $-S$, by counting the three possible directions.
+Invert this change for $\epsilon=-$. Lemma~\ref{lem:pass}
+supplies exactly this mask in either parity of $k$.
+This finishes the contradiction.
+\end{proof}
+
+\section{Removing the lateral walls}
+
+Take the first $m$ layers of a sample from $Q_n^*$.
+Write $y$ for the far mask on $W_n$ and $e$ for the lateral
+stubs. Let $Z_C(B\mid y,e)$ be the sum with those stubs
+fixed, with no price included for them.
+
+\begin{lemma}\label{lem:wall}
+For all $A,B$ of \eqref{eq:lips}, where $A$ is used to
+construct $Q_n^*$, one has
+\[
+    \E_{Q_n^*}\left|\log Z_C(B\mid y,e)
+                     -\log Z_C(B\mid y)\right|=o(q).
+\]
+\end{lemma}
+\begin{proof}
+The stubs can change the log weight by only $O(n)$, so
+we may give them price one. We show how to copy any free
+filling at the given $y$ into the actual sample with its
+stubs retained, losing a vanishing fraction of cells.
+The outer triangles used below have three $U$ anchors
+in the actual filling. In each such triangle we can clear
+its two-row boundary, keeping the $V$ pins and allowing
+arbitrary changes of the latter deep inside. The resulting
+interior has only the same-cell holes indicated by those
+pins.
+
+\paragraph{Inner triangles.}
+We also need to insert a triangle of the opposite orientation,
+with arbitrary stubs, into the matched interior just obtained.
+Choose coordinates so $V(i,j)$ has neighbours at
+$(i,j),(i-1,j),(i,j-1)$. Copy all $V$ sites with
+$i,j\ge0,\ i+j\le L$ and all $U$ sites with
+$i,j\ge0,\ i+j<L$, including the stubs at the copied $V$.
+Prescribe all the other $V$ pins arbitrarily. We show that
+the same-cell matching outside a two-row collar is sufficient.
+
+The $U$ sites on $i+j=L$ in the nonnegative quadrant
+receive just their own stub as a possible hole. Along
+$i=-1,-2$ go down from $j=L$ to $0$. Use the two-row
+side construction of \cite{Main}, starting with available
+pair $00$, with exterior bit supplied by the copied stub
+at $V(0,j)$. For clarity, the incoming pair $(a,b)$ and
+the two pins $p,q$ have tests
+\[
+ a+c+l\ne2,\quad b+v+h\ne2,\qquad
+ l+v+a'\equiv p,\quad h+b'\equiv q\pmod3 .
+\]
+Here $c$ is the stub, $l,h$ are the two same-cell hole bits,
+$v$ passes from the first row to the second and $(a',b')$
+is the outgoing pair. No holes pass farther out. These
+tests carry either available set $A$ or $B$ to a set
+containing $A$ or $B$, for all $c,p,q$. Do the same along
+$j=-1,-2$.
+
+There remains the two by two corner. Its first $U$ at
+$(-1,-1)$ receives the two first bits, the two adjacent
+$U$ sites receive the respective second bits. Use own-cell
+holes indicated by the pins unless specified otherwise.
+\begin{itemize}
+\item With $A,A$ this suffices. With $A,B$ choose a single
+one on the $B$ side entering a site of pin zero if possible
+(the pin here is that of the corresponding $V$). If both
+pins are one, choose $11$ and redirect the first same-cell
+hole to the second site on that side.
+\item With $B,B$ set both first bits to one. If the first
+pin is one use second bits zero. If the first pin is zero
+send all three holes from that $V$, choosing each second
+bit equal to the corresponding second pin. The two counts
+there are $1+2p$ for the respective pins $p$.
+\end{itemize}
+The last diagonal cell needs only its own matching.
+This proves the insertion assertion. In particular no
+additional condition on the total number of holes arises
+when the $U$ pins are free.
+
+\paragraph{Covering a square in the limit.}
+Work in a typical ergodic component of $Q^*$. By
+Proposition~\ref{prop:noempty} and Lemma~\ref{lem:prefix}
+all $m$ layers have $U$ anchors of positive density.
+For each fixed $\ep>0$, with probability tending to one
+as the side of a square grows, we can copy any other
+filling with the same far pins on all but a fraction
+$\ep$ of the cells of the slab. We keep all stubs and the
+original filling near the boundary of the square.
+
+Here are details of the covering needed for this claim.
+First select disjoint outer triangles in layer one. Inside
+their matched interiors select outer triangles of layer two,
+and continue to layer $m$. Use the original $U$ anchors
+of each layer. Inside these last interiors select disjoint
+inner triangles of layer $m$ with room for their collars.
+In their copied $U$ regions select inner triangles of
+layer $m-1$ and continue down to layer one. Keep a fixed
+margin, say ten rows, at every selection. Each of these
+$2m$ stages can lose less than $\ep/(2m)$ in area fraction.
+
+Indeed in any square of side a fixed positive fraction of
+$n$ in a fixed subdivision, the anchor density tends to
+its positive mean almost surely by ergodicity. A square
+can therefore supply a triangle of the requisite kind with
+area fraction bounded below, by the interlaced grid
+argument above. For the inner triangles no anchors are
+needed. Subdivide all squares into $M$ by $M$ smaller ones,
+retaining for further packing the squares outside the
+chosen triangles and their margins. The area lost along
+their boundaries in one round is $O(1/M)+o_n(1)$ as a
+fraction of the initial square. A fixed number of rounds
+suffices for each stage by geometric decrease of the
+uncovered fraction. Between stages subdivide the covered
+interiors just as finely to begin inside them. The number
+of triangles at previous stages is fixed before this
+refinement, so the same boundary estimate applies. Take
+the numbers of rounds first, the subdivisions sufficiently
+fine next, and $n$ large last. All density tests are on
+finitely many deterministic squares up to rounding.
+
+Make the actual replacements from layer $m$ downwards.
+All changed $V$ pins lie deep in the current outer
+triangles. In the inner triangles the required $V$ pins
+are exactly those of the sample to be copied. The preceding
+constructions therefore apply. Retaining a fixed margin
+also covers any choice of convention for assigning edges
+to cells. The innermost common region is copied on all
+layers, as asserted.
+
+\paragraph{Returning to the changing laws.}
+The event of having such a packing in a square of fixed
+side $a$ is local. Its probability under $Q^*$ tends to
+one by the preceding proof and bounded convergence over
+the ergodic components. Choose $a$ so that failure has
+probability less than $\ep$. In $W_n$ tile by $a$-squares,
+choosing the grid offset uniformly. Along the convergent
+subsequence the expected uncovered or failing fraction
+under $Q_n^*$ is at most $\ep+o(1)$, by the definition
+of rerooting. For each sample choose the best offset.
+
+Fix that sample. For every free filling at $y$ use the
+same packing in each successful square. On a set of cells
+independent of the filling we copy all bits exactly.
+The number $u$ of other cells has expectation at most
+$(2\ep+o(1))q$. Each resulting filling has at most
+$\exp(O_m(u+n))$ preimages by counting bits on these cells
+and on the boundary. The price loss is at most $e^{Lu}$
+by \eqref{eq:lips}. This proves the result by letting
+$\ep$ tend to zero. The proof applies to a convergent
+subsequence of any sequence, including varying prices
+with the same bound $L$. This gives the stated uniformity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:release}]
+By the common surface law and the definition of $Q_n^*$,
+\[
+ \frac{N_z(B)}{N_z(A)}
+    =\E_{Q_n^*}\left[\frac{B(x)}{A(x)}\ \middle|\ z\right]
+    =\E_{Q_n^*}\left[
+            \frac{Z_C(B\mid y,e)}{Z_C(A\mid y,e)}
+                      \ \middle|\ z\right] .
+\]
+Jensen's inequality and Lemma~\ref{lem:wall} give
+\begin{equation}\label{eq:touch}
+ H_n(B)-H_n(A)\ge
+ \frac1q\E_{Q_n^*}\log\frac{Z_C(B\mid y)}{Z_C(A\mid y)}
+       -o(1).
+\end{equation}
+Since $z$ still has its original law, the left side is
+the same for every $C$. This proves the lower bound of
+\eqref{eq:envelope}. Exchange $A,B$ for the upper bound.
+\end{proof}
+
+\paragraph{A common entrance law.}
+One also recovers a variational form of the reduction.
+Take $A(x)=t^{|x|}$ for any $t>0$. The entrance law
+under $Q_n^*$ is independent of $C$. For each fixed finite
+list of words take a common subsequence with convergent
+rooted laws. The resulting stationary slabs have the same
+entrance law. Each maximizes
+\[
+           h(\text{slab})-h(Y)+\PP(X_0=1)\log t
+\]
+among stationary slabs at its own law of the entire far
+mask $Y$. To see this, in a typical ergodic component
+resample a large square with its stubs and far mask held
+fixed. This is a Gibbs conditional law by the surface
+identity, first in internal boxes of the finite laws and
+then in the limit against exterior cylinders. Ergodic
+conditioning preserves the identity as for finite edits.
+The same packing proof, now in the stationary law, shows
+that the expected log partition sum differs from the one
+with free stubs by $o(q)$. The conditional entropy in the
+Gibbs comparison is at most the block entropy of the slab
+minus that of $y$. In the free sum, use any competing law
+conditioned on its far block. Divide by area and pass to
+the limit. Equivalently one may use the same comparison
+in the full stationary mixture, since the packing and Gibbs
+properties hold there as well.
+
+\section{Propagation of a quadratic surface functional}\label{sec:quadratic}
+
+A second choice of averaging gives an additional freedom.
+We can compare different words at the \emph{same} far
+mask, and can include its inverse in the test. In contrast
+to \eqref{eq:touch}, the normalizations of different
+thicknesses are explicit.
+
+For a stationary mask law $\mu$ put
+\[
+   N_{\mu,z}(A)=\sum_x A(x)\sqrt{\mu(x\mid z)},\qquad
+   R_\mu(A)=\big(\E_\mu N_{\mu,z}(A)^2\big)^{1/2},
+\]
+where $x$ is its restriction to $W_n$ and $z$ its exterior.
+Use the chain constructed in the proof of
+Theorem~\ref{thm:release}, with successive laws $\mu_j$,
+so $\mu_0=\mu_2=\cdots=\lambda$. Write $A_j(y)$ for the
+price obtained from $A_0=A$ by summing the first $j$
+layers with free sides and far mask $y$. Thus $A_j=K^{\mathsf T}A_{j-1}$
+if $K$ is the open matrix of layer $j$.
+
+\begin{theorem}\label{thm:quadratic}
+Under $p_\ta=p_\alt$, for every fixed $j$ and
+all $A$ satisfying \eqref{eq:lips},
+\begin{equation}\label{eq:quadratic}
+          \log R_{\mu_j}(A_j)=\log R_\lambda(A)+jsq+o(q).
+\end{equation}
+The error is uniform at fixed $j,L$. One can give the
+lateral stubs arbitrary uniformly bounded log prices.
+\end{theorem}
+
+Here $R_\lambda$ is monotone, positively homogeneous and
+subadditive on nonnegative functions, and
+$R_\lambda(A^\iota)=R_\lambda(A)$. For any fixed list
+of whole-pair words $C_i$ (possibly empty) and prices
+$B_i$ equal to $A$ or $A^\iota$, set
+\[
+ F(y)=\max_i e^{-|C_i|sq}Z_{C_i}(B_i\mid y).
+\]
+One may also invert the argument $y$ separately in any
+of the terms. By bounding a maximum between a summand and
+the sum, $\log R_\lambda(F)=\log R_\lambda(A)+o(q)$.
+Consequently \emph{two such lists cannot give functions
+separated by a factor $e^{cq}$ on every mask}, $c>0$.
+For instance it is enough to separate, in either order,
+\[
+ \max_{v\in\{y,\iota y\}} Z_{+-}(A\mid v)
+ \qquad\text{and}\qquad
+ \max_{v\in\{y,\iota y\}} Z_{-+}(A\mid v).
+\]
+The same test works with sums instead of maxima. All
+claims here concern exponential rates. The theorem does
+not assert an exact eigenvector identity in the square.
+
+\subsection{Tilt at an intermediate plane}
+
+Take all side prices one. Scaling $A$ allows us to assume
+$1\le A\le e^{Lq}$. For each $j$ we shall use the following
+law at plane $j$, together with ordinary transitions away
+from this plane. Write $p_z(x)=\mu_j(x\mid z)$,
+$n_j(z)=N_{\mu_j,z}(A_j)$ and $r_j=R_{\mu_j}(A_j)$.
+Use the law
+\begin{equation}\label{eq:squaretilt}
+  \frac{n_j(z)^2}{r_j^2}\,\mu_j(dz),\qquad
+  \frac{A_j(x)\sqrt{p_z(x)}}{n_j(z)}
+       \quad\text{conditionally on }z .
+\end{equation}
+One can continue by the next layer, or turn back along
+the prefix and then continue from the starting plane.
+Here and below we may repeat the last layer in reverse,
+with the reverse transition. Reversing a transition
+reverses the sign. A prefix followed by its reversed,
+sign-changed word is a word of pairs. At an intermediate
+plane in a pair the next transition completes that pair.
+At its end either pair is available. At the level of
+laws, each pair consists of a transition and its reverse,
+with equal outer marginals.
+
+\begin{lemma}\label{lem:tiltanchors}
+For any fixed number of ordinary layers in such a
+continuation, all joint stationary rooted limits under
+\eqref{eq:squaretilt} have positive densities of both
+types of anchors in every one of these layers, in almost
+every ergodic component.
+\end{lemma}
+\begin{proof}
+Complete the continuation to an infinite one. Prepend
+the $j$ layers summed in $A_j$, drawn in the square
+with their conditional weights given $x$, paying $A$
+on the initial plane. This is a finite prefix with open
+sides. Use local limits from uniformly chosen cells, so
+its sides disappear.
+
+The density in \eqref{eq:squaretilt} has squared integral
+at most $e^{O_{j,L}(q)}$ under $\mu_j$. Indeed
+$1\le A_j(x)\le e^{O_{j,L}(q)}$ by the matching and by
+counting bits, and the factor $p_z(x)$ cancels in this
+integral on its support. Thus \eqref{eq:dom} holds for
+the ordinary continuation and the entropy telescoping
+in \eqref{eq:joint} gives finite total loss there. The
+prepended layers add only finitely many terms.
+
+In any fixed internal box the common surface law in
+the continuation cancels $\sqrt{p_z(x)}$ just as before.
+Including the prepended layers cancels $A_j(x)$ as well.
+The only remaining entrance weight is $A$, and the extra
+exterior tilt does not change under such an edit.
+Thus preservation of null sets under finite legal
+replacements holds in the limit and its ergodic
+components, exactly as for $Q^*$. This argument uses
+\eqref{eq:lips} only at plane zero. No local regularity
+of $A_j$ for $j>0$ is required.
+
+Proposition~\ref{prop:noempty} and Lemma~\ref{lem:prefix}
+now give $U$ anchors throughout the resulting half-stack.
+For $V$ anchors use a $U$ anchor in the following layer.
+The shared pin there is zero. Clear an enclosing triangle
+of the present layer at fixed $V$ pins. The same-cell
+matching in its interior makes the corresponding $V$
+an anchor. Such triangles exist almost surely, and a
+countable collection of finite edits preserves null sets.
+This also proves positive $V$ anchor density.
+\end{proof}
+
+\subsection{Large components and a small amount of information}
+
+Fix the transition from plane $j$ to plane $j+1$.
+Write $K=\sum_{\mathcal C} K_{\mathcal C}$, with one
+term per component at fixed stubs, including the choice
+of those stubs. Each $K_{\mathcal C}$ is extended by
+zero to the whole matrix. We need two consequences of
+triangle packing. In statements with $o(q)$ on a set
+of probability tending to one the error can be chosen
+deterministically, by taking the allowed area loss to
+zero sufficiently slowly.
+
+\begin{lemma}\label{lem:largeset}
+Under \eqref{eq:squaretilt} at plane $j$ and the forward
+transition, with probability tending to one the component
+of the layer belongs to a list of $e^{o(q)}$ components,
+each satisfying $\log Z_{\mathcal C}\ge sq-o(q)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:tiltanchors} and the packing argument
+of Lemma~\ref{lem:wall}, one can cover all but $o(q)$
+cells by disjoint triangles of $U$ anchors, with minimum
+leg tending to infinity. To see the probability assertion,
+pack first in squares of large fixed size in a limiting
+law and then use a grid with a suitable offset as in
+Lemma~\ref{lem:wall}. Markov's inequality and a diagonal
+choice give the claim along a convergent subsequence.
+This applies on a further subsequence of every sequence.
+
+The triangle norm bound of \cite{Main} multiplies on
+these disjoint triangles, keeping the rest fixed, and
+gives the claimed norm. At fixed stubs each such
+component contains at least $2^{q-o(q)}$ different exit
+masks. Indeed after clearing, prescribe all pins in
+the matched interiors except for two spare cells per
+triangle. Correct the number of holes modulo three
+there and use same-cell holes. The matching moves
+of \cite{Main} connect all these fillings to the
+cleared one. The total size of the bands and of the
+reserved sets is $o(q)$. Different components for the
+same stubs have disjoint exit masks, and there are only
+$e^{O(n)}$ choices of stubs.
+\end{proof}
+
+For the next lemma use instead \eqref{eq:squaretilt} at
+plane $j+1$. Denote the mask and exterior there by $y,z'$.
+Take the ordinary transitions backwards through the
+$j+1$ layers. Write $\mathcal C$ for the component of
+the first layer encountered, in its original orientation
+from $j$ to $j+1$.
+
+\begin{lemma}\label{lem:record}
+With probability tending to one, a record with $e^{o(q)}$
+possible values can be made such that the following holds.
+It specifies tests on a second mask $y'$ passed by $y$
+itself. Every $y'$ passing the tests satisfies
+\begin{equation}\label{eq:record}
+    (K_{\mathcal C}^{\mathsf T} A_j)(y')
+             \ge e^{-o(q)} A_{j+1}(y').
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply the full packing of Lemma~\ref{lem:wall} to the
+backward sample, reading the layers in their original
+order. The required $U$ anchors are now provided by
+the $V$ part of Lemma~\ref{lem:tiltanchors}. As in the
+preceding lemma the area lost is $o(q)$ with high
+probability and all triangles may have legs tending
+to infinity.
+
+Record the outer triangles used in the last layer.
+Require $y'=y$ off their matched interiors and require
+the sums of the bits of $y'$ and $y$ to agree modulo three
+in each such interior. Store the bits off the interiors
+and one residue per triangle. This costs $o(q)$ bits.
+For $k=o(q)$
+triangles the number of ways to choose the lower corners
+is at most $\binom qk$ and the sum of the legs is $O(q)$
+by disjointness, giving at most $\binom{O(q)+k}{k}$
+lists of lengths in lexicographic order.
+
+At fixed stubs in the last layer, clear the outer
+triangles keeping $y$ and then change the matched holes
+to those specified by $y'$. The recorded residues
+make this a component move by \cite{Main}. Hence $y'$
+belongs to the exit set of $\mathcal C$. All fillings
+with these stubs and exit $y'$ automatically lie in
+that component.
+
+Now copy any free filling ending at $y'$ by the nested
+insertion of Lemma~\ref{lem:wall}. In the last layer
+start with the new matched interiors, retaining the
+original bands. The matching can use the prescribed
+pins also in the parts outside the inner triangles.
+All changes to the pins of the preceding layer lie
+deep in its selected outer triangles, as before.
+No component restriction is imposed on the preceding
+layers. Counting preimages and using \eqref{eq:lips} on
+the initial plane gives \eqref{eq:record}. Existence
+of the packing, rather than a description of all its
+inner triangles, suffices for this implication.
+\end{proof}
+
+\subsection{Two inequalities for the normalizers}
+
+Keep the same transition. Use $P$ for its unmodified
+maximizing law. Let $E$ include the exterior and stubs,
+and $p_z,p'_{z'}$ the two conditional mask laws given
+their respective plane exteriors. By the component
+lemma of \cite{Main}, at fixed $E$ the conditional mass
+of each legal filling in $\mathcal C$ is
+\[
+      b_{\mathcal C}(E)\sqrt{p_z(x)p'_{z'}(y)} .
+\]
+Only components at the specified stubs are used. The
+coefficients are zero on unused components. For $f,g$
+nonnegative square-integrable functions of $z,z'$,
+\begin{equation}\label{eq:exterior}
+  Z_{\mathcal C}\E_P b_{\mathcal C}(E)f(z)g(z')
+              \le \norm{f}_2\norm{g}_2 .
+\end{equation}
+Indeed take the two leading nonnegative unit singular
+vectors for the component and multiply their entries
+at $x,y$ by $f(z)/\sqrt{p_z(x)},g(z')/\sqrt{p'_{z'}(y)}$,
+respectively. Use zero on null entries. The two second
+moments are bounded by the squared norms on the right.
+Apply Cauchy--Schwarz with the component indicator
+and condition on $E$. All entries in a used component
+have positive marginal probabilities.
+
+Put
+\[
+  G_{\mathcal C}(z')=\langle\sqrt{p'_{z'}}, K_{\mathcal C}^{\mathsf T} A_j\rangle,
+  \qquad
+  H_{\mathcal C}(z)=\langle\sqrt{p_z},K_{\mathcal C} A_{j+1}\rangle .
+\]
+For every nonnegative function $f$ of $z$,
+\begin{equation}\label{eq:first}
+      \E_P f(z)n_j(z)=
+      \E_P\sum_{\mathcal C} b_{\mathcal C}(E)f(z)G_{\mathcal C}(z').
+\end{equation}
+This follows by integrating $f(z) A_j(x)/\sqrt{p_z(x)}$.
+With $f=n_j$, dividing by $r_j^2$ gives precisely the
+distribution of the exterior and component under the
+forward tilted law. The analogous reverse identity uses
+$n_{j+1},H_{\mathcal C}$.
+
+\paragraph{The lower bound on a step.}
+Take $f=n_j$. Retain the list from Lemma~\ref{lem:largeset}
+in \eqref{eq:first} and use $G_{\mathcal C}\le n_{j+1}$
+and \eqref{eq:exterior}. This gives
+\[
+        (1-o(1))r_j^2\le e^{-sq+o(q)} r_j r_{j+1}.
+\]
+In particular
+\begin{equation}\label{eq:step}
+                    \log r_{j+1}-\log r_j\ge sq-o(q).
+\end{equation}
+
+\paragraph{Logarithmic convexity when turning back.}
+Choose the next layer after this step to be the reverse
+of the step, so $A_{j+2}=K A_{j+1}$. The reverse identity
+just described gives
+\[
+        r_{j+1}^2=\E_P\sum_{\mathcal C}
+          b_{\mathcal C}(E) H_{\mathcal C}(z)n_{j+1}(z').
+\]
+Divide by $r_{j+1}^2$ to get the law used in
+Lemma~\ref{lem:record}. Sample $y'$ independently given
+$z'$ from the same conditional law as $y$ in
+\eqref{eq:squaretilt}. On average,
+\[
+   \E_{\rm tilt}\frac{G_{\mathcal C}(z')}{n_{j+1}(z')}
+     =\E_{\rm tilt}\frac{(K_{\mathcal C}^{\mathsf T}A_j)(y')}
+                             {A_{j+1}(y')}
+     \ge e^{-o(q)} .
+\]
+For the inequality, if $M=e^{o(q)}$ records suffice,
+then, conditionally on $z'$, the union of acceptance
+sets of conditional probability below $1/(2M)$ has
+probability at most $1/2$. With probability at least
+$1/2-o(1)$ the actual sample has a record and $y$ avoids
+that union. The chosen record then accepts $y'$ with
+conditional probability at least $1/(2M)$, even when
+its choice depended on the entire sampled path.
+Apply \eqref{eq:record}.
+
+Since $H_{\mathcal C}\le n_{j+2}$, returning to
+\eqref{eq:first} gives
+\begin{align*}
+ e^{-o(q)}r_{j+1}^2
+ &\le \E_P\sum_{\mathcal C} b_{\mathcal C}(E)
+                       G_{\mathcal C}(z')H_{\mathcal C}(z)\\
+ &\le \E_P n_j(z)n_{j+2}(z)\le r_j r_{j+2}.
+\end{align*}
+Here the two outer mask laws agree by the choice of the
+reverse transition.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic}]
+At any step continue indefinitely by alternating that
+transition with its reverse. For each fixed further
+length the successive increments of $\log r$ are
+nondecreasing up to $o(q)$ by the preceding inequality.
+On the other hand $r_k\le\norm{A_k}_2$ by Cauchy--Schwarz.
+Each open one-layer matrix has norm at most
+$\exp(sq+o(q))$ by the slab variational principle of
+\cite{Main}. Equivalently take its leading vectors,
+form the associated probability law on fillings and
+use the rectangular entropy bound in the proof of
+Proposition~\ref{prop:loss}. Thus
+\[
+ \log r_{j+m}\le (L+\tfrac12\log2)q+(j+m)sq+o_{j,m,L}(q).
+\]
+Also $r_j\ge1$. For fixed $j,m$ the first increment
+after $j$ is bounded above by the average of the next
+$m$ increments starting there, up to $o(q)$. Divide
+by $q$, take the upper limit in $n$, and then let
+$m$ increase. This gives the upper bound $s$ per cell
+for that increment. Together with \eqref{eq:step} this
+proves \eqref{eq:quadratic} on the original path, one
+step at a time. Bounded log prices on the stubs cost
+only $O_j(n)$ in the logarithm.
+\end{proof}
+
+\section{An entrance test cancelling two orders}\label{sec:sixpoint}
+
+We now examine how much information the far mask can transmit
+to a small entrance pattern. We vary the two allowed weights
+and charge the boundary accordingly. The comparison in
+Section~1 concerns the binary value. The estimates below are
+on Taylor coefficients, with no extrapolation to that value.
+
+Use the convention $V(j)\sim U(j+D)$ in a positive layer,
+$D=\{0,e_1,e_2\}$. Orient the layers from entrance to exit.
+For $d$ close to zero set
+\[
+ w_0=\sqrt{1-d},\qquad w_3=1/\sqrt2,\qquad
+ e=\frac{d}{9-5d},\qquad t_*=\sqrt2(1-d)^{-1/6}.
+\]
+At $e=0$ the model is balanced as in \cite{Cert}. At $e=1/13$
+both nonzero weights are equal. Give the horizontal stubs
+at $U,V$ the respective prices $(1,t_*)$ and $(1,2/t_*)$.
+At the entrance use the price $t^{|X|}$ and measure products
+$h_S=\prod_{i\in S}h(X_i)$, where
+\[
+       t=(1-2d/3)t_*,\qquad h(0)=1,\qquad
+                     h(1)=-\frac{1+2e}{2(1-e)}.
+\]
+For the small triangle $T=D+D$ take $C=2D$ (its three
+corners) and $I=T\setminus C$ (the edge midpoints). Write
+\begin{equation}\label{eq:sixpoint}
+ P(T)=h_T-\tfrac12(1+9e+78e^2)h_C
+                    -19e^2\sum_{i\in I}h_{C\cup\{i\}} .
+\end{equation}
+These definitions follow translations and inversion.
+At the binary value $t=2^{5/3}/3$, $h(1)=-5/8$, and the two
+subtracted coefficients are $14/13$ and $19/169$.
+
+\begin{theorem}\label{thm:sixpoint}
+Take any word of length $m$ starting with $+-$, and a
+translated $T$ at least three lattice spacings from all sides.
+For fixed square $W$ and arbitrary far mask $y$, write $\E_y$
+for expectation with these prices. Then
+\[
+  \E_y[P(T)-P(\iota T)]=e^3 f_m(y)+O_{W,m}(e^4).
+\]
+For $\Pi=(1/3,2/3)^{\otimes W}$ we have
+\[
+ \E_\Pi f_m=-1/8,\qquad
+       \sup_y |f_m(y)+1/8|\le 2^{32}\,8^{-(m-2)}.
+\]
+In particular $-3/16\le f_m(y)\le-1/16$ for $m\ge14$,
+uniformly in the window.
+\end{theorem}
+
+\subsection{Two local tables}
+
+In one layer let $N_U,N_V$ count the vertices of degree zero.
+Write $a_U,a_V$ for the numbers of occupied horizontal stubs
+at the two parts. Counting occupied edges gives
+\[
+            3(N_V-N_U)=|X|-|Y|+a_U-a_V.
+\]
+Consequently, up to a common factor, entrance price
+$t_*^{|X|}F(X)$ produces exit price $t_*^{|Y|}$ times
+\[
+                    \E_*[(1-d)^{N_U}F(X)\mid Y].
+\]
+Here the balanced open law has all end vectors
+$(1,\sqrt2)/\sqrt3$. Its exit has law $\Pi$, since the
+balanced transfer takes the constant vector into itself
+in these coordinates, as proved in \cite{Cert}. The factor
+$(1-d)^{(N_U+N_V)/2}$ reduces to the stated one by the
+count and the ratios of boundary prices.
+
+Use the horizontal orthonormal basis
+$(1,\sqrt2)/\sqrt3,(\sqrt2,-1)/\sqrt3$. Call the second
+index marked. Multiply its contributions at $U,V$ by
+$1/\sqrt2,\sqrt2$ respectively. Put $q(0)=1,q(1)=-1/2$
+and $q_J=\prod_{j\in J}q(Y_j)$. In order of increasing
+horizontal marked degree the $V(j)$ table is
+$(1,0,2q(Y_j),2)$. The two $U$ tables for fixed $X_i$
+after a common multiplication by $1+5e$ are
+\[
+ \begin{array}{c|rrrr}
+ 0&(1+2e)/3&-e&(1-e)/6&(1-7e)/12\\
+ 1&2(1+5e)/3&0&-(1+5e)/6&(1+5e)/6 .
+ \end{array}
+\]
+These entries follow by summing the three horizontal bits
+with the indicated basis columns. A stub is unmarked.
+On the first layer combine the two rows with relative price
+$1-2d/3=(1-e)/(1+5e)$, either without insertion or with
+$4h$. On later layers use relative price one, either without
+insertion or with $q$. The four tables are
+\begin{equation}\label{eq:fourrows}
+ \begin{array}{c|rrrr}
+ G&1&-e&0&(1-3e)/4\\
+ M&0&-4e&1&-3e\\
+ B&1+4e&-e&-2e&(1+e)/4\\
+ Q&-e&-e&(1+e)/4&-e .
+ \end{array}
+\end{equation}
+In particular a monomial $q_J$ feeds exactly the $Q$ sites
+of the next layer. All uninserted denominators have constant
+term one. Write $Z_S$ for the first layer with $M$ instead
+of $G$ at $S$. The first numerator multiplied by $4^6$ is
+\begin{equation}\label{eq:sixcomb}
+ Z_T-32(1+9e+78e^2)Z_C
+                       -304e^2\sum_{i\in I} Z_{C\cup\{i\}}
+\end{equation}
+minus its counterpart with the inverted insertion sets.
+
+\subsection{The only ring needed at second order}
+
+Use triples $(i,j,-i-j)$ at $U$ and $(i,j,-1-i-j)$ at $V$.
+From $U$ to $V$ one subtracts a unit vector. A vertex
+with a marked incident edge is active. Every $U$ of
+horizontal degree one (a tip) costs one order, as does
+an inserted $U$ of degree three. At $V$ the degree is two
+or three when active. The degree-two sites give $q_J$.
+
+\paragraph{A deletion at the second step.}
+For a term of order two the negative layer can be taken at
+zero. It kills $q_J$ if some coordinate minimum on $J$ is
+attained only once. Indeed all active horizontal degrees
+there are at least two, so both parts have the same coordinate
+extrema. The extreme points on the input part belong to $J$
+by the balanced layer argument in \cite{Cert}. A unique
+minimum on $J$ would leave a single input site on that line.
+Its neighbours obtained by adding either of the other two
+unit vectors could receive no second edge, a contradiction.
+For orders zero and one we do not make this deletion.
+
+Let $m_i$ be the three coordinate minima of the inserted
+corners. Suppose the active $V$ minimum $a_i$ is below $m_i$.
+Every active $V$ on this line must receive an edge from
+an uninserted tip there. In fact only one neighbour raises
+the coordinate. Any other contributing neighbour is
+uninserted and cannot have degree three, since it would
+reach below $a_i$. If just one tip is paid on this line,
+it has a single active $V$ of degree two, subject to the
+deletion. Thus crossing one minimum costs two tips in a
+surviving second-order term.
+
+Two minima cannot both be crossed with this budget. Both
+tips would have to feed the intersection of the two minimum
+lines. All neighbours at the intersection are then restricted
+to tips since each preserves at least one of the crossed
+minima. This leaves a single degree-two $V$ on each line,
+again deleted. Even without the deletion a single tip cannot
+cross two minima, by the same argument.
+In the positive $T$, each corner realizes two minima.
+Without crossing, all three corners must be tips. With
+one crossing, the opposite corner must still be a tip.
+Both cases exceed the budget. Hence the positive insertion
+contributes nothing through order one and nothing surviving
+the deletion at order two.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x={(1.6cm,0cm)},y={(.8cm,1.38564cm)}]
+\foreach \x/\y in {0/0,1/0,0/1}{
+  \foreach \a/\b in {0/0,1/0,0/1}
+    \draw[thick,ink] (\x+1/3,\y+1/3)--(\x+\a,\y+\b);
+  \fill[teal] (\x+1/3,\y+1/3) circle (2.4pt);
+}
+\foreach \x/\y in {0/0,2/0,0/2}
+  \fill[ink] (\x,\y) circle (3pt);
+\foreach \x/\y in {1/0,0/1,1/1}
+  \draw[thick,ink,fill=white] (\x,\y) circle (3pt);
+\node[below] at (1,-.18) {$T$ at order three};
+\begin{scope}[shift={(3.15,0)}]
+\foreach \x/\y/\a/\b/\p/\q in
+{0/2/0/2/1/2,0/1/0/2/1/1,1/2/2/2/1/2,2/1/2/2/2/1,
+ 1/0/2/0/1/1,2/0/2/0/2/1}{
+  \draw[thick,ink] (\a,\b)--(\x+1/3,\y+1/3)--(\p,\q);
+  \fill[teal] (\x+1/3,\y+1/3) circle (2.4pt);
+}
+\foreach \x/\y in {1/2,2/1,1/1}
+  \draw[teal,dashed,thick] (4/3,4/3)--(\x,\y);
+\fill[teal] (4/3,4/3) circle (2.4pt);
+\foreach \x/\y in {2/0,2/2,0/2}
+  \fill[ink] (\x,\y) circle (3pt);
+\foreach \x/\y in {1/2,2/1,1/1}
+  \draw[thick,ink,fill=white] (\x,\y) circle (3pt);
+\node[below] at (2,-.18) {$\iota T$ at order zero};
+\end{scope}
+\end{tikzpicture}
+\caption{The corners are dark and the midpoints open.
+Small dots denote $V$. On the right, inserting on just the
+corners adds the three dashed edges to the ring. On the
+left the three tips give the surviving cubic constant.}
+\label{fig:sixpoint}
+\end{figure}
+
+\paragraph{The inverted triangle.}
+Subtracting the three minima gives $0\le x_i\le2$,
+$\sum_i x_i=4$ on the six sites, with corners the
+permutations of $022$. We claim that every $U$ of horizontal
+degree at least two is among these six. Otherwise their
+maximum $b$ in some coordinate exceeds two. All such sites
+on this line are uninserted and trivalent. Take a maximal
+consecutive segment. It sends to both ends of its row of
+$V$ neighbours on the line $b$. Each end needs a tip by
+maximality of $b$ and of the segment. This uses both tips.
+These two end sites differ in both remaining coordinates.
+Any crossed minimum would need them on its minimum line,
+which cannot be the line $b$, since the inserted corners
+are then all of degree at least two. With no crossed minimum
+the $V$ sites have nonnegative coordinates summing to
+three, leaving at most one on the line $b>2$.
+This proves the claim.
+
+There are six ring sites at $V$, each with one distinct
+outside neighbour. Each midpoint also sees the centre,
+and each corner has one outward edge, as in
+Figure~\ref{fig:sixpoint}. If a corner sends outwards,
+only that corner of the six can reach the crossed minimum
+line. At second order the $V$ reached must have degree three.
+Another active site there would require two further tips.
+At first order it can have degree two. Either way the
+corner must now have degree two and send just one edge
+along the ring. All other core sites must use order zero.
+The other two corners send both ring edges. Thus exactly
+one midpoint sends just one ring edge. This is impossible
+for $G$ and would give a lone edge to the centre for $M$.
+The four-site insertion needs only order zero.
+This excludes outward edges.
+
+The only remaining nonempty part away from the core can
+be two tips meeting at a single $V$. If detached, it
+multiplies zero-order terms with identical ring support
+for $T$ and $C$ after inversion. The centre, used only for
+$C$, has no external neighbours. The permitted detached
+pairs are therefore identical and cancel in \eqref{eq:sixcomb}.
+
+\paragraph{A two by two calculation.}
+At a ring $V$ sum also over a possible external tip.
+With row from the corner and column from the midpoint the
+matrix is $L_0+q_jL_1$. The corner uses $D_0$, where
+\[
+ L_0=\begin{pmatrix}1&0\\0&-2e\end{pmatrix},\qquad
+ L_1=\begin{pmatrix}0&-2e\\-2e&2\end{pmatrix},\qquad
+ D_0=\begin{pmatrix}0&-4e\\-4e&1\end{pmatrix}.
+\]
+The two ring sites on either side of a corner are precisely
+the minimizers of one coordinate among the seven $V$ sites.
+Choosing just one in $J$ gives a deletion at second order.
+At first order $L_0D_0L_1$ has bottom right entry $-4e$
+modulo $e^2$, and the transpose gives the other ordering.
+Only that entry matters. Each adjacent midpoint already sends
+a ring edge on the other side, so $G$ forces both, and changing
+only one midpoint for $M$ would give a lone central edge.
+Changing both is excluded by the zero top left entry at
+this order. The effect is thus $-e$ times the leading
+all-chosen term and cancels.
+
+For the two equal choices the matrices are
+\[
+ L_0D_0L_0=e^2\begin{pmatrix}0&8\\8&4\end{pmatrix},
+ \qquad L_1D_0L_1=vv^{\mathsf T}+O(e^3),
+ \qquad v=(-2e,2+8e^2)^{\mathsf T}.
+\]
+Omitting a whole pair now gives $e^2$ times the leading
+term by the same reasoning. When all pairs are used, set
+\[
+ b_i=v^{\mathsf T}
+       \begin{pmatrix}W_i&W_{i+1}\\W_{i+1}&W_{i+2}\end{pmatrix}v,
+ \qquad
+ \begin{array}{c|cc}
+ W&b_0&b_1\\ \hline
+ G&12e^2&1-3e+8e^2\\
+ M&4+64e^2&-20e
+ \end{array}
+\]
+through second order. For common midpoint table $W$ the
+centre gives $b_0^3+2b_1^3+6q_* b_0b_1^2$.
+Writing $R$ for the ring, the resulting coefficients are
+\[
+ \begin{array}{c|cc}
+       &q_R&q_Rq_*\\\hline
+  Z_{\iota T}&64+3072e^2&9600e^2\\
+  Z_{\iota C}&2-18e+102e^2&72e^2\\
+  Z_{\iota(C\cup\{i\})}\text{ at order zero}&0&8 .
+ \end{array}
+\]
+Both columns cancel through second order in
+\eqref{eq:sixcomb}. Orders zero and one have vanished as
+functions on the first exit. The remaining order two
+vanishes after the next negative layer at zero.
+
+\subsection{The cubic constant}
+
+We give the far face the price $(1,2/t_*)$ per site.
+In the polynomial after the last layer this takes the
+constant term in the $q_J$ basis. For a nonempty active
+set $A$ on the $V$ part, with $j$ sites of horizontal degree
+two and $l$ tips on the $U$ part, one has
+\[
+                              j+l\ge3.
+\]
+To see this, maximize a generic linear form on $A$ at $v$
+and take the unit vector $e_i$ where the form is largest.
+If the edge from $v$ to $v+e_i$ is omitted, charge a
+degree-two site at $v$. Otherwise charge a tip at $v+e_i$.
+The three choices of largest coordinate give distinct charges.
+
+In equality the maximizing site must stay the same throughout
+each of the three cones of forms, since changing it requires
+another charge. Hence $\operatorname{conv} A$ is a translate
+of $\operatorname{conv} T_{k-1}$, with
+$T_r=\{(x,y)\in\Z_{\ge0}^2:x+y\le r\}$. Indeed the maximizers
+in neighbouring cones differ by a nonnegative multiple of the
+corresponding unit-vector difference. The three multiples
+agree by summing. Only the corner edges towards the three tips
+of $T_k$ can be omitted. Each noncorner boundary $U$ of $T_k$
+has degree two, by propagating from each end of a side.
+An adjacent pair on the preceding side cannot have just one
+member in $A$, since this would give an extra tip.
+
+In particular a first-layer term of order two cannot have
+$J$ empty or a singleton. A singleton would require equality
+and one omitted corner edge. All degree-two $U$ sites are
+inserted, and every inserted site is active. For $k=1$ there
+is no room for three insertions. For $k=2$ the three midpoints
+are required, giving neither corner set, and there is no
+room for six insertions. For $k=3$ the six noncorners are
+a hexagon, different from either full triangle, and larger
+$k$ require at least nine insertions.
+
+For $|J|\ge2$ the second layer cannot give a constant at
+first order. With edges it needs three tips, and without
+edges every $Q$ costs one order. Its order-zero image of
+the second-order difference already vanishes. Balanced
+layers preserve constants and means. Thus only the first
+layer's cubic constant remains. It requires three tips,
+with no omission. The same classification leaves just
+$k=2$ and the positive $T$. Its contribution is
+\[
+              \frac{(-4)^3\,2^3}{4^6}=-\frac18.
+\]
+The denominator has no effect at this order.
+
+\subsection{Controlling the dependence on the far mask}\label{sec:firstvisit}
+
+Write $\|F\|_{\rm c}$ for the sum of the absolute coefficients
+in the $q_J$ basis. This dominates the uniform norm and is
+submultiplicative, since $q^2=(1+q)/2$.
+At zero a layer sends each nonconstant monomial to a
+polynomial of mean zero and norm $\|\cdot\|_{\rm c}$ at
+most $1/8$. This is the weighted row sum in the proof
+of the sharp contraction in \cite{Cert}. Indeed the ratio
+of the second to the first basis column there, up to sign,
+is $\sqrt2 q$ per bit. From layer three onwards the cubic
+coefficient only sees this transfer. It suffices to bound
+$\|f_2\|_{\rm c}$.
+
+\paragraph{Two parameters.}
+In the first layer use $\alpha=e$ with $G,M/4$.
+Divide later tables by $1+4e$ and use $\gamma=e/(1+4e)$.
+The resulting tables are affine in $\gamma$, with derivatives
+\[
+                (0,-1,-2,-3/4),\qquad (-1,-1,-3/4,-1)
+\]
+for ordinary and inserted sites. The first-layer numerator
+of the difference, including the coefficients of the test,
+is divisible by $\alpha^2$. Its coefficient of $\alpha^2$
+vanishes at $\gamma=0$ after the next step. Thus the only
+bidegrees needed for the cubic are $(3,0)$ and $(2,1)$.
+There is no correction from replacing $\gamma$ by $e$ there.
+
+\paragraph{The first visit to a column.}
+Regard an output $q_j$ as a marked vertical edge to the next
+layer, or as a terminal factor at the far mask.
+Call a site using a derivative table a defect.
+On a positive layer multiply a marked output from $U(x,y)$
+to $V(x-1,y)$ or $V(x,y-1)$ by two, dividing by two at its
+other end. Process columns in decreasing $x$, and within each
+column in decreasing $y$, with $V$ before $U$. Invert the
+order in a negative layer. For total masses replace terminal
+factors by one and use absolute values.
+\begin{itemize}
+\item At zero, $V$ sends two zero inputs to zero, one mark
+to one, and two marks to a fair bit, recording $q_j$ at
+degree two. An ordinary $U$ copies its input to both outputs.
+An inserted $U$ sends zero to $11$ and one to $01$ or $10$
+equally. The absolute row sums at a defect are at most four
+in the first layer and twelve later.
+\item In a column with no insertion or defect the carry
+starts at zero. For a zero horizontal input it stays unchanged.
+For a one it goes from zero to one, or from one to a fair bit.
+If $b\ge1$ ones enter, the mass returning to zero at the end is
+\[
+                       (1+2(-1/2)^b)/3\le1/2 .
+\]
+With no ones the column stays empty.
+\end{itemize}
+Consequently we may charge $1/2$ for each distinct column
+reached outside the columns of the defects and entrance set.
+This works across any number of layers. Before the first visit
+there is no vertical input there. The event that a visit
+is about to occur is known from the entering bits
+\emph{before} sampling the column. Equivalently multiply
+the weights by two at every such first visit. After division
+by the defect bounds each conditional row sum remains at
+most one. The same argument applies to the other horizontal
+axis. It also applies to a product of several diagrams,
+sweeping them successively and remembering the visited columns.
+
+\paragraph{Normalization and counting.}
+For a fixed nonempty insertion set $S$ consider the numerator
+with $M/4$ at $S$, divided by the uninserted denominator.
+Join $S$ by a formal root. A term is a graph of marked edges,
+including its terminal factors. Its connected components
+not meeting the root are ordinary denominator graphs.
+Each of these requires at least two defects. In its first
+active layer, every extreme point of the active $U$ set
+must be a defect. Otherwise the extreme trivalent vertex
+would send a mark to a $V$ of degree one. A single
+$U$ cannot make a component and an ordinary defect has
+zero constant entry.
+
+Through degree three the reciprocal denominator thus only
+subtracts one ordinary graph. Every term disjoint from the
+root graph cancels, leaving the rooted graphs alone and
+products in which the two graphs meet at a vertex. This
+also covers meetings at an inserted site, which is always
+active. For $n\le3$ labelled defects there are at most
+$1+\binom n2+\binom n3\le5$ assignments to these terms.
+Each product is connected after joining the root and
+identifying a common vertex. Its contribution is estimated
+before reducing repeated terminal variables.
+
+Surround $S$ by its three by three square. Let $l$ be the
+larger of the two horizontal extensions needed to include
+the defects, counting the total extension at both ends
+on each axis. The number of ordered address lists with
+extension at most $l$, for specified layers, is bounded by
+\[
+                  N_n(l)=\big((l+1)(l+3)^n-l(l+2)^n\big)^2 .
+\]
+On one axis allow $l+1$ ways to split the extension. Lists
+counted repeatedly occur on consecutive splits, so subtract
+the $l$ adjacent overlaps. Every column in an extension
+realizing $l$ must be reached by connectivity, with at most
+$n$ defect columns. Hence the spatial factor for such a
+list is at most $\min(1,2^{n-l})$. By summation by parts
+the total spatial factor is bounded by
+\[
+    H_n=\sum_{l\ge n}2^{n-l-1}N_n(l),\qquad
+                     (H_1,H_2,H_3)=(57,8657,2272161).
+\]
+These use the moments of $2^{-s-1}$ on $s\ge0$ through degree
+six, namely $1,1,3,13,75,541,4683$.
+
+At price orders $0,1,2$ the sums of absolute test coefficients
+including inversion are $(a_0,a_1,a_2)=(3,9,192)$. The factorials
+below undo labellings separately in each layer, also when
+a product uses the same address twice in different factors.
+The estimates give
+\[
+ \|f_2\|_{\rm c}
+ \le 5\sum_{n=1}^3 a_{3-n}H_n
+       \left(\frac{4^n}{n!}+\frac{12\cdot4^{n-1}}{(n-1)!}\right)
+       =3\,658\,148\,760<2^{32}.
+\]
+Removing the constant can only decrease the coefficient norm.
+The remaining $m-2$ steps prove Theorem~\ref{thm:sixpoint}.
+
+\subsection{Every fixed order is local}\label{sec:allorders}
+
+The first-visit argument gives a uniform statement beyond
+the cubic. It also shows which part of the comparison is
+missing if one stops at any fixed order.
+
+\begin{proposition}\label{prop:allorders}
+Use the same prices and any word of length $m$, without
+a prefix restriction. For any bounded function $F$ of
+a fixed finite set of entrance bits, put
+$A_k(y)=[e^k]\E_y F$. Fix $1/8<\theta<1$. There are
+$C<\infty$ and $c>0$, depending on $\theta$ and the
+observable alone, such that
+\[
+       \|A_k\|_{\rm c}\le C^{k+1}(k!)^2,\qquad
+       \sup_{y,y'}|A_k(y)-A_k(y')|
+                   \le C^{k+1}(k!)^2\theta^m .
+\]
+Two prisms agreeing on the first $l$ signs and containing
+an $R$-neighbourhood of the observable in their bases have
+corresponding coefficients differing by at most
+$C^{k+1}(k!)^2(\theta^l+\exp(-cR))$ for arbitrary end masks.
+\end{proposition}
+
+\begin{proof}
+It suffices to consider $h_S$ for nonempty $S$. The change
+between $1,h$ and any fixed one-site basis is analytic
+and invertible at zero. The constant observable needs no
+estimate. Work first in $\alpha,\gamma$ as above.
+A connected graph $P$ with $n$ defects and no root occupies
+a consecutive interval of $L$ layers and has maximum
+horizontal width $D$. Include a root joining $S$ for rooted
+graphs, counting the support of $S$ in the width. For fixed
+defects and a prescribed vertical interval the sum of
+absolute weights is bounded separately by
+\[
+      C_S\,24^n\,2^{-D},\qquad C_S\,96^n\,8^{-L}.
+\]
+The first estimate follows by first visits along a widest
+axis. In the second, every occupied layer without a defect
+uses a nonempty balanced input and pays $1/8$. No uninserted
+ordinary layer can start a nonempty graph. Prescribing the
+interval and the direction of largest width is harmless.
+For a rooted term the initial layer with its fixed insertions
+can also be charged at cost one.
+
+Interpolate the two bounds with positive powers summing to
+one. One can choose the power on $8^{-L}$ so that some
+exponential decay remains in both variables even after
+multiplication by $\theta^{-L}\exp(cD)$. Thus, for graphs
+meeting a fixed vertex, with $r$ specified children to
+attach, the sum of these weighted absolute values times
+$|P|^r/r!$ is at most
+\[
+                       C^{n+r+1}((n+r)!)^2.
+\]
+Indeed, with $b=D+L+1$ there are at most $C b^3$ available
+vertices, so the choices and attachments cost
+$(C b^3)^{n+r}/(n!r!)$. There are only polynomially many
+widths, directions and intervals per $b$. Sum the exponential
+moments exactly as in the rooted estimate of \cite{Cert}.
+For the root graph fix a point of $S$ and allow $n=0$.
+
+To normalize, insert $1+\tau h_S$ at the entrance and
+extract $[\tau]$ of the logarithm. Its graph expansion is
+the same vertex-disjoint expansion as in \cite{Cert}, with
+one distinguished graph joining all of $S$. Two such
+graphs cannot occur together. Root each intersection tree
+at this graph. The factorial denominators for ordered
+children are the same as before. The orders $n_i$ sum to
+$k$, all nonroot orders are positive, and the total number
+of graphs is at most $k+1$. If $r_i$ are the child counts,
+then $\sum_i(n_i+r_i-1)=k-1$. Except for the singleton
+tree of order zero all summands are nonnegative. The
+ordered-tree bound in \cite{Cert} therefore gives
+$C^{k+1}(k!)^2$ with both exponential weights on the union.
+Submultiplicativity covers all repeated terminal variables.
+Returning to $e$ costs only an exponential in $k$ by the
+power series of $\gamma$.
+
+A nonconstant terminal polynomial needs a graph reaching
+layer $m$. Its tree spans at least $m$ layers. Any term
+not reaching a changed layer or a changed boundary agrees
+in the two prisms. The exponential weights give the stated
+bounds.
+\end{proof}
+
+In particular the coefficients have a common half-space
+limit for each infinite word as the sides and the far mask
+recede. The factorial bound does not sum the higher orders
+at $e=1/13$. A comparison of actual entrance partition sums
+there would still be needed to apply Section~1 directly.
+
+\begin{thebibliography}{9}
+\bibitem{Main}
+\emph{Stacking rigidity in tetrahedral networks}.
+Companion article, sections on the common surface law,
+the one-layer principle and triangles with three prescribed
+corners.
+\bibitem{Cert}
+\emph{Finite certificates for stacking rigidity}.
+Companion supplement, sections on balanced layers, bulk coefficients
+and two rings at the binary weight.
+\bibitem{Corners}
+D.~H.~J. Polymath. A new proof of the density Hales--Jewett theorem.
+\href{https://doi.org/10.4007/annals.2012.175.3.6}{\emph{Ann. of Math.}
+\textbf{175}, 1283--1327 (2012)}, Section~4.
+\end{thebibliography}
+\end{document}

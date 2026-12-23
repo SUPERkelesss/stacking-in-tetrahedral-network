@@ -7,7 +7,7 @@ in the hexagonal network and stays constant in the cubic one.
 
 ## Stacking rigidity in tetrahedral networks
 
-**Research draft · 21 December 2026** · [Paper](binary/output/pdf/stacking-analytic.pdf) · [Finite certificates](binary/output/pdf/stacking-certificates.pdf) · [All 31 rules](binary/README.md) · [Source and replay archive](binary/stacking-binary-replay.zip)
+**Research draft · 23 December 2026** · [Paper](binary/output/pdf/stacking-analytic.pdf) · [Finite certificates](binary/output/pdf/stacking-certificates.pdf) · [All 31 rules](binary/README.md) · [Source and replay archive](binary/stacking-binary-replay.zip)
 
 To our knowledge, this is the **first complete classification of stacking
 extrema for all 31 nonempty binary degree rules** on the tetrahedral
@@ -19,9 +19,17 @@ numbers of occupied bonds a vertex may have.
   and a unique periodic minimum at cubic stacking, up to symmetry. Theorem 3
   quantifies the pressure loss at both ends, uniformly in the period.
 
-The arguments for 27 rules are by hand. Four rules require finite calculations
-documented in the supplement. The full classification awaits independent
-review and has no complete Lean formalization.
+The arguments for 27 rules are by hand. For **02 and 24**, the supplement
+now reduces the calculation to explicit rational tables and traces of
+order at most eight. For **03 and 14**, the three-dimensional upper bound
+still uses computer-assisted matrix estimates. The full classification
+awaits independent review and has no complete Lean formalization.
+
+Two notes develop the **03** argument further. [Opening a surface](binary/output/pdf/stacking-surface03.pdf)
+gives a comparison with free lateral edges. [Detecting the direction of a layer](binary/output/pdf/stacking-probes03.pdf)
+proves strict loss at every positive density of repeated signs on a strip
+of width two. It also proves a directional inequality for three prescribed
+zeros in a plane, with a product price at the other face.
 
 ## Papers and proofs
 

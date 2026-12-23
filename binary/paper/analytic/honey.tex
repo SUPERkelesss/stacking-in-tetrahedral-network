@@ -3,14 +3,14 @@
 Write $r\in(1,2)$ for the root of $r^3-3r+1=0$ and put
 $p_0=\log((1+4r^3)/(1+r^2)^2)$. We prove
 \begin{equation}\label{eq:trial03lower}
-               p_\alt>p_0+5.229\cdot10^{-6}.
+               p_\alt>p_0+5.2296\cdot10^{-6}.
 \end{equation}
-A three-direction estimate reduces the signed network
-to a scalar honeycomb. A new point is that an upper bound
-on the pressure of the scalar model controls the entire
-remainder after \emph{any} list of explicitly included
-graphs. Here the list consists of arrangements of up to four
-hexagons.
+There are four short graphs to evaluate. To control the rest,
+compress paths of degree two, bound each component by a scalar
+weight and sum by the turning number of its outside polygon.
+All matrices needed for norm and trace tests have order at
+most seven. The argument also applies to other centred
+trivalent networks with small two-leg terms.
 
 \subsection{The trial tensors}
 
@@ -27,8 +27,8 @@ entries indexed by the number of ones. Write
 \begin{gathered}
  A=(t_0,t_1,t_2,t_3),\quad B=(t_1,t_2,t_3,t_4),
  \quad c=-.115,\quad E=(1,0,0,0),\\
- V=(0,c,-.47,0),\qquad
- W=(1,0,-.00158/c^2,.000785/c^3).
+ V=(0,c,-.5,0),\qquad
+ W=(1,0,-.00158/c^2,.00076/c^3).
 \end{gathered}
 \]
 Use the positive-layer honeycomb. Define a vector on its
@@ -60,7 +60,7 @@ from above. Their log difference divided by $2q$ is a
 lower bound on the normalized log operator norm minus
 $p_0$ in the limit.
 
-\subsection{Entrywise data and local inequalities}
+\subsection{Centring}
 
 Use mutually consistent
 messages $F=(1,f)$ from $P$ and $G=(1,g)$ from $Q$.
@@ -81,287 +81,471 @@ This is the factor removed per cell. The one-leg terms
 vanish. Hence every nonempty connected component of active
 edges has degrees two and three.
 
-For fixed active edges choose any one of the three
-directions as special. Orient its edges from $P$ to $Q$,
-the other two oppositely. With the zero direction special
-the heights of $P(x,y),Q(x,y)$ are $2(x+y),2(x+y)+1$,
-increasing by one on every step. The other two choices are
-conjugate by permuting directions. Thus in the plane the
-absolute contraction is bounded by the product of site
-norms from incoming to outgoing active legs. Indeed contract
-in height order, leaving all other live factors unchanged.
-Allow the
-gauge on the active subspace of an edge to depend on the
-active degrees at both its ends. Insert $L$ at $P$ and
-$L^{-\mathsf T}$ at $Q$. The matrices $L$ are given in
-\texttt{legs.txt} in millionths, rows in order. The first
-eight matrices have order seven. For the ordinary and
-then the special direction take the degree pairs in order
-$(2,2),(2,3),(3,2),(3,3)$, $P$ degree first. The final
-two matrices have order three, for the norm row in ordinary
-and special directions independently of degree.
-
-Take geometric means over directions. At degree two the
-first three bounds below are for zero, one and two
-neighbours of degree three along the two active edges.
-They use one Frobenius norm and two operator norms. At
-degree three use the operator norm from one to two legs
-or its transpose. All bounds are strict.
+All decimals in this proof denote rationals. Here are small
+boxes for a direct existence check. Use
+$1.53208888623795<r<1.53208888623796$ by substitution.
+In units of $10^{-11}$ take radius eight about the following
+centres, with the leading one fixed. For the trial row take
 \[
-\begin{array}{c|ccc|c|ccc}
- &\multicolumn{3}{c|}{\text{degree two}}&
- \text{degree three}&a&b&\lambda\\\hline
- \mathrm{trial}&.1313&.1675&.2336&.6887&.234&.690&.425\\
- \mathrm{norm}&.1377&.1377&.1377&.7247&.138&.726&1
+ \begin{split}
+ f={}&(5103470,6250339,1359616264,-66775,\\
+      &\hspace{30mm}-4640138,43809971,-21752905),\\
+ g={}&(f_4,f_2,f_6,f_1,f_5,f_3,f_7).
+ \end{split}
+\]
+For the norm row take
+$(4929635,4929635,1343906968)$ and $(-97873,-97873,42889573)$.
+Contracting twice and dividing by the leading entry maps
+these boxes into their interiors in the varying coordinates.
+Hence they contain a fixed point. To check inequalities
+throughout this section one can enclose the inputs by
+intervals and use rational operations. For example, on
+multiplying two midpoint-radius pairs $(s,e),(t,h)$, use
+$(st,|s|h+e|t|+eh)$. Outward rounding to $10^{-15}$
+after matrix products suffices. The optional check
+\texttt{chains.py} uses this convention.
+
+\subsection{A bound by paths}
+
+Denote the degree-two matrices of the centred tensors by
+$U_P,U_Q$ and their degree-three parts by $D_P,D_Q$.
+A chain has $\ell$ internal sites of degree two between
+two trivalent ends. The ends can coincide. At a trivalent
+site $i$ apply $X_i$ on each active leg, replacing it by
+$Z_i$ precisely when the incident chain has $\ell=1$.
+We take $X_Q=X_P^{-\mathsf T}$. Write $Y_i$ for this
+choice on a given leg. For a chain from $i$ to $j$
+the remaining matrix is
+\[
+ H_\ell(i)=Y_i^{-\mathsf T}
+            \underbrace{(U_{\bar i} U_i U_{\bar i}\cdots)}_{\ell\ \rm factors}
+           Y_j^{-1},\qquad H_0(i)=I,
+\]
+where the bar exchanges the two parts. For the norm row
+use $Z_i=X_i$ and
+\[
+ X_P=10^{-3}\begin{pmatrix}
+ 1401&-68&-136\\-68&1401&-136\\-158&-158&887
+ \end{pmatrix}.
+\]
+For the trial row the upper triangular matrices are
+specified by their successive rows from the diagonal,
+in units of $10^{-3}$.
+{\small
+\[
+\begin{array}{c|rrrrrrr|rrrrrrr}
+ &\multicolumn{7}{c|}{X_P}&\multicolumn{7}{c}{Z_P}\\\hline
+1&926&107&-45&-11&45&-57&-34&783&-3&-74&23&-33&54&-19\\
+2&1004&78&-116&-9&-114&3&&771&-6&-15&4&-35&13&\\
+3&824&56&-91&0&28&&&333&-4&66&11&116&&\\
+4&1082&-40&61&32&&&&321&-39&852&-56&&&\\
+5&999&113&1&&&&&189&168&287&&&&\\
+6&1207&-30&&&&&&942&-13&&&&&\\
+7&999&&&&&&&419&&&&&&
 \end{array}
 \]
-In particular the price at a degree-two site with $j$
-degree-two neighbours is at most $.999a\lambda^{j/3}$,
-and at a degree-three site at most $.999b$.
-
-Here and below the checks are given in \texttt{honey.py}.
-Locate $r$ by bisection in units $10^{-30}$. To specify
-message boxes start with $F=(1,0,\ldots,0)$ and update
-$G,F$ in this order fifty times, keeping the midpoints
-in the same units after each update. Use radius $10^{-20}$
-for all coordinates except the first, which is exactly one.
-Direct interval substitution puts the new messages strictly
-inside these boxes, in the varying coordinates. All
-denominators are positive. Brouwer's theorem gives existence.
-For every degree pattern and each of the two parts form
-the matrix on the indicated active legs. For the operator
-norm, form a midpoint Gram matrix and add to its diagonal
-the row sums of the entrywise errors. This majorizes
-the true Gram matrix as a quadratic form. Check the upper
-bounds by positive leading minors against a scalar matrix.
-All these tests have order at most seven.
-
-\subsection{A scalar pressure bound for a signed remainder}\label{sec:hontail}
-
-Write $t_C$ for the signed contraction on a single nonempty
-connected active graph $C$ in the centred tensors, $n_j$ for
-its number of sites of degree $j$ and $n=n_2+n_3$. Of the
-three directions distinguish one as vertical, calling the
-remaining two horizontal. Let $e(C)$ count the edges with
-both ends of degree two and $e_i(C)$ those of direction $i$.
-Use positive activities
-\[
-          w_C^{(i)}=a^{n_2} b^{n_3}\lambda^{e(C)-e_i(C)}
-\]
-and write $w_C$ when $i$ is the vertical direction.
-
-The point of giving up the discount on vertical edges is
-that the transverse index of a row is then binary. Nothing
-is lost in the local comparison. An edge between degree-two
-sites earns two factors $\lambda^{1/3}$, so
-\begin{equation}\label{eq:anisoh}
- |t_C|\le .9995^n\left(\prod_{i=1}^3 w_C^{(i)}\right)^{1/3}
-       \le \tfrac13 .9995^n \sum_{i=1}^3 w_C^{(i)}
-\end{equation}
-on a sufficiently large square torus. Indeed in the plane
-we have $.999$ instead. For a torus of side $L$ cut its two
-periods, choosing offsets to meet $O(n/L)$ active edges by
-averaging. For each direction of contraction an index fixed on
-a cut has unit vector norm and a trace costs at most the
-active dimension per cut. This accounts for the change to
-$.9995$. Permuting the three directions is an automorphism
-of the square quotient, by an integral change of lattice
-basis and a relative translation of the two parts.
-
-\paragraph{A local bound.}
-In both scalar models and for every choice of vertical direction
-we will use
-\begin{equation}\label{eq:ancho}
-            \max_x\sum_{C\ni x}w_C< m,\qquad m=.00009 .
-\end{equation}
-Apply the exposed-site argument of Section~\ref{sec:pair02}.
-A severed slot records $0$ if inactive and otherwise the
-degree, $2$ or $3$, at the deleted end. On vertical edges
-record $3$ for either active degree. Use a dash for a slot
-still joined. Put $G=1$ with no active slots. On a completed
-word with $k>0$ active slots and $j$ entries equal to $2$,
-use $0,a\lambda^j,b$ at $k=1,2,3$, respectively.
-For a partial word with a mark the trial prices in
-ten-thousandths are as follows, up to interchanging the first
-two slots. The third is vertical.
 \[
 \begin{array}{c|rrrrrrr}
- w& {-}{-}3&2{-}{-}&3{-}{-}&0{-}3&2{-}0&2{-}3&20{-}\\\hline
- 10^4 G&8215&7175&8357&2274&966&7117&1345\\[2pt]
- w&22{-}&3{-}0&3{-}3&30{-}&32{-}&33{-}&\\\hline
- 10^4 G&6921&2274&8125&3007&6995&8029&
+ &\multicolumn{7}{c}{Z_Q}\\\hline
+1&322&-35&854&56&-42&-9&-59\\
+2&770&4&0&2&-6&11&\\
+3&957&-6&35&8&41&&\\
+4&781&-30&-73&-15&&&\\
+5&197&110&306&&&&\\
+6&315&14&&&&&\\
+7&419&&&&&&
+\end{array}
+\]}
+Use the following bounds. Each transformed $D_i$ has
+operator norm at most $B$ from one leg to the other two.
+The choices of $X,Z$ on the three legs are independent.
+Also
+\[
+ \norm{H_1(i)}_{\rm op}<A,\qquad
+ \norm{H_\ell(i)}_F<L D^{\ell-1}\quad(\ell\ge2).
+\]
+For $M=H_2(i)/D^2$ we have $|\tr M^j|<1$ for $j\ge3$
+and $|\tr M^j|<.81$ for $j\ge6$.
+\[
+\begin{array}{c|rrrr|rr}
+ & B&A&L&D&\rho&E\\\hline
+ \mathrm{trial}&.7378&.2078&.1825&.112&.962&.0188\\
+ \mathrm{norm}&.660&.181&.104&.064&0&.13
 \end{array}
 \]
-For the norm use $.800$ on a single mark and $.225,.776$
-on two severed slots with one or two active, respectively.
-
-Delete a marked site with most severed slots. Take its
-partial word $w$ and on each joined leg take a neighbour
-word $u$ with that leg joined, either all dashes or marked
-with at most as many severed slots as $w$. At an unmarked
-neighbour we may replace previously severed zeros by dashes.
-Its old price is one and the table shows that its new price
-can only increase. Sum over bits on
-the joined legs. For each choice charge the completed cost
-at $w$, recording new active entries as $3$ there. This
-leaves the horizontal discount to the other end. Multiply
-by $G(u')/G(u)$ for each neighbour, where $u'$ records the
-new bit by the convention above. The sum is less than
-$.999 G(w)$ in all 166 cases per model. Thus the product
-of prices bounds the remaining sum when every component
-touches a mark.
-
-Take seven by seven cells, with the undiscounted direction
-between rows. At the central $P$ suppress the empty entry.
-All exterior neighbours have just one severed slot. Price
-these by $G$ since every exterior component of a connected
-graph through the centre meets the patch. Positivity allows
-any other components inside the patch. The resulting sums
-are below $.000088,.000034$, proving \eqref{eq:ancho}
-by symmetry of the two parts. Here are the small matrices
-used both for this check and for the strip below. On a
-horizontal half-edge use alphabet $0,2,3$ and contract across it with
+Here are details for verifying the table. Unfold each
+trivalent tensor along its first index, taking $XX,XZ,ZZ$
+on the other indices. For a proposed operator bound $b_0$
+on a matrix $J$ check positive leading minors of
+$b_0^2 I-JJ^{\mathsf T}$. With intervals, add to the
+midpoint Gram matrix the diagonal of the row sums of its
+radii before subtracting it. For $\ell=2,\ldots,13$ use
+the sums of squares directly. The following intermediate
+upper bounds give the maxima over the two parts.
 \[
-          J=\begin{pmatrix}1&0&0\\0&\lambda&1\\0&1&1\end{pmatrix}.
+\begin{array}{c|rrrr}
+ &\norm{D_i\ {\rm transformed}}_{\rm op}
+ &\norm{H_1}_{\rm op}&\max_{\ell=2}^{13}D^{1-\ell}\norm{H_\ell}_F
+ &\norm{M^6-\rho M^5}_F\\\hline
+ \mathrm{trial}&.73765&.20721&.18199&.01875\\
+ \mathrm{norm}&.65721&.17990&.10265&.12750
+\end{array}
 \]
-A site $T_{ijk}$ has two horizontal labels $i,j$ and one
-vertical bit $k$. Count the nonzero labels, including $k$,
-to get $d$. Each nonzero horizontal label must equal $d$.
-Give legal entries the value $(1,0,a,b)_d$ and all others
-zero. Vertical bits contract by equality. For the patch read
-rows of seven pairs, with the incoming bit on $P$, outgoing
-on $Q$ and $J$ between successive sites. Use the single-slot
-prices at all four boundaries.
-
-\paragraph{Pressure comparison.}
-Set $\delta=10^{-4}$. Let $Z$ be the centred signed sum, so its terms are
-products of $t_C$ over vertex-disjoint families. Let
-$Z^+$ be the analogous sum with $w_C$. We compare
-extensive logarithms, always divided by the number $N=2q$
-of sites. In any induced subgraph, also when activities
-are multiplied by a common number in $[0,1]$,
+Check traces for $3\le j\le6$ directly. For
+$J_\ell=H_\ell(i)/D^\ell$ and $\ell\ge14$,
 \[
- 1-\delta\le Z/Z_{-x}\le1+\delta,\qquad
- 1\le Z^+/Z^+_{-x}\le1+m .
+ J_\ell=\rho J_{\ell-2}+(M^6-\rho M^5)J_{\ell-12}.
 \]
-Indeed separating the component at $x$ gives the recursion
-$Z/Z_{-x}=1+\sum_{C\ni x} t_C Z_{-C}/Z_{-x}$.
-Use induction and delete the remaining $n-1$ sites.
-The bound $\sum_{C\ni x}|t_C|(1-\delta)^{-n}<\delta$
-follows from \eqref{eq:anisoh}, \eqref{eq:ancho} and
-$m<\delta$. The positive
-inequality follows directly by inclusion.
+Indeed $J_{2j}=M^j$ and the same multiplication on
+the left extends the odd chains starting at length three.
+Now $\rho+E<1$. For the trace apply Frobenius
+Cauchy--Schwarz to the last product and use
+$.81\rho+EL/D<.81$. This proves both assertions by induction.
 
-Choose any direction-symmetric list $\mathcal D$ of components including their
-translates, and put
+\paragraph{From paths to a whole graph.}
+Let $t_C$ denote the signed contraction of a finite
+connected active graph $C$, $n_j$ its number of sites of
+degree $j$ and $n=n_2+n_3$. Let $e$ count the active
+edges with both ends of degree two. We shall use
 \[
- W_0=N^{-1}\sum_{C\in\mathcal D}w_C,\qquad
- H_0=\max_x\sum_{\substack{C\in\mathcal D\\ C\ni x}}w_C .
+ w_C=a^{n_2}b^{n_3}\lambda^e,\qquad \lambda=d/a.
+ \qquad
+ \begin{array}{c|rrr}
+ &a&b&d\\\hline
+ \mathrm{trial}&.208&.738&.1121\\
+ \mathrm{norm}&.19&.665&.065
+ \end{array}
 \]
-In our lists vertex symmetry makes the latter exactly
-$N^{-1}\sum_{C\in\mathcal D}n w_C$. Turning on these
-activities alone in $Z^+$ gives log sum per site at least
-$W_0-H_0^2/2$. Indeed at multiplier $s$ on the list,
-the derivative contribution of $C$ is $w_C Z^+_{-C}/Z^+$.
-The ratio is the probability of no intersecting component,
-at least $1-snH_0$ by a union bound. Integrate from zero
-to one. Now turn on all remaining components. Their
-contributions are at least $w_C(1+m)^{-n}$ by the
-positive deletion bound.
-
-In the signed gas turn on all components together.
-For each listed term the contribution is between the two
-numbers $t_C(1\pm\delta)^{-n}$. The sum of the remaining
-contributions in absolute value, divided by $N$, is at most
-\begin{equation}\label{eq:tail03}
-                 N^{-1}\log Z^+-W_0+H_0^2/2 .
+In the plane
+\begin{equation}\label{eq:chain}
+ 1.0001^n |t_C|\le w_C,\qquad
+ 1.0001^n |t_C|\le .81 w_C
+ \quad\text{if $n_3>0$ or $n\ge12$}.
 \end{equation}
-Indeed $.9995(1+m)<1-\delta$. Sum \eqref{eq:anisoh}
-times $(1-\delta)^{-n}$ over unlisted components. The
-three sums agree by symmetry, and each is bounded by
-the last positive increment.
-In particular the list requires no exhaustive enumeration.
+Indeed the price of a nonempty chain is $ad^{\ell-1}$.
+For $\ell\ge2$ it covers even the Frobenius norm with
+an extra factor $.9$ after allowing the inflation per site.
+The trivalent and one-site bounds have sufficient slack as well.
+Pure cycles follow by taking traces.
 
-\subsection{Two narrow strips and a list of shapes}
+We give the graph argument which produces two such savings.
+Delete the bridges. Every component containing a cycle
+is a block without a cut vertex, since the network is
+subcubic. Its outside boundary is a simple polygon.
+Orient it with the inside on the left. There are six more
+left turns than right turns. A left turn has degree two
+in this block. At least six adjacent pairs are left-left,
+as each left turn followed by a right turn uses a distinct
+right turn. In particular one can exclude any two vertices
+and still find adjacent degree-two vertices.
 
-For clarity we detail an upper bound on the scalar pressure.
-Read the honeycomb in parallel zigzag rows of $2l$ vertices.
-A row has $l$ input and $l$ output legs in alternation.
-If the row transfer is $M_l$, its operator norm controls the
-pressure from above, and for any even $h$
-\[
- \|M_l\|^h\le\tr (M_l M_l^{\mathsf T})^{h/2}.
-\]
-In this last contraction pair successive rows at the same
-positions, alternating between the two parities of column.
-This follows directly by reversing input and output of a
-row while keeping its positions fixed. Read instead along
-the $2l$ columns. Each column uses the gate
-\[
-     R_{ij,km}=\sum_{s=0}^1 H_{iks}H_{jms},\qquad
-                    H_{iks}=\sum_u J_{iu}T_{uks},
-\]
-on disjoint pairs of the $h$ horizontal labels. Thus the two successive
-columns act by $A=R^{\otimes h/2}$ and its conjugate by a
-cyclic shift $S$ through one position. A positive vector
-$u$ fixed by $S^2$ with $ASu\le\beta u$ implies that their
-product on $u$ is at most $\beta^2u$. Indeed on the
-$S^2$-invariant subspace this product is $(AS)^2$ with
-the appropriate starting column. The trace is at most
-$3^h\beta^{2l}$. Letting $l$ grow gives
-\[
-              \limsup N^{-1}\log Z^+\le h^{-1}\log\beta.
-\]
-Take $h=8$. Start with the constant vector $10^{30}$ and
-replace $u$ by $\mathbf1+\lfloor ASu\rfloor$ 32 times.
-The shift through two places is preserved. Since $10^6 H$
-is integral this uses only integer operations. Check the
-largest component ratio $\beta$ of $ASu$ to $u$. The bounds
-$10^6(\beta-1)/8$ are below $2.93813,3.57442$ respectively.
+In a bridgeless graph with a trivalent vertex, use one
+such adjacent pair and remove the whole chain containing it,
+keeping its two ends. They are distinct, as a loop returning
+to the same trivalent end would leave a bridge. The remaining
+graph is connected with minimum degree two. If it has no
+bridge, exclude the two ends on its outside polygon.
+Otherwise every new bridge separates the two ends, since
+restoring the chain removes all bridges. A terminal block
+then contains one end and one bridge attachment, possibly
+coincident. Exclude these two vertices. In both cases we
+find a second pair of adjacent original degree-two vertices,
+hence a different chain.
 
-Use the following list for both rows of \eqref{eq:honraw}.
-Include all translates and orientations, omitting duplicate
-edge sets.
-\begin{itemize}
-\item All unions of one to four faces connected by shared
-edges. With two or three faces also allow removal of
-any one shared edge.
-\item A path of one or two edges, with a hexagon attached
-at each end, using both other incident edges at that end.
-\end{itemize}
-There are 95 shapes up to translation.
-The table gives multiplicities per cell and bounds on the
-signed contribution per site, in millionths. The latter
-already include the factors $(1\pm\delta)^{-n}$.
+Compress each nonempty chain to a single matrix vertex.
+Order the block with the two selected matrices first and
+last, with an earlier and a later neighbour for every other
+vertex. Such an order in a block follows by starting with
+a path between the prescribed vertices. Any remaining
+component has two distinct neighbours on the ordered set,
+so insert a connecting path between them and repeat.
+Contraction in order costs the Frobenius norms at the
+two ends and operator norms elsewhere. Parallel edges
+are allowed. This proves the two savings in this case.
+
+If there are bridges, direct the tree of blocks towards
+one chosen bridge, contracting on its two sides. Each
+terminal cyclic block has one outgoing attachment. Choose
+a chain with at least two internal vertices away from this
+attachment and order from its matrix to the attachment.
+This includes a cycle with a single attachment. In each
+other cyclic block start at one incoming attachment and end
+at the outgoing one. Additional incoming edges do not
+affect the bound since each trivalent site still has at
+least one input and one output. Tree sites and chains
+between blocks use operator norms. There are at least
+two terminal blocks, proving \eqref{eq:chain}.
+
+\subsection{Summing by the outside polygon}\label{sec:hontail}
+
+\paragraph{Filling the interior.}
+To sum scalar weights in a region where every remaining
+component must meet an incoming active edge, expose sites
+as in Section~\ref{sec:pair02}. A severed slot records $0$
+for an inactive edge and $2$ or $3$ for an active one,
+according to the degree at the removed end. Use the trial
+parameters for both interiors. They dominate the norm
+parameters at degree three and in each of the costs
+$a\lambda^j$ for $0\le j\le2$. Give any word without
+a mark (nonzero slot) price one. A completed word with
+$k>0$ marks, $j$ of them twos, has price $0,a\lambda^j,b$
+for $k=1,2,3$, respectively. For the remaining words,
+in increasing priority, take
 \[
-\begin{array}{rrr|rr}
- n&n_3&\text{copies}&\text{trial, lower}&\text{norm, upper}\\\hline
- 6&0&1&.950251&-.013345\\
-10&0&3&.000385&.000001\\
-10&2&3&.018007&.000064\\
-12&2&3&.000194&.000000\\
-13&2&12&-.000112&.000000\\
-13&4&2&-.000447&.000001\\
-14&2&18&.000014&.000000\\
-14&4&9&.000254&.000000\\
-16&6&3&.000034&.000001\\
-17&6&12&-.000015&.000000\\
-18&6&29&.000004&.000001\\
+\begin{array}{c|rrrrrrr}
+ t&2&3&02&03&22&23&33\\\hline
+ 10^4 G(t)&7653&8393&1113&2065&7443&7571&8285\\
+ \text{cases}&3&6&4&5&6&7&8
 \end{array}
 \]
-These contractions can be made by taking the centred
-site tensors restricted to the active legs and contracting
-two neighbours along all their common indices until a
-scalar remains. The gauges are needed only for the tail.
-The list is invariant under translations and interchange
-of the two parts followed by inversion.
+All these prices, including completed ones, are at most
+$q_*^k$, where $q_*=.916$.
 
-For the trial and norm rows respectively, $10^6W_0$ is
-greater than $2.93264,3.57355$ and $10^6 H_0$ is less
-than $18.77,21.97$. Hence \eqref{eq:tail03} costs
-at most $.00567,.00112$ in the same units.
-The two removed constants $10^6(\log z)/2$ are bounded
-below by $8.368060$ in the numerator and above by
-$4.113994$ in the denominator. These comparisons use
-$x-x^2/2\le\log(1+x)\le x$ for $x\ge0$.
-Combining the displayed bounds gives \eqref{eq:trial03lower}.
+To see why they suffice, delete a site of highest priority
+$t$ and let $u_i$ be the words of the still joined neighbours.
+For the check allow the empty word and the table up to
+and including $t$, ignoring order of neighbours.
+Previously severed zeros at an unmarked neighbour can
+be dropped since the old price is one and its new price
+can only increase. Write $t\,v$ for concatenation. With
+$p$ the bit vector on the joined edges and $k$ the old
+number of marks at $t$ plus $\sum p_i$, the row check is
+\[
+ \sum_{p:\ k\ge2} G(t\, (3p))
+       \prod_i\frac{G(u_i\, (kp_i))}{G(u_i)}
+                  <.999\,G(t).
+\]
+This is a sum of at most three monomials in each case
+in the table. New degree-two discounts are thereby left
+to the opposite ends. Completed words can be paid immediately.
+Induction proves the bound by the product of word prices,
+since a remaining component must meet a mark.
+
+\paragraph{One polygon.}
+A simple polygon with $2m+6$ edges has $m+6$ left
+turns and $m$ right turns. First suppose no active edge
+leaves it towards the exterior. A left turn has weight
+$a$, and an adjacent left-left pair gives $\lambda$.
+At a right turn with $i$ neighbouring left turns put
+$x_i=a\lambda^i$. The choice of an inactive inward
+edge costs $x_i$, and an active one going into the
+interior costs at most $bq_*$ by the preceding bound.
+For a chord joining two right turns the two choices
+together cost at most
+$x_i x_j+b^2\le\sqrt{x_i^2+b^2}\sqrt{x_j^2+b^2}$.
+We have dropped discounts between consecutive right
+turns. Thus use
+\[
+ R_i=\max\{x_i+bq_*,\sqrt{x_i^2+b^2}\}.
+\]
+There are $m+6-\tfrac12\sum i$ left-left pairs, the
+sum over right turns. The three inequalities
+$a\lambda^{1-i/2}R_i<p$ give a bound $d^6p^m$ for
+the polygon with all its possible interiors. Allowing
+an outgoing edge at a left turn increases the bound by
+at most $f$, since $b/(a\lambda^2)\le f$ even if two
+discounts are lost. Parameters used from now on are
+\[
+\begin{array}{c|rrr}
+ & p & f & 10^6 z_*\\\hline
+ \mathrm{trial}&.1541&12.22&44\\
+ \mathrm{norm}&.127&30&4
+\end{array}
+\]
+
+\paragraph{Counting polygons.}
+Here is a short generating function bound per honeycomb
+site. Put $n=m+3$, $Y=(1+x+y)(1+x^{-1}+y^{-1})$ and
+\[
+ F=(1-z)((1+2z)^2-zY)-(w+w^{-1}-2)z^3.
+\]
+Denote the constant term in $x,y$ by $\operatorname{CT}$.
+The number of polygons per site is at most
+\[
+             -\tfrac12[z^n w]\operatorname{CT}\log F.
+\]
+Indeed number the three types of edges cyclically. Put
+$C=tS+t^{-1}S^{-1}$ with $S$ the cyclic permutation
+matrix, choosing $t$ for a left turn on either part, and
+$D_0=\operatorname{diag}(1,x,y)$. Then
+$\det(I-z C D_0 C D_0^{-1})=F$ with $w=t^6$.
+Taking the log counts closed nonbacktracking walks with
+a turn also at the junction. The diagonal factors record
+displacement and the exponent of $t$ records total
+turning. Each simple polygon occurs in its positive
+orientation with $n$ starting sites on the first part,
+cancelled by the log denominator. A cell has two sites.
+
+Write $W_m$ for the following upper bounds. For the first
+eight entries use the displayed coefficient, with
+$\operatorname{CT}Y^k=\sum_{i=0}^k\binom ki^2\binom{2i}i$.
+For example expand the log first in $(w+w^{-1}-2)z^3$.
+At power $l\ge1$ the coefficient of $w$ in
+$(w+w^{-1}-2)^l$ is $(-1)^{l-1}\binom{2l}{l-1}$.
+This gives
+\[
+\begin{array}{c|rrrrrrrr}
+ m&0&1&2&3&4&5&6&7\\\hline
+ 2W_m&1&0&3&2&15&24&122&270 .
+\end{array}
+\]
+For longer walks drop the turning constraint and count both
+orientations. At $w=1$ the two roots of
+$u^2-(Y-4)u+4=0$ and the number one are the eigenvalues.
+The sum $P_n$ of the two $n$th powers starts with
+$2,Y-4$ and satisfies $P_n=(Y-4)P_{n-1}-4P_{n-2}$.
+Now $1+\operatorname{CT}P_n$ for $n=11,12,13$ is
+$45804,169458,634452$. Use
+\[
+ W_8=\frac{45804}{44},\qquad W_9=\frac{169458}{48},
+ \qquad W_{10+j}=\frac{634452+4\cdot 2^{13}}{52}\,4^j
+ \quad(j\ge0).
+\]
+For the last bound average over the unit circles, where
+$0\le Y\le9$. The roots are both in $[0,4]$ or both have
+modulus two. In the latter case replacing $P_{13+j}$
+by $4^j P_{13}$ costs at most $4^j\cdot4\cdot2^{13}$.
+This proves the bound after division by $4n$.
+
+\paragraph{Exterior bridges.}
+Take the outermost polygons bounding cyclic blocks. Everything
+strictly inside one has already been allowed for, including
+nested blocks. The remaining bridges form a tree when each
+of these polygons is contracted. We claim that $z_*$
+bounds one side of a cut exterior bridge given its location
+and direction, with any discount on the cut itself dropped.
+Set $y=1+fz_*$. The required inequality is
+\begin{equation}\label{eq:bridgecost}
+ \left(1+\frac{2a}{1-2d}\right)
+ \left(bz_*^2+\frac f3\sum_{m\ge0}
+       W_m d^6 p^m(m+6)y^{m+5}\right)<z_* .
+\end{equation}
+Indeed a nonempty initial path of $k$ degree-two sites
+costs at most $2^k a d^{k-1}$ including its choices of
+continuation. It ends at a branching site with two further
+trees or at a polygon with one designated left turn.
+For a fixed site and incoming direction the number of the
+latter is at most $(m+6)W_m/3$ by symmetry of the three
+bonds and the two parts. Each other left turn can carry
+another tree. Dropping mutual avoidance and inducting on
+the number of blocks and branches proves the claim.
+
+Consequently graphs with an exterior bridge cost at most
+$3z_*^2/2$ per site, by cutting one of them in all possible
+ways. For a bound at a fixed site we have
+\begin{equation}\label{eq:chainanchor}
+ \sum_{C\ni x} w_C\le
+ 3a z_*^2+bz_*^3+
+ \sum_{m\ge0} W_m d^6 p^m(m+6)^2 y^{m+6}<.000045.
+\end{equation}
+The site is on the exterior tree or belongs to the closed
+region of an outermost polygon. For the latter count, by
+translation and interchange of the two parts, multiply the
+density by the maximum number of enclosed sites including
+the boundary. This is at most $(m+6)^2$. Indeed if $i,j,k$
+are the numbers of occupied lines of face centres in the
+three lattice directions then $i+j+k\le m+3$: each line
+gives at least two boundary edges transverse to it.
+There are at most $ij\le(m+3)^2/4$ faces, and with $h$
+faces Euler's formula gives $2h+m+4$ sites.
+All sums here have geometric tails from $m=10$. In
+millionths the left side of \eqref{eq:bridgecost} is below
+$42.31,3.52$, and the upper expression in
+\eqref{eq:chainanchor} below $42.77,1.52$, respectively.
+
+\subsection{The four short graphs and the log estimate}
+
+The first four polygon counts above are sharp. The single
+hexagon, two adjacent hexagons and three hexagons about
+a common vertex give respectively one, three and two
+polygons per cell, saturating the bounds at $m=0,2,3$.
+There is none at $m=1$. With no exterior bridge the
+hexagon has no further choices. The decagon can also
+carry its chord. The twelve-gon has just one interior
+vertex with three possible spokes. Retain the three-spoke
+case. The empty choice and the three two-spoke choices
+cost at most $d^{12}+3a^{11}b^2\lambda^8$ per site.
+For the latter the three chains between the two branching
+vertices have lengths $1,3,7$ in internal sites.
+Thus, outside the four retained graphs,
+\[
+ \sum_{\rm per\ site} w_C
+ \le \tfrac32 z_*^2+d^{12}+3a^{11}b^2\lambda^8+
+             \sum_{m\ge4}W_m d^6p^m .
+\]
+The terms after the bridge term cost less than
+$.01451,.000215$ in millionths. In \eqref{eq:chain}
+the factor $.81$ applies to the entire omitted sum, giving
+errors below $.01411,.000194$ in the same units
+(using the unrounded sums).
+
+\paragraph{Periodic boundaries.}
+Use a square torus of side $s$ and set $\delta=.00005$.
+Graphs with $n<s/2$ lift to the plane. For all larger graphs
+the sum at a given site of $|t_C|(1-\delta)^{-n}$ tends to
+zero. Here are details ensuring uniform control even of
+graphs with many bridges. A cyclic block which fails to
+lift contains at least $s$ sites. In such a block one can
+place a missing first or last matrix on any edge by
+inserting an identity, at cost at most $\sqrt7$ each.
+If both are needed, use distinct subdivision vertices.
+All other operators have the same bounds, including
+degree-two chain operators. Thus in the first bound of
+\eqref{eq:chain} a factor $7^{n/s}$ suffices on the torus.
+The scalar sum $\sum_{C\ni x}w_C$ is bounded independently
+of $s$ by $3a+b$: expose $x$ first and use the interior
+word bound on its neighbours. Since
+$7^{1/s}/(1.0001(1-\delta))$ is eventually uniformly below
+one, the asserted tail follows. For small graphs the
+correspondence per site uses the plane counts, or their
+upper bounds. In particular \eqref{eq:chainanchor} gives
+$\sum_{C\ni x}|t_C|(1-\delta)^{-n}<\delta$ for large $s$.
+
+\paragraph{Signed activities.}
+The remaining centred contraction $Z$ is the sum over
+vertex-disjoint families of connected graphs with activities
+$t_C$. Scale every activity by $v\in[0,1]$. On every induced
+subgraph,
+\[
+  \frac{Z}{Z_{-x}}=1+\sum_{C\ni x}v t_C\frac{Z_{-C}}{Z_{-x}}
+                 \in[1-\delta,1+\delta].
+\]
+Induct by deleting the other $n-1$ sites of $C$, using
+the preceding bound. This proves positivity as well.
+The log derivative is $\sum_C t_C Z_{-C}/Z$.
+Integration from zero to one therefore costs at most
+the errors just given for omitted terms per site, up to
+$o(1)$, by \eqref{eq:chain}. For a retained graph use the
+two endpoints $t_C(1\pm\delta)^{-n}$ in the appropriate
+order.
+
+For clarity we give all short contractions. Put $U=U_P$,
+$V=U_Q$. The hexagon and decagon give
+$\tr (VU)^3,\tr (VU)^5$. For the chorded decagon set
+$H=(VU)^2$ and use
+\[
+ \sum_{ijklm} (D_P)_{ijk}(D_Q)_{ilm} H_{jl}H_{km}.
+\]
+With three spokes at a central $P$ put
+$J_i=(D_Q)_{i,\cdot,\cdot}UVU$.
+The value is $\sum_{ijk}(D_P)_{ijk}\tr(J_i J_j J_k)$.
+One may sum only over $i\le j\le k$ with multiplicities
+since transposition and cycling give all permutations.
+Exchange the two parts at the other centre. The table
+includes multiplicities, the log derivative correction,
+and division by two sites per cell. For the removed factor
+use $x-x^2/2\le\log(1+x)\le x$ with $x=z-1>0$.
+\[
+\begin{array}{l|rr|rr}
+ &n&\text{copies per cell}&
+ \text{trial lower}&\text{norm upper}\\\hline
+ 10^6(\log z)/2&&&8.35263&4.10180\\
+ \text{hexagon}&6&1&.95930&-.01555\\
+ \text{decagon}&10&3&.00038&.000001\\
+ \text{chorded decagon}&10&3&.01842&.000103\\
+ \text{three spokes}&13&2&-.00045&.000001\\
+ \text{all other graphs}&&&-.01411&.000194
+\end{array}
+\]
+The difference of the column sums is $5.229621$ in
+millionths. This proves \eqref{eq:trial03lower}.

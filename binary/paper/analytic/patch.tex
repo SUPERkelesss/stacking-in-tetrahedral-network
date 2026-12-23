@@ -5,8 +5,12 @@ Orient edges from $V$ to $U$ and use an entire word period as one
 vertical cell. We need only a connected, finite-range periodic
 graph over $\Z^d$, $d\ge2$, with finitely many vertex and edge types. Write
 $z_a$ for the cell displacement of edge type $a$.
-A flow has the prescribed divergence at every vertex, with values
-between zero and its capacity.
+An edge carries a number between zero and its capacity.
+Divergence is outflow less inflow. Throughout this appendix the
+prescribed divergence is fixed under translations of the chosen
+cell, independently of the scale. If necessary choose a common
+period cell \emph{before} defining the edge types and testing
+their weak limits.
 
 \begin{lemma}[Interior replacement]\label{lem:patch}
 Let $f$ be an integral flow of capacity two and divergence $2b$,
@@ -16,16 +20,39 @@ to constants $h_a\in(0,2)$. For any two nested rectangular boxes
 with positive separation, at all sufficiently large scales $N$
 one can change $f$ inside the larger scaled box so that all edges
 touching the smaller one are even. Divergences and capacities
-are preserved. More generally two sequences of flows of the same
-capacity one or two and the same prescribed divergences, with a
-common constant strictly interior weak limit in the intervening
-shell, can be joined there, keeping the outer one outside and
-the inner one inside. In the latter assertion fractional flows
-and fractional fillings are allowed.
+are preserved.
+
+More generally let $f^O_N,f^I_N$ have the same capacity, one or
+two, and the same fixed divergence $b_*(v)$ at every translate
+of vertex type $v$. Suppose that, in the open shell between the
+boxes, they converge weakly by edge type to a common constant
+vector $h$ strictly inside the capacity bounds. For large $N$
+they can be joined in the shell, keeping the outer flow outside
+and the inner flow inside. The filling can be integral for
+integral data. Fractional data admit a fractional filling.
+For this local statement it suffices that the flows be feasible
+on the larger box with its incident edges.
 \end{lemma}
 
 \begin{proof}
-First choose periodic binary flows $U_N$ of divergence $b$, of
+We first explain the role of the divergence hypothesis.
+Test the equation for a fixed vertex type against a smooth
+function compactly supported in the open shell. Translating
+an incoming edge by its fixed displacement changes the rescaled
+test by $O(N^{-1})$. In the limit, for each type $v$,
+\[
+ \sum_{a:\,\mathrm{tail}(a)=v}h_a
+ -\sum_{a:\,\mathrm{head}(a)=v}h_a=b_*(v).
+\]
+Consequently the periodic extension of $h$ has exactly the
+prescribed divergence. In particular $f^i_N-h$ is divergence
+free at every vertex, for $i=I,O$. Equality of two arbitrary
+divergence fields alone would only give this for their difference.
+In the degree-$k$ application the two types have demands $k,-k$,
+doubled when two configurations are superposed.
+
+To deduce the first assertion from the second, choose periodic
+binary flows $U_N$ of divergence $b$, of
 period $o(N)$ and with type means tending to $h/2$. Indeed $h/2$
 is a flow in the one-cell polytope by averaging the divergence
 equations. This polytope is integral by the incidence matrix

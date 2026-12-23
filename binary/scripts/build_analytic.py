@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the binary paper and its supplement in isolation (Python 3.11+, pdfLaTeX)."""
+"""Build the linked research drafts in isolation (Python 3.11+, pdfLaTeX)."""
 import argparse
 from pathlib import Path
 import re
@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {
     'analytic':'paper/analytic/main.tex',
     'certificates':'paper/analytic/supplement.tex',
+    'probes03':'paper/analytic/probes03.tex',
+    'surface03':'paper/analytic/surface03.tex',
 }
 
 

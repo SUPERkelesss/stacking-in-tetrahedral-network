@@ -13,8 +13,8 @@ There are fixed strictly positive lateral prices such that
 for every interior translate of the tests and every top
 mask,
 \[
-       \widehat m(D)>\eta,\qquad
-       \widehat m(-D)<-\eta
+       \widehat m(D)>36\cdot 10^{-6}+\eta,\qquad
+       \widehat m(-D)<36\cdot 10^{-6}-\eta
 \]
 for a common $\eta>0$. It suffices that the indicated cores
 and their neighbours lie inside the base. The comparisons
@@ -22,10 +22,12 @@ persist under small independent perturbations of the bottom
 prices.
 \end{proposition}
 
-The two orientations have opposite signs even when the top
-bits are fixed arbitrarily. We will majorize the exterior by
-a nonnegative model. Six straight strips of hexagons then
-give the same error estimate for both tests.
+The triangle $D$ has a common neighbour, while $-D$ goes
+round a hexagon. This distinction supplies the leading
+terms of the two tests. To compare their errors, we pair the
+layers, bound the exterior on six strips of three hexagons
+each and take traces along two adjacent cycles. Keeping only zero versus active states on the
+outer cycle reduces the combined matrix order to eight.
 
 \subsection{The four indices on a bond}
 
@@ -83,7 +85,7 @@ all strictly positive.
 
 Use types $0=Q,1=P$. Let $\mathcal T_i$ be the family of
 ordinary tensors of type $i$ with absolute values taken,
-multiplied by $\beta=1.006$ on all entries except $000$,
+multiplied by $\beta=1.004$ on all entries except $000$,
 which remains one. All permutations of legs are allowed
 and are already included. Prescribe indices on severed
 legs, taking all other missing indices zero. Call a nonzero
@@ -118,17 +120,35 @@ definition. For the other cases the required comparison is
  \sum_{j_1,\ldots,j_m} T(w,j_1,\ldots,j_m)
        \prod_{\ell=1}^m
        \frac{G_{1-i}(u_\ell j_\ell)}{G_{1-i}(u_\ell)}
-          \le .999\, G_i(w),\qquad m=3-|w|.
+          < G_i(w),\qquad m=3-|w|.
 \end{equation}
 Use $T\in\mathcal T_i$ and $u_\ell$ empty or a nonzero
 sorted string with $(|u_\ell|,1-i)<(|w|,i)$.
-An uncounted missing leg only restricts a sum to zero on
-that leg. For clarity, the check uses the three singletons
-and nine pairs above. For $i=0$ there are respectively one
-and four choices for each neighbour, for $i=1$ four and
-thirteen. This gives $8(3+9\cdot4)=312$ and
-$2(3\cdot16+9\cdot13)=330$ substitutions.
-
+Missing edges not counted here can only restrict an index to
+zero. Here is a matrix check of all the inequalities. Write
+$x_i=(1,G_i(1),G_i(2),G_i(3))^{\mathsf T}$. Form $D_i$ with
+rows $(G_i(uk)/G_i(u))_{k=0}^3$ in order of the empty word,
+then the twelve words in the table. Write $J_i$ for its first
+four rows. With $T(a)_{bc}=T(a,b,c)$, take the largest entry
+over the indicated family in each of the following expressions.
+\[
+ \begin{array}{c|cc}
+ i& a\ne0&ab\ne00\\\hline
+ 0&x_1^{\mathsf T}T(a)x_1& J_1\,T(a,b,\cdot)\\
+ 1&J_0 T(a) J_0^{\mathsf T}& D_0\,T(a,b,\cdot)
+ \end{array}
+\]
+For instance the $ab$ column at $i=0$ compares a dot product
+with $x_1$ and three dot products with rows of pair prices
+divided by their singleton. Upper bounds in units $10^{-4}$,
+in the same order as the prices, are
+\[
+\setlength{\arraycolsep}{2.5pt}
+\begin{array}{c|rrr|rrrrrrrrr}
+ 0&4163&6856&6888&1451&2267&1145&5460&1808&4035&6636&3226&8747\\
+ 1&2561&5947&4026&876&2708&535&1775&339&1194&5667&1004&3384
+\end{array}
+\]
 \paragraph{From marks to ratios.}
 Write $Z(G)$ for the unmarked signed sum on any finite induced
 subgraph, with missing slots set to zero in the new coordinates.
@@ -171,190 +191,317 @@ edge from its middle to the centre of a new $j,i,j$ triple.
 
 Figure~\ref{fig:strips} shows both configurations.
 \input{stripfig}%
-Only the initial ring is shared in this construction.
-Here are details of the separation check. Between two
-outer triples in the second ring there are at least two
-unused sites. At a pair its single outward leg ends at a
-site separated from either outer triple by at least one
-unused site. Subsequent triples move straight out, leaving
-two new side exits per triple. For an address check start
-with the core lists below, take the sites at distance one
-and two to form the initial ring, and for each triple use
-the successive neighbours just described. After the initial
-ring the six sets of fifteen sites have pairwise disjoint
-closed neighbourhoods, avoiding the ends of the three extra
-legs if present. For each initial sequence of $k=1,\ldots,5$
-further triples the number of distinct neighbours outside
-the sequence and initial ring is $2k+1$ for odd $k$ and
-$2k+2$ for even $k$, exhausting its free edges.
-The coordinate check is reproduced in Section~\ref{replay}.
-Thus all unused side exits can be charged singleton prices.
 
-Write $x_i(a)=G_i(a)$ as a column vector. For a tensor $A$
-let $A(a)$ have index $a$ transverse to a path, with row
-to the previous site and column to the next. In each maximum
-use tensors from $\mathcal T$ of the given types, with the
-pin of each $P$ used also on the adjacent $Q$ slot within
-that path. Take matrix maxima entrywise. This includes
-missing vertices, since the tensor supported at $000$ with
-entry one is dominated for every choice of pins.
+\paragraph{Which edges remain.}
+At the join of successive hexagons the tips of the two
+triples have a pair of adjacent neighbours on each side of
+the strip. Call these the side pairs. At the first join the
+nearer ends of two side pairs at a corner are adjacent,
+except where an $L$ intervenes. There they are linked by
+two more sites of types $1,0$ in that order, starting at
+the preceding strip. The first receives the outward edge
+of $L$. Call these two sites the bridge. All remaining
+free edges in the diagram have distinct destinations.
 
-For a strip ending in a price vector $y$ a single hexagon
-is evaluated from outside in. Set $H(0,0)=1$ and use
+Here is one way to check the geometry. Use a unit edge,
+$w=\sqrt3/2$, and a vertical strip with first inward site
+at the origin. Its three centres have heights $h=1,4,7$.
+The side pairs are $(\pm 2w,h+1),(\pm 2w,h+2)$ at
+$h=1,4$. Their outgoing ends are at
+$(\pm 3w,h+\tfrac12)$ and $(\pm 3w,h+\tfrac52)$,
+the first of which at $h=1$ meets the corner. The last
+hexagon ends at $(\pm2w,8),(0,9)$. For one face place
+the initial origin at $(0,2)$ relative to the core centre
+and rotate in steps of $60^\circ$. For three faces use
+$(0,3)$ and $(-2w,2)$, the latter strip turned $60^\circ$,
+and rotate both in steps of $120^\circ$. The first bridge
+is at $(3w,7/2),(3w,9/2)$ with its free edge going to
+$(4w,5)$. These coordinates give respectively $54$ and
+$57$ distinct free ends.
+
+Expose the entire first ring. If both bonds from the inner
+to the outer triple of a hexagon are zero, stop on that
+strip. Otherwise expose the outer triple together with the
+inner triple of the next hexagon, if present. Expose a side
+pair if either of its two incident tip indices is active.
+Expose a bridge if the edge from $L$ is active. At an
+unexposed pair only a corner edge can now arrive at either
+site, at most one per site. Beyond a stopping cut the only
+possible arrivals are again at these corner sites. Thus
+the remaining components all meet marks at distinct sites
+and can be charged the singleton prices. In making this
+upper bound we may include configurations on exposed sites
+that do not themselves satisfy the component restriction.
+Pad a missing vertex by the tensor supported at $000$ with
+value one, which every tensor used here dominates.
+
+\paragraph{The two-site estimates.}
+Locate a tensor on an oriented path with transverse index
+first, then predecessor and successor. Maxima of arrays
+are entrywise. For a pair $A,B$ of types $j,i$ use their
+ordinary majorants with the common pin matched. This means
+the $P$ pin is the one on the corresponding leg of $Q$.
+There are eight choices. Set
+\[
+ v=A(a)B(b)x_j,\qquad
+ W_i(a,b)=\max_{A,B}\max\{\|v\|_2,x_i^{\mathsf T}v\}
+ \quad\text{for }(a,b)\ne(0,0),\qquad W_i(0,0)=1 .
+\]
+The side pair runs from the nearer to the farther site.
+Its first end can meet another exposed pair, when we use
+Cauchy--Schwarz, or an unexposed site, when we pay $x_i$.
+For a bridge take $A,B$ of types $1,0$ and set
+\[
+ C=A(a)\sum_b x_1(b)B(b),\qquad
+ e(a)=\max_{A,B}\max\{\|C\|_F,\|x_0^{\mathsf T}C\|_2,
+              \|Cx_1\|_2,x_0^{\mathsf T}Cx_1\},\quad a\ne0 .
+\]
+Set $e(0)=1$. The four options follow by distinguishing
+the exposed ends. In particular
+$|s^{\mathsf T}Ct|\le\|s\|_2\|C\|_F\|t\|_2$.
+Rounding all three prices up to multiples of $10^{-4}$
+gives $10^4(W_0,W_1,e)$ as follows.
+\[
+\setlength{\arraycolsep}{2.7pt}
+\begin{pmatrix}
+10000&1215&2623&1978\\889&952&786&1438\\
+3386&1206&3567&2302\\880&1511&1541&2813
+\end{pmatrix}
+\quad
+\begin{pmatrix}
+10000&659&2865&880\\2277&1255&1535&1835\\
+2792&893&3526&1665\\2566&1937&2784&3704
+\end{pmatrix}
+\quad
+\begin{pmatrix}10000\\1970\\5977\\3569\end{pmatrix}.
+\]
+
+\paragraph{Folding the strip.}
+In a triple $A,B,C$ choose all $P$ pins, then at $Q$
+take the entrywise maximum over pins not fixed by the
+adjacent $P$ sites on this path. Thus a $Q,P,Q$ path has
+two choices and a $P,Q,P$ path four. For a fixed choice
+write
+\[
+   V_{ab}(t)=A(a)B(t)C(b).
+\]
+Start with $Z(t)=x_i(t)x_j x_j^{\mathsf T}$. Evaluate
+the following two lines from the last hexagon towards
+the first, rounding each line up to multiples of $10^{-5}$.
 \begin{align*}
- H(a,b)&=\max_{A,B,C}\ x_j^{\mathsf T}A(a)
-   \Big(\sum_t y(t) B(t)\Big)C(b)x_j\qquad ((a,b)\ne(0,0)),\\
- M_i(k)&=\max_{A,B,C}\sum_{a,b}H(a,b)A(a)B(k)C(b).
+ H(a,b)&=\max_{i,j,i}\sum_t \tr\big(Z(t)^{\mathsf T} V_{ab}(t)\big)
+       \quad ((a,b)\ne(0,0)),\qquad H(0,0)=1,\\
+ M(t)&=\max_{j,i,j}\sum_{a,b} H(a,b)V_{ab}(t).
 \end{align*}
-The types in the two lines are $i,j,i$ and $j,i,j$.
-Start at $y=x_i$. After each of the first two hexagons set
-$y(0)=1$ and round $x_i^{\mathsf T} M_i(k)x_i$ upwards
-to thousandths for $k=1,2,3$. The two triples of numerators
-are
+The subscripts specify the types of the path. The first
+line finishes the outer triple, and the second joins it
+to the inner one. Between hexagons update
+$Z(t)=W_i M(t)W_i^{\mathsf T}$ to insert the side pairs.
+After three steps put $B_i=M$. For $L$ use the same
+rounding on
 \[
- \begin{array}{c|rrr|rrr}
- i&\multicolumn{3}{c|}{\text{first}}&\multicolumn{3}{c}{\text{second}}\\\hline
- 0&171&385&313&124&311&220\\
- 1&86&429&153&64&364&110
- \end{array}
+                 L(k)=\max_{1,0} A(k)\sum_a e(a) B(a),
 \]
-For the innermost hexagon keep $M_i$ as a matrix, rounding
-upwards in units of $10^{-5}$. Denote it by $B_i$ and use
-the same rounding for the pairs
-\[
-                 L(k)=\max_{A,B} A(k)\sum_a x_1(a)B(a).
-\]
-The upper sum for exterior labels $\mathbf k$ is bounded by
+matching the pin as for the side pairs. The upper sum
+with exterior labels $\mathbf k$ is therefore bounded by
 \begin{equation}\label{eq:fourrings}
  W(\mathbf k)=\tr\prod_\ell M_\ell(k_\ell),\qquad
  (M_\ell)=(B_0,B_1)^3\ \text{or}\ (L,B_0,B_1)^3.
 \end{equation}
-Indeed expose the initial ring, continuing a strip only
-when a leg going out to its next triple is active.
-With zero legs leave the rest of that strip untouched.
-All remaining active components must meet an active cut.
-The endpoint check permits the product estimate for those
-components, giving the formulas. Summing around the ring
-takes the trace.
+Each shared edge on the first ring is summed by one
+matrix multiplication. Closing the ring takes the trace.
 
-\paragraph{Closing the induction.}
-Take an exposed $x$ and a hexagon through it with its missing
-leg outward. Divide $Z(G)-Z(G-x)$ by the ordinary sum on the
-exterior of the hexagon. Only smaller graphs occur there.
-Use $A_\ell=\max_{T\in\mathcal T_{1-i_\ell}}T$ at each
-core site, where $i_\ell$ is the exterior type.
-At $x$ keep only the slice with transverse index zero and
-set its $000$ entry to zero. This bounds the difference
-also for incomplete hexagons. The resulting two traces give
+Here are intermediate values. Read upper triangles by rows,
+in units $10^{-5}$. The index on $H$ counts steps inwards.
 \[
- \tr\prod_{\ell=1}^6
-   \left(\sum_k A_\ell(k)\otimes B_{i_\ell}(k)\right)
- <\begin{cases}.002592& x\text{ of type }P,\\
-                .005357& x\text{ of type }Q .
-   \end{cases}
-\]
-To divide instead by $Z(G-x)$ delete the other five sites
-outwards from $x$. Since $.005357\,\beta^5<1-\beta^{-1}$,
-this proves \eqref{eq:twodel} and positivity. Every nonempty
-finite induced subgraph has an exposed site.
-
-Consequently if $F$ denotes any signed core contraction as
-a function of its exterior indices, its full sum divided by
-the ordinary sum on the exterior differs from $F(\mathbf0)$
-by at most
-\begin{equation}\label{eq:coreerr}
-                   \sum_{\mathbf k\ne\mathbf0}
-                         W(\mathbf k)|F(\mathbf k)|.
-\end{equation}
-
-\subsection{The two cores}
-
-Write $F$ for the tested core on the three faces and the
-negative of the tested core on the hexagon. Put $e=e_1,f=e_2$.
-
-\paragraph{Hexagon.}
-For $-D$ take
-\[
- P(0),\ Q(-e),\ P(-e),\ Q(-e-f),\ P(-f),\ Q(-f).
-\]
-Each entry is minus the trace of six matrices,
-with the exterior index first, then the indices to predecessor
-and successor. Keep the three top pins at the roots fixed and
-check all eight settings of the extra pin at each of the three
-$Q$ sites.
-
-\paragraph{Three faces.}
-For $D$ take $P(0),P(e),P(f)$ around $Q(0)$, with the three
-paths of types $Q,P,Q$ between consecutive roots at
-\[
-         (-f,e-f,e-f),\quad (e,e+f,f),\quad (f-e,f-e,-e).
-\]
-At the centre use the six-leg tensor
-\[
- \sum_{i,j,k}Q_{ijk}
- R_{iab}R_{jcd}R_{kef}
-\]
-with the corresponding pins. Group $(b,c),(d,e),(f,a)$
-as the three indices of an array $H$. For fixed exterior
-triple $z$ on a path, form a vector $L_j(z)$ of length
-sixteen from the product of its three matrices. It has
-eight possible values from the pin at the middle site and
-the two external pins. Contracting $H$ with the three
-vectors gives $F$.
-
-It suffices to bound all three paths at once.
-Let $c_j$ be the entrywise midpoint of the range of
-$L_j(0)$ over its eight pin assignments and let
-$A_j(z)=\max_{\rm pins}|L_j(z)|$, entrywise. For any
-coordinate the radius at zero equals $A_j(0)-|c_j|$.
-Form the sixteen matrices on each path
-\[
-    D_j(a)=\sum_{z} A_j(z)_a S(z),\qquad
-    S(z)=L(z_1)B_0(z_2)B_1(z_3).
-\]
-For arrays $H$ write $H(c)$ for multilinear evaluation on
-the three vectors. The principal term is $H(c)$ and a
-single upper bound for its error is
-\begin{equation}\label{eq:interval02}
- \sum_{a,b,d}|H_{abd}|
-       \tr\big(D_1(a)D_2(b)D_3(d)\big)
-       -\tr(S(0)^3)\,|H|(|c|).
-\end{equation}
-Indeed nonzero exterior assignments are covered directly
-by \eqref{eq:coreerr}. For the all-zero assignment expand
-each vector into midpoint and error. All terms except the
-product of midpoints cost together at most
-$|H|(A(0))-|H|(|c|)$. This is precisely the remaining
-contribution in \eqref{eq:interval02} before multiplication by
-$\tr(S(0)^3)\ge1$, the latter inequality following from
-the all-zero internal term.
-
-Here are lower bounds on the principal term and upper
-bounds on the error in units $10^{-6}$. On the hexagon
-use the minimum of $F(0)$ and the maximum of
-\eqref{eq:coreerr}, taken separately over the three extra
-pins. Cyclic symmetry reduces the root pins to their number
-$j$ of ones. All comparisons use rational arithmetic.
-\[
-\begin{array}{c|rr|rr}
- &\multicolumn{2}{c|}{\text{hexagon}}
- &\multicolumn{2}{c}{\text{three faces}}\\
- j&F(0)&\text{error}&H(c)&\text{error}\\\hline
- 0&44&28&224&92\\
- 1&48&34&195&93\\
- 2&54&42&175&100\\
- 3&56&49&171&115
+\setlength{\arraycolsep}{2pt}
+\begin{array}{cc|rrrr|rrr|rr|r}
+ i& &00&01&02&03&11&12&13&22&23&33\\\hline
+0&H_1&100000&20635&39513&31400&15164&18913&23510&35942&30682&37499\\
+ &H_2&100000&5996&16501&9451&2678&4007&3827&12263&6731&6027\\
+ &H_3&100000&4614&13955&7253&1674&2687&2245&9443&4551&3475\\
+ &B_0(0)&100449&443&5435&573&158&190&98&3381&332&162\\
+ &B_0(1)&793&1615&1033&714&422&394&312&1197&711&520\\
+ &B_0(2)&4768&281&7632&752&94&470&243&7058&791&390\\
+ &B_0(3)&1828&496&2388&1276&233&781&576&2255&1154&1041\\\hline
+1&H_1&100000&9332&35869&14067&3724&6688&6417&25252&11857&11585\\
+ &H_2&100000&3298&16234&4034&894&1568&1314&9193&2772&2321\\
+ &H_3&100000&2567&13139&2822&554&958&697&6693&1655&1183\\
+ &B_1(0)&101173&1548&6271&2745&564&795&565&3741&1424&875\\
+ &B_1(1)&238&1669&424&779&930&541&768&465&730&1041\\
+ &B_1(2)&3897&1549&9779&3007&418&1211&707&6383&2262&1277\\
+ &B_1(3)&390&807&756&1409&951&1087&1461&1077&1665&2290
 \end{array}
 \]
-Thus both signed numerators divided by the exterior sums
-are uniformly positive. The corresponding ordinary core
-ratios are positive and uniformly bounded above by
-\eqref{eq:coreerr}. All bounds required for strictness have
-slack. In particular the price ratios are strictly less than
-one in \eqref{eq:twocharge} and both tests of
-\eqref{eq:twodel} are strict. Under independent perturbations
-of the bottom prices, divide each ordinary and tested $P$ by
-the same new ordinary vacuum entry. Every local formula varies
-continuously. The finite maxima may be taken over small compact
-neighbourhoods of the original tensors. The strict inequalities
-therefore persist. This proves Proposition~\ref{prop:pair02}.
+
+\subsection{One trace estimate for both tests}
+
+Split the first-ring states into $\{0\}$ and $\{1,2,3\}$.
+Replace each block of $B_0(k),B_1(k),L(k)$ by its Frobenius
+norm rounded up to a multiple of $10^{-4}$. Write $B,C,N$
+for the resulting two by two matrices, given here by rows
+in units $10^{-4}$.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|rrrr|rrrr|rrrr}
+ k&\multicolumn{4}{c|}{B}&\multicolumn{4}{c|}{C}&
+        \multicolumn{4}{c}{N}\\\hline
+ 0&10045&549&549&344&10118&702&702&459&10237&2079&488&2053\\
+ 1&80&205&205&185&24&190&190&224&52&387&876&1352\\
+ 2&477&768&768&720&390&1035&1035&754&483&1974&3337&3967\\
+ 3&183&276&276&329&39&180&180&442&48&412&807&3056
+\end{array}
+\]
+These matrices still give upper bounds $W(\mathbf k)$
+in \eqref{eq:fourrings}. Expand the trace by block labels.
+For each term use $|\tr X_1\cdots X_m|\le\prod\|X_i\|_F$,
+valid for rectangular blocks around a cycle by
+Cauchy--Schwarz and submultiplicativity. In particular put
+\[
+ w=\tr[(B(0)C(0))^3]\ge1.074880,\qquad
+ v=\tr[(N(0)B(0)C(0))^3]\ge1.193947 .
+\]
+
+Write $F(\mathbf k)$ for a signed core sum with prescribed
+outgoing labels. Denote the full sum divided by the ordinary
+sum on the exterior by $\mathcal N(F)$. Suppose
+$|F(\mathbf k)|\le A(\mathbf k)$, and $H$ bounds
+$\sum_{\mathbf k} A(\mathbf k)W(\mathbf k)$. With the
+deletion bound available on the exterior, we have
+\begin{equation}\label{eq:coreerr}
+ |\mathcal N(F)-F(\mathbf0)|\le H-W(\mathbf0)A(\mathbf0).
+\end{equation}
+Indeed only nonzero cuts have to be estimated. In this formula
+$W$ always uses the compressed, rounded matrices. On the core
+use the original, uninflated tensors. To sum the cut labels
+pair each core matrix $T$ with its exterior matrix $M$ via
+\[
+              \Phi(T,M)=\sum_k T(k)\otimes M(k).
+\]
+The trace of the product of these matrices of order eight
+sums the product of the two traces over their common labels.
+
+\paragraph{Ordinary sums and deletions.}
+Put $P_*=\max_y|P_y|$, $Q_*=\max_{\mathbf y}|Q_{\mathbf y}|$,
+$X=\Phi(P_*,B)$ and $Y=\Phi(Q_*,C)$. Take a site $x$ with
+a missing leg. Place a hexagon through it with this leg
+outward. In $Z(G)-Z(G-x)$ retain at $x$ only the slice with
+transverse index zero and set its $000$ entry to zero.
+Denote the corresponding change of $X$ or $Y$ by a prime.
+Even for incomplete hexagons the following bounds apply
+after division by the ordinary sum on the exterior:
+\[
+   \tr[X'Y(XY)^2]\le .001608,\qquad
+   \tr[XY'(XY)^2]\le .003552 .
+\]
+Here we charge $w\ge1$ even for the zero cut. To divide
+instead by $Z(G-x)$, delete up to five more sites outwards
+from $x$. The exterior and these intermediate graphs are
+smaller. Since $.003552\,\beta^5<1-\beta^{-1}$,
+this closes the induction in \eqref{eq:twodel}, including
+positivity. Every nonempty finite induced subgraph has
+a site with a missing edge.
+
+For the ordinary hexagon put $c=\tr[(P_*(0)Q_*(0))^3]$.
+Its zero cut includes the term one. By \eqref{eq:coreerr},
+\[
+ |\mathcal N(F)-1|\le c-1+\tr[(XY)^3]-wc
+            \le .019036<.02,\qquad c\le 1.001267 .
+\]
+For the three-face core remove one of its hexagons,
+then delete the remaining seven sites in order of increasing
+distance from it. Its ordinary ratio is therefore at most
+$1.02\,\beta^7<1.05$.
+
+\paragraph{One face.}
+Write $a=e_1,b=e_2$. For $-D$ take the inner cycle
+\[
+ P(0),\ Q(-a),\ P(-a),\ Q(-a-b),\ P(-b),\ Q(-b).
+\]
+Let $\mathbf y=(y_1,y_2,y_3)$ be the pins above the three
+roots in this order, and write $y_4=y_1$. Pair each tested
+root with its following $Q$. At fixed transverse labels
+$k,l$ and spare pin $z$, multiply before taking absolute
+values:
+\[
+ T_{i,z}(k,l)=R_{y_i}(k)Q_{z,y_i,y_{i+1}}(l),
+ \qquad
+ H_-=\tr\prod_{i=1}^3\left[
+      \max_z\sum_{k,l}|T_{i,z}(k,l)|\otimes [B(k)C(l)]\right].
+\]
+For fixed spare pins take $A$ to be the trace with the
+three absolute pair matrices. The maximum is after the
+sum because the spare pin is fixed throughout that sum.
+Thus $H_-$ bounds the full majorant for every choice of
+pins. For $T_i=T_{i,z_i}(0,0)$, put
+\[
+ U_-=\min_{z_1,z_2,z_3}
+       \left(w\tr\prod_i |T_i|-\tr\prod_i T_i\right).
+\]
+It follows from \eqref{eq:coreerr} that
+$\mathcal N(F)\le H_--U_-$ for this test.
+
+\paragraph{Three faces.}
+For $D$ take the centre $Q(0)$ with roots $P(0),P(a),P(b)$.
+Successive roots are joined by paths of types $Q,P,Q$ at
+\[
+ (-b,a-b,a-b),\qquad (a,a+b,b),\qquad (b-a,b-a,-a).
+\]
+Keep the middle pin $z$ of each path fixed until the
+three matrices have been multiplied. Put
+$Q^*_{ij}=\max_t |Q_{t,i,j}|$ and
+\[
+ \begin{split}
+ D_i&=\max_z\big[
+    \Phi(Q^*_{y_i z},N)\Phi(|P_z|,B)\Phi(Q^*_{z y_{i+1}},C)
+             \big],\\
+ J_i(k)&=(|R_{y_i}(k)|\otimes I_2)D_i,\qquad
+ H_+=\sum_{k,l,m}|Q_{\mathbf y}(k,l,m)|
+               \tr[J_1(k)J_2(l)J_3(m)] .
+ \end{split}
+\]
+For each pair $k,l$ one can sum on $m$ before taking
+the trace. Take $A$ to be the sum with absolute values
+at each site for the actual pins. The path bounds give
+$\sum A W\le H_+$. With only the three central bonds
+labelled one and all other labels zero, the contribution
+in both sums $F(\mathbf0),A(\mathbf0)$ is
+\[
+                   q=Q_{\mathbf y}(1,1,1)(-2/27)^3>0 .
+\]
+Thus $F(\mathbf0)\ge 2q-A(\mathbf0)$.
+Using \eqref{eq:coreerr} and $v\ge1$ gives
+\[
+ \mathcal N(F)\ge 2q+(v-1)A(\mathbf0)-H_+
+         \ge U_+-H_+,\qquad U_+=(1+v)q.
+\]
+
+By cyclic symmetry only $j=\sum_i y_i$ matters.
+Here are the products in units $10^{-6}$, rounding $H$
+up and the other columns down. Use the exact $w,v$ in the products.
+\[
+\begin{array}{c|rr|rrr}
+ &\multicolumn{2}{c|}{-D}&\multicolumn{3}{c}{D}\\
+ j&U_-&H_-&q&U_+&H_+\\\hline
+ 0&120.02&138.57&227.38&498.86&372.10\\
+ 1&137.05&159.81&204.25&448.11&356.65\\
+ 2&152.14&179.02&187.73&411.88&351.36\\
+ 3&164.75&196.74&184.53&404.85&363.17
+\end{array}
+\]
+Dividing by the ordinary sums yields
+\[
+ 10^6\widehat m(-D)\le \frac{31.99}{.98}<36
+   <\frac{41.68}{1.05}\le 10^6\widehat m(D).
+\]
+
+The last comparisons have slack. In
+particular all comparisons are strict
+in \eqref{eq:twocharge} and both tests of
+\eqref{eq:twodel} are strict. Under independent
+perturbations of the bottom prices, divide each ordinary
+and tested $P$ by the same new ordinary vacuum entry.
+Every local formula varies continuously. Take the maxima
+over small compact neighbourhoods of the original tensors,
+before rounding. The strict comparisons persist. This
+proves Proposition~\ref{prop:pair02}.

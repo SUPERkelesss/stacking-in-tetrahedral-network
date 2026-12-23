@@ -1,9 +1,11 @@
-$ OMP_NUM_THREADS=8 bash scripts/check_analytic.sh
+Binary release. Separate copy of the public scripts. Linux, 6 OpenMP threads.
 Python 3.14.8
 NumPy 2.5.4
 16.2.1
+$ OMP_NUM_THREADS=6 bash scripts/check_analytic.sh
 Exact collars: 39200 balanced masks and 34784 swap rounds
 Fixed degrees: weighted defect inequalities, 160 instances
+2 x 3 ice: normal sector, height 2 32824 34900
 3 x 3 x 4, k = 1 m = 3 (c, tau, h) 269161425 276192135 281475927
 3 x 3 x 4, k = 2 m = 3 (c, tau, h) 4278404665791 4289502737196 4292950777029
 Fixed degrees: corner and honeycomb identities PASS
@@ -21,6 +23,23 @@ Inactive 03: 21844 face-colour row bounds PASS
 Triangle partitions checked on 295120 V sites
 Ice injection on 2 x 2 : 49 disjoint pairs of masks with fillings
 Ice injection on 3 x 3 : 5832 disjoint pairs of masks with fillings
+PASS surface corners, 192 outward and 64 inward cases
+PASS seven-site change, 12 touched vertices
+PASS compact fillings and triangular construction, legs 5 through 64
+OK  geometric sums, ring traces and original-bit coefficients on 12 squares
+Width two: golden-ratio matrices, cone bounds, support and two-layer counts passed.
+Hard triads: 59 shapes, 10 triples, 4 folded blocks and all rational bounds passed.
+transverse row 1 through width 9 max 1/8
+transverse row -1 through width 9 max 1/4
+open square 2 sources 8 nonzero transfer entries 1
+open square 3 sources 40 nonzero transfer entries 49
+PASS sixth coefficient per added repeat 1313082409/15231025152 48894913/475969536
+PASS balanced sources, responses and sixth-order bounds
+PASS balanced chord, spacing and supporting slopes 185629/237984768
+balanced cube (1, 1) support components [1, 1364, 1365, 1366]
+balanced cube (1, -1) support components [1, 1364, 1365, 1366]
+balanced cube (-1, 1) support components [1, 1364, 1365, 1366]
+balanced cube (-1, -1) support components [1, 1364, 1365, 1366]
 PASS basis slices: 497 small, 3387 represented, Vamos; 416595 connected slices, two negative controls
 023 0 pair and triple terms 0.006512111315525299 0.003414461210028235 0.0030687047922714904 0.0005307703216574757 0.0010474081705987208 0.0017132169083029717 0.0025346768838959517 0.001161498747469824
 023 12/25 pair and triple terms 0.07739292693338276 0.07226315416494997 0.039786725890748456 0.027069947330353474 0.030774214365095767 0.034068808975449186 0.0369593407262089 0.024294786453231534
@@ -78,76 +97,143 @@ walks 6 3 [6, 5]
 + sum 0.07484825991291348
 - errors 0.0105336 0.01480635 0.02488996 0.00751835 0.00331409 0.00030179 8.789e-05 1.57e-06 4.6e-07
 - sum 0.06145404612990893
-02 010101 core and rim 6 18 straight strips 6 extra 0
-02 L01L01L01 core and rim 13 24 straight strips 6 extra 3
-tail Q 312 bounds, ratio per mille <= 999
-tail P 330 bounds, ratio per mille <= 999
-strip Q next prices per mille 1000 171 385 313
-strip Q next prices per mille 1000 124 311 220
-strip P next prices per mille 1000 86 429 153
-strip P next prices per mille 1000 64 364 110
-deletion P core and ratio upper in millionths 2592 2671
-deletion Q core and ratio upper in millionths 5357 5519
-shape, pins, principal term lower, error upper, margin in millionths
-- 0 44 28 16
-+ 0 224 92 132
-- 1 48 34 14
-+ 1 195 93 102
-- 2 54 42 12
-+ 2 175 100 75
-- 3 56 49 7
-+ 3 171 115 56
-PASS opposite signs for rule 02
-03 check in tmp/research/analytic03.P2xub53S with 8 OpenMP threads
-local factors x 1000 (for display) 0 [131.22325, 167.43372, 233.54131, 688.658]
-local factors x 1000 (for display) 1 [131.22319, 167.4333, 233.54134, 688.656]
-continuations, peak ratio 166 0.9981131696742207
-scalar anchored sum bound 8.750370358358128e-05
-scalar strip upper bound x 1e6 2.9381251995276276
-6 0 1 0.9502517127
-10 0 3 0.0003856726
-10 2 3 0.0180071314
-12 2 3 0.0001944659
-13 2 12 -0.0001116532
-13 4 2 -0.0004468925
-14 2 18 1.48087e-05
-14 4 9 0.0002545736
-16 6 3 3.46083e-05
-17 6 12 -1.48614e-05
-18 6 29 4.4116e-06
-baseline, small, W, H, tail 8.368060307704436 0.9685739775974046 2.9326460080946557 18.765101493040248 0.005660056422366361
-local factors x 1000 (for display) 0 [137.66805, 137.66805, 137.66805, 433.368]
-local factors x 1000 (for display) 1 [123.53093, 123.53093, 123.53093, 724.629]
-continuations, peak ratio 166 0.9575161082474227
-scalar anchored sum bound 3.318375395225393e-05
-scalar strip upper bound x 1e6 3.5744136000298825
-6 0 1 -0.0133453975
-10 0 3 1.458e-07
-10 2 3 6.36709e-05
-12 2 3 -9.97e-08
-13 2 12 -8.6e-09
-13 4 2 1.54e-08
-14 2 18 -2e-09
-14 4 9 -1.705e-07
-16 6 3 1e-10
-17 6 12 -1e-10
-18 6 29 5e-10
-baseline, small, W, H, tail 4.113993741012062 -0.013281845700418966 3.573559086229177 21.964102589542712 0.0011021246721049365
-trial, norm, difference x 1e6 9.330974228879475 4.101814019983748 5.229160208895727
-PASS 03 honeycomb lower bound
-Upper search, depth 123, cutoff 41
-output/analytic03/pc41.txt: regenerated records agree.
+02 010101 core and rim 6 18 rays 6 side pairs 24 bridges 0 free ends 54
+02 L01L01L01 core and rim 13 24 rays 6 side pairs 24 bridges 3 free ends 57
+tail Q 4163 6856 6888 1451 2267 1145 5460 1808 4035 6636 3226 8747
+tail P 2561 5947 4026 876 2708 535 1775 339 1194 5667 1004 3384
+side prices (ten-thousandths)
+[[10000 1215 2623 1978]
+ [889 952 786 1438]
+ [3386 1206 3567 2302]
+ [880 1511 1541 2813]]
+[[10000 659 2865 880]
+ [2277 1255 1535 1835]
+ [2792 893 3526 1665]
+ [2566 1937 2784 3704]]
+[10000 1970 5977 3569]
+H Q 0 100000 20635 39513 31400 15164 18913 23510 35942 30682 37499
+H Q 1 100000 5996 16501 9451 2678 4007 3827 12263 6731 6027
+H Q 2 100000 4614 13955 7253 1674 2687 2245 9443 4551 3475
+H P 0 100000 9332 35869 14067 3724 6688 6417 25252 11857 11585
+H P 1 100000 3298 16234 4034 894 1568 1314 9193 2772 2321
+H P 2 100000 2567 13139 2822 554 958 697 6693 1655 1183
+B 0 100449 443 5435 573 158 190 98 3381 332 162
+B 1 793 1615 1033 714 422 394 312 1197 711 520
+B 2 4768 281 7632 752 94 470 243 7058 791 390
+B 3 1828 496 2388 1276 233 781 576 2255 1154 1041
+C 0 101173 1548 6271 2745 564 795 565 3741 1424 875
+C 1 238 1669 424 779 930 541 768 465 730 1041
+C 2 3897 1549 9779 3007 418 1211 707 6383 2262 1277
+C 3 390 807 756 1409 951 1087 1461 1077 1665 2290
+L 0 102361 6981 17245 9263 520 2879 1088 2331 4823 4090 17516 8122 479 1619 1500 3474
+L 1 520 2879 1088 2331 8651 6266 2957 5350 303 1025 950 2200 1301 3716 4809 7898
+L 2 4823 4090 17516 8122 303 1025 950 2200 33353 8171 34510 15804 908 3194 2773 6398
+L 3 479 1619 1500 3474 1301 3716 4809 7898 908 3194 2773 6398 7905 10943 13386 21826
+compressed (ten-thousandths)
+B (10045, 549, 549, 344) (80, 205, 205, 185) (477, 768, 768, 720) (183, 276, 276, 329)
+C (10118, 702, 702, 459) (24, 190, 190, 224) (390, 1035, 1035, 754) (39, 180, 180, 442)
+L (10237, 2079, 488, 2053) (52, 387, 876, 1352) (483, 1974, 3337, 3967) (48, 412, 807, 3056)
+ordinary hexagon (millionths) 1001267 19036
+deletion P 1608 1640
+deletion Q 3552 3624
+zero cut prices (*1e6, down) 1074880 1193947
+j, one face correction and full trace,
+three faces principal, correction and full trace (*1e8)
+0 12002 13857 22738 49886 37210
+1 13705 15981 20425 44811 35665
+2 15214 17902 18773 41188 35136
+3 16475 19674 18453 40485 36317
+PASS separated three-point functions for rule 02
+03 check in tmp/research/analytic03.oKzF5gpo with 6 OpenMP threads
+ring bound at a missing edge, millionths 2.4993355769750485
+-D ordinary in millionths 1000017.0044409367 128.63893820013598
+-D test in millionths 40.463462439142525 4.580781488647417
+D ordinary in millionths 1000029.1956542862 148.72092974271683
+D test in millionths 829.277951313052 2.1171999890638307
+PASS 03 free layer
+word (2,) checks 3 worst 0.9852099157675664
+word (3,) checks 6 worst 0.9987252157988801
+word (0, 2) checks 4 worst 0.9795503269686535
+word (0, 3) checks 5 worst 0.9796243793679164
+word (2, 2) checks 6 worst 0.998747855881452
+word (2, 3) checks 7 worst 0.9986585861635393
+word (3, 3) checks 8 worst 0.9986764031382016
+side 0 trivalent 0.737039 one 0.2072028 chain 0.1819799 difference 0.0187442
+side 1 trivalent 0.737639 one 0.2070378 chain 0.1819799 difference 0.0187442
+vacuum, hexagon, decagon, theta, per million [[8.352632367, 8.352716008], [0.959591338, 0.959591366], [0.000386985, 0.000387006], [0.018438415, 0.018439444]]
+root, anchor, polygons, error x1e6 [42.302605634744445, 42.76189753043376, 0.014507961678070088, 0.014103688959236771]
+contributions [8.352632367367043, 0.9593035109704289, 0.00038679156069979713, 0.018429198827025157, -0.00044276421041357464] 0.014103688959236771
+side 0 trivalent 0.657203 one 0.0724682 chain 0.1026424 difference 0.127488
+side 1 trivalent 0.539963 one 0.1798988 chain 0.1026424 difference 0.1274879
+vacuum, hexagon, decagon, theta, per million [[4.101776302, 4.10179985], [-0.015557695, -0.015557691], [4.8e-08, 5.7e-08], [0.000102631, 0.000102712]]
+root, anchor, polygons, error x1e6 [3.515016689540749, 1.5121883086610186, 0.0002144319400665677, 0.00019312987145391985]
+contributions [4.10179985, -0.015553024509369885, 5.702850783906775e-08, 0.00010276387037579381, 8.505526934233535e-09] 0.00019312987145391985
+PASS polygon lower bound, x 10^6 > 5.229621
+initial comparisons 23
+turn 0000 8 9951819025
+turn 0001 8 9951111075
+turn 0004 7 9943976819
+turn 0011 4 9949585508
+turn 0014 4 9945707489
+turn 0044 6 9947606858
+turn 0101 3 8473135749
+turn 0104 4 9944643705
+turn 0110 4 9952211511
+turn 0111 5 9951730463
+turn 0114 4 8420372365
+turn 0140 10 9947825519
+turn 0141 5 9950555342
+turn 0144 9 9946993008
+turn 0411 4 8604172698
+turn 0414 5 8799260597
+turn 0441 4 9949546364
+turn 1114 3 8405174471
+turn 1144 1 8937975430
+turn 1414 2 8552955375
+turn 1441 2 8389166605
+turn 1444 5 9944710886
+words 22 final hull vertices 107 maximum times 10000000000 at most 9952211511
+walks per million 17109/400
 zeta 312789436484189560157862576917867312019174021/6961461349972267384935064648113893319209762 gamma 0.056826147118952466
-degree 0 checks 81
-degree 1 checks 108
-degree 2 checks 54
-degree 3 checks 12
-degree 4 checks 1
-pairs 676
-corner bounds 81
-recorded shapes 22 fully contracted 21
-upper contributions * 1e6 18.06119156833072 0.2405101481187697 0.531254256760042
-total with leaves * 1e6 18.83405597320953
-PASS 03 upper
-PASS 03 (--rebuild)
-PASS analytic checks
+sizes 7.1664522 7.0961979 6.9535645
+double (0, 0, 1, 1) 0.055564
+double (0, 1, 0, 1) 0.055564
+double (0, 1, 1, 0) 0.718542
+double (1, 0, 0, 1) 0.718622
+double (1, 0, 1, 0) 0.055564
+double (1, 1, 0, 0) 0.055564
+mode 0 through degree 0 checks 0
+mode 0 through degree 1 checks 0
+mode 0 through degree 2 checks 18
+mode 0 through degree 3 checks 30
+mode 0 through degree 4 checks 31
+mode 1 through degree 0 checks 56
+mode 1 through degree 1 checks 128
+mode 1 through degree 2 checks 158
+mode 1 through degree 3 checks 162
+mode 1 through degree 4 checks 162
+arm sizes 0 [3, 12, 48, 64, 1, 16, 65]
+arm sizes 1 [3, 12, 48, 64, 1, 16, 65]
+corner 700 4272 2045 1222 2158 6511 4404 2920
+corner 330 1986 1057 528 711 2959 2009 1271
+corner 190 1174 516 278 403 1652 1127 713
+corner 310 2116 691 413 630 2740 1905 1148
+corner 1000 6956 3209 1815 2946 9997 6942 4292
+corner 700 4399 2071 1190 1985 6552 4443 2867
+corner 450 3108 1381 780 1242 4293 3055 1872
+direct 1 shapes 1 old 36.550905232896646 new 17.558835452291532
+direct 2 shapes 2 old 38.665053891410736 new 17.676479956207913
+direct 3 shapes 4 old 39.917958329980124 new 18.02842984943709
+direct 4 shapes 6 old 40.24403785719318 new 18.032118418886967
+direct 8 shapes 12 old 40.91002186726299 new 18.04161036034202
+direct 16 shapes 24 old 41.50229002636019 new 18.051035283406236
+direct 24 shapes 40 old 41.69614635113894 new 18.053946917007124
+direct 32 shapes 56 old 41.80489573091656 new 18.05476500749137
+direct 40 shapes 72 old 41.88480848380948 new 18.055343446121697
+direct 48 shapes 85 old 41.94257701474095 new 18.05572941293576
+direct 56 shapes 101 old 41.97727994875995 new 18.056886290196417
+direct 64 shapes 115 old 41.999407606443775 new 18.05902724072439
+saved per million 23.940380365719385
+PASS 03 polygon bound
+PASS 03 (--certificates)
+PASS binary checks

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opposite three-point signs, with six straight strips and a four-state boundary.
+# Separation of three-point functions by a rational threshold.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ $# -gt 1 || ( $# -eq 1 && $1 != --certificates ) ]]; then
