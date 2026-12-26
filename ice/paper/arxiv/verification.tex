@@ -1,7 +1,7 @@
 \section{The formal statement and its verification}\label{app:lean}
 
 The Lean~4 development in the
-\href{https://github.com/SUPERkelesss/ice-residual-entropy/tree/07fa15cf512660824729f68a2a1a94a0a36e2d03/lean}{\texttt{lean/} directory of the project repository}~\cite{formal}
+\href{https://github.com/SUPERkelesss/ice-residual-entropy/tree/07fa15cf512660824729f68a2a1a94a0a36e2d03/lean}{\texttt{lean/} directory of the original snapshot}~\cite{formal}
 proves the strict comparison from the definitions of the finite graphs. In the
 namespace \texttt{IceEntropy}, the following type check expands the
 two entropy names at the theorem boundary.
@@ -90,14 +90,15 @@ The Euclidean crystal realization in Section~\ref{sec:model}
 and these expository arguments can be read and checked separately.
 
 \subsection{Reproduction}
-With Git, Python~3 and Elan available, run the following commands
-in a fresh directory. The pinned project selects Lean~4.36.0-rc2
-and the Mathlib revision recorded in its Lake configuration.
+With Git, Python~3 and Elan, run these commands in a fresh directory.
+This checkout preserves the original Lean sources and verification
+script~\cite{formal}. The project pins Lean~4.36.0-rc2 and the Mathlib
+revision in its Lake configuration.
 \begin{quote}\footnotesize
 \begin{verbatim}
-git clone -b pub https://github.com/SUPERkelesss/ice-residual-entropy.git
-cd ice-residual-entropy
-git checkout --detach 07fa15cf512660824729f68a2a1a94a0a36e2d03
+git clone -b pub https://github.com/SUPERkelesss/stacking-in-tetrahedral-network.git
+cd stacking-in-tetrahedral-network/ice
+git checkout --detach 380920321d126607b931500cf7878525cff179d7
 (cd lean && lake exe cache get)
 python3 -B scripts/verify_lean.py --replay
 \end{verbatim}

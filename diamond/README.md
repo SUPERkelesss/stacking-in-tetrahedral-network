@@ -42,6 +42,6 @@ Both Lean proofs start from finite perfect-matching counts. They share a discret
 
 ## Provenance and review
 
-The project owner posed the question and suggested adapting the [ice entropy argument](https://github.com/SUPERkelesss/ice-residual-entropy/tree/pub). OpenAI Codex developed the dimer derivations, manuscript, Lean code and tests. Adapted modules acknowledge their sources. The formalization proves the one-edge matching result within this repository.
+The project owner posed the question and suggested adapting the [ice entropy argument](https://github.com/SUPERkelesss/stacking-in-tetrahedral-network/tree/pub/ice). OpenAI Codex developed the dimer derivations, manuscript, Lean code and tests. Adapted modules acknowledge their sources. The formalization proves the one-edge matching result within this repository.
 
-The manuscript is available here for independent review. Reports of a gap, an ambiguity in the graph model or a failed verification are welcome in [Issues](https://github.com/SUPERkelesss/diamond-dimerization-entropy/issues). Please include the commit and the theorem or page in question.
+The manuscript is available here for independent review. Reports of a gap, an ambiguity in the graph model or a failed verification are welcome in [Issues](https://github.com/SUPERkelesss/stacking-in-tetrahedral-network/issues). Please include the commit and the theorem or page in question.
